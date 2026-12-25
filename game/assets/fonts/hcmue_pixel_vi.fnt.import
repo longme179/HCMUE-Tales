@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cub8qxaukxdnl"
+path="res://.godot/imported/hcmue_pixel_vi.fnt-3448fa08c0a2f8a5021612ddc0c1ea70.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/hcmue_pixel_vi.fnt"
+dest_files=["res://.godot/imported/hcmue_pixel_vi.fnt-3448fa08c0a2f8a5021612ddc0c1ea70.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

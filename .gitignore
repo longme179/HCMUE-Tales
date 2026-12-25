@@ -21,6 +21,9 @@ research/raw/k51_handbook.txt
 *.key
 *.pem
 
+# Godot 4 generated import cache (regenerated automatically by Godot)
+game/.godot/
+
 # Python / OS / Editor caches
 __pycache__/
 *.py[cod]

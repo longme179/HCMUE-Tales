@@ -1,8 +1,33 @@
-# HCMUE Tales — Thiết Kế Khuôn Viên & World-Building (280 An Dương Vương)
+# HCMUE Tales — Game Indie 2.5D-in-3D (Godot 4.7.2 • *Sea of Stars* Pipeline × *Deltarune* Gameplay • i18n)
 
-Kho lưu trữ nghiên cứu không gian, sơ đồ kiến trúc chuẩn tỉ lệ mét (Macro + Micro) và dữ liệu nền phục vụ dự án game **2D Top-down / Tilemap** lấy bối cảnh **Trường Đại học Sư phạm TP. Hồ Chí Minh (HCMUE) – Cơ sở chính 280 An Dương Vương, Quận 5**.
+Dự án game RPG 2.5D-in-3D lấy bối cảnh chuẩn tỉ lệ thật tại **Trường Đại học Sư phạm TP. Hồ Chí Minh (HCMUE) – Cơ sở chính 280 An Dương Vương, Quận 5**.
 
-## Cấu trúc tài liệu chính
+## Chạy nhanh Milestone 1 (Godot 4.7.2 Vulkan Forward+)
+
+```bash
+# Chạy trực tiếp bản playable Khu 1 & 2 (280 ADV, Nhà A, Bãi xe, Sảnh B, Căn tin Nhà C)
+godot --path game
+
+# Mở trực tiếp Phòng Duyệt Pixel Art & Shader 2.5D-in-3D (AssetShowcase3D)
+godot --path game res://scenes/tools/AssetShowcase3D.tscn
+
+# Tái tạo & kiểm định 0-mixel toàn bộ bộ Font Việt 1:1 + 99 Pixel Art & Normal Map PNG
+python3 tools/pixel_pipeline/build_bitmap_font.py
+python3 tools/pixel_pipeline/craft_m1_assets.py
+python3 tools/pixel_pipeline/audit_assets.py
+```
+
+**Điều khiển PC (chuẩn Deltarune):**
+- `WASD / Mũi tên`: Di chuyển | `Shift / X`: Chạy nhanh (`RUN`) | `Z / Enter`: Tương tác / Tiếp tục thoại
+- `C / Esc`: Mở Menu Hồ sơ Tân sinh viên (Đổi ngôn ngữ `VI ↔ EN`, Lưu nhanh, mở Showcase)
+- `L`: Đổi nóng ngôn ngữ **Tiếng Việt ↔ English** | `[` / `]`: Tua **chu kỳ nắng Sài Gòn 24 giờ**
+- `F2`: Chuyển qua lại giữa **Khuôn viên HCMUE** và **`AssetShowcase3D`** (trong Showcase: `1–4` soi Final/Albedo/Normal/Emissive, `5` Zoom cận `×2`, `Space` xoay mặt trời tự động, rê chuột điều khiển đèn đuốc 3D!)
+
+## Tài liệu thiết kế & Kiến trúc
+- **[docs/GDD.md](docs/GDD.md)** — Bản Đặc Tả Thiết Kế Trò Chơi (v2.0 — Godot 4.7.2, Light World 6 khu ↔ Dark World Lầu 5 Nhà G, Party 3 người, 4 Soul Modes Sư phạm, i18n `.po`).
+- **[docs/RENDERING_PIPELINE.md](docs/RENDERING_PIPELINE.md)** — Đặc tả kỹ thuật Custom 2.5D-in-3D Rendering Pipeline (`640×360` Orthographic `√2`, Texel Snapping + Sub-Pixel Blit, Albedo/Normal/ORM/Emissive, Puddle Reflection, 24h Sun Cycle).
+
+## Cấu trúc tài liệu nghiên cứu khuôn viên
 
 ### 1. Bộ Bản Vẽ Sơ Đồ (SVG Vector — Mở trực tiếp trên trình duyệt hoặc Illustrator/Inkscape)
 - **[research/campus-macro-map.svg](research/campus-macro-map.svg)** — Bản đồ tổng thể toàn khuôn viên (`3,06 ha`, xoay `22,3°` theo mặt tiền An Dương Vương) chuẩn tỉ lệ mét, vẽ đủ **16 khối công trình**, tứ cận xung quanh, 2 khối ĐH KHTN xen ranh, 3 cổng và các landmark đặc trưng.

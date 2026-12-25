@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: HCMUE Tales 0.1\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+# ---- UI & HUD ----
+msgid "UI_GAME_TITLE"
+msgstr "HCMUE TALES"
+
+msgid "UI_ZONE_1_2"
+msgstr "280 An Duong Vuong — Block A, Hall B & Block C Canteen"
+
+msgid "UI_CONTROLS_HINT"
+msgstr "WASD/Arrows: Move | Shift/X: Run | Z/Enter: Interact | C: Menu | L: VI/EN | [/]: Sun Time | F2: Showcase"
+
+msgid "UI_TIME_LABEL"
+msgstr "Time"
+
+msgid "UI_LANG_NAME"
+msgstr "English"
+
+msgid "UI_MENU_TITLE"
+msgstr "FRESHMAN DOSSIER"
+
+msgid "UI_MENU_STATUS"
+msgstr "Status"
+
+msgid "UI_MENU_ITEMS"
+msgstr "Backpack"
+
+msgid "UI_MENU_LANGUAGE"
+msgstr "Language: English (Press Z to switch)"
+
+msgid "UI_MENU_SHOWCASE"
+msgstr "Open 3D Pixel Art Showcase (F2)"
+
+msgid "UI_MENU_SAVE"
+msgstr "Quick Save"
+
+msgid "UI_MENU_CLOSE"
+msgstr "Close (X/C)"
+
+msgid "UI_EMPATHY_STAT"
+msgstr "Empathy (Conduct)"
+
+msgid "UI_SAVED_NOTICE"
+msgstr "* Progress saved at 280 An Duong Vuong!"
+
+msgid "UI_SHOWCASE_TITLE"
+msgstr "2.5D-IN-3D PIXEL ART SHOWCASE (SEA OF STARS PIPELINE)"
+
+msgid "UI_SHOWCASE_HELP"
+msgstr "1: Final | 2: Albedo | 3: Normal | 4: Emissive | 5: Zoom x6 | [/]: Sun Hour | Space: Orbit Sun | Mouse: Dynamic Torch | F2: Campus"
+
+# ---- SPEAKERS ----
+msgid "SPEAKER_NARRATOR"
+msgstr ""
+
+msgid "SPEAKER_PLAYER"
+msgstr "Freshman"
+
+msgid "SPEAKER_GUARD"
+msgstr "Gate 2 Security Guard"
+
+msgid "SPEAKER_PARTNER"
+msgstr "Minh (Sophomore)"
+
+msgid "SPEAKER_KEBAB"
+msgstr "Kebab Stall Auntie"
+
+msgid "SPEAKER_CAT"
+msgstr "Campus Cat"
+
+# ---- CAMPUS SIGNS & PROPS (ZONE 1 & 2) ----
+msgid "OBJ_GATE1_1"
+msgstr "* Gate 1 — 280 An Duong Vuong. The tall wrought-iron gate is firmly latched."
+
+msgid "OBJ_GATE1_2"
+msgstr "* Word has it this gate only swings open for Opening Ceremony and Graduation Day."
+
+msgid "OBJ_STAIRS_A_1"
+msgstr "* The grand front steps of Block A, striped with four signature terracotta-red runners."
+
+msgid "OBJ_STAIRS_A_2"
+msgstr "* Students love lining up across these stairs to spell giant letters for drone photos."
+
+msgid "OBJ_LOVE_SIGN_1"
+msgstr "* A bold 3D \"I ♥ HCMUE\" sign nestled between manicured bonsai trees."
+
+msgid "OBJ_LOVE_SIGN_2"
+msgstr "* Afternoon sunlight glints off the red heart in a strangely warm way."
+
+msgid "OBJ_BOARD_36_1"
+msgstr "* \"ACADEMIC MAJORS\" board — 19 Pedagogy programs and 17 Non-Pedagogy programs."
+
+msgid "OBJ_BOARD_36_2"
+msgstr "* You spot your own major neatly printed in the middle column. Your heart skips a beat..."
+
+msgid "OBJ_CARD_BOOTH_1"
+msgstr "* The motorbike card-check booth under a vine-draped corrugated green awning."
+
+msgid "OBJ_CARD_BOOTH_2"
+msgstr "* Just two yellow-and-black steel lanes — guaranteed morning rush-hour gridlock!"
+
+msgid "OBJ_PARKING_PUDDLE_1"
+msgstr "* The sprawling central motorbike yard — with ZERO roof cover."
+
+msgid "OBJ_PARKING_PUDDLE_2"
+msgstr "* A rainwater puddle mirrors the Saigon sky. Better stash your helmet before a downpour hits!"
+
+msgid "OBJ_PEPSI_1"
+msgstr "* A glowing vending machine humming softly beside Hall B's central staircase."
+
+msgid "OBJ_PEPSI_2"
+msgstr "* The cool hum alone takes the edge off the District 5 midday heat."
+
+msgid "OBJ_BENCH_VNPT_1"
+msgstr "* A classic white stone bench tucked under the shade of courtyard trees."
+
+msgid "OBJ_BENCH_VNPT_2"
+msgstr "* Faint chalk smudges linger on the stone from someone's last-minute study session."
+
+msgid "OBJ_SANHB_TABLES_1"
+msgstr "* Rows of maroon self-study tables across Hall B — complete with power outlets and free water!"
+
+msgid "OBJ_SANHB_TABLES_2"
+msgstr "* A cool breeze sweeps through the open pillars. Truly the beating heart of campus."
+
+msgid "OBJ_LOCKERS_1"
+msgstr "* A 12-door gray steel locker bank right outside the Canteen mini-mart."
+
+msgid "OBJ_LOCKERS_2"
+msgstr "* House rule: stow your backpack here before heading in to buy meal tickets."
+
+msgid "OBJ_SAVE_SANHB_1"
+msgstr "* Sunlight filters through the royal palms onto the raised plinth of Hall B."
+
+msgid "OBJ_SAVE_SANHB_2"
+msgstr "* The scent of toasted kebabs and gentle campus chatter fills you with [color=#ffd166]EMPATHY[/color]."
+
+# ---- NPC DIALOGUES ----
+msgid "NPC_GUARD_1"
+msgstr "New freshman, huh? Gate 1 stays shut on regular school days — Gate 2 right here is the way in!"
+
+msgid "NPC_GUARD_2"
+msgstr "Turn right under the vine roof for motorbike parking. Clouds are rolling in — keep a raincoat handy!"
+
+msgid "NPC_PARTNER_1"
+msgstr "Hey, freshman! Staring at Hall B already — just finished paperwork over in Block A?"
+
+msgid "NPC_PARTNER_2"
+msgstr "This campus holds more secrets than it lets on. Take Floor 5 of Library Tower G... labeled 'Multicultural Spaces', yet completely empty."
+
+msgid "NPC_PARTNER_3"
+msgstr "Anyway, let's grab a Kebab and Spaghetti at Block C Canteen first. Remember — buy your meal ticket inside the mini-mart first!"
+
+msgid "NPC_KEBAB_1"
+msgstr "Fresh sizzling Döner Kebab right here, dear! We've got Spaghetti and sweet chè today too."
+
+msgid "NPC_KEBAB_2"
+msgstr "Don't forget the HCMUE Canteen rule: buy your colored ticket inside the mini-mart first, then bring it right back to me!"
+
+msgid "NPC_CAT_1"
+msgstr "Mrrrow... (The resident campus cat is curled up fast asleep beside Block C's brick planter.)"
+
+msgid "NPC_CAT_2"
+msgstr "* You gently scratch beneath its chin. It purrs in pure bliss. (+1 Empathy!)"

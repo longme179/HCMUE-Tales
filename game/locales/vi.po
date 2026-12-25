@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: HCMUE Tales 0.1\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+
+# ---- UI & HUD ----
+msgid "UI_GAME_TITLE"
+msgstr "HCMUE TALES"
+
+msgid "UI_ZONE_1_2"
+msgstr "280 An Dương Vương — Khu A, Sảnh B & Căn tin Nhà C"
+
+msgid "UI_CONTROLS_HINT"
+msgstr "WASD/Mũi tên: Đi | Shift/X: Chạy | Z/Enter: Tương tác | C: Menu | L: VI/EN | [/]: Giờ nắng | F2: Showcase"
+
+msgid "UI_TIME_LABEL"
+msgstr "Giờ"
+
+msgid "UI_LANG_NAME"
+msgstr "Tiếng Việt"
+
+msgid "UI_MENU_TITLE"
+msgstr "HỒ SƠ TÂN SINH VIÊN"
+
+msgid "UI_MENU_STATUS"
+msgstr "Trạng thái"
+
+msgid "UI_MENU_ITEMS"
+msgstr "Túi đồ"
+
+msgid "UI_MENU_LANGUAGE"
+msgstr "Ngôn ngữ: Tiếng Việt (Bấm Z để đổi)"
+
+msgid "UI_MENU_SHOWCASE"
+msgstr "Mở Phòng Duyệt Pixel Art 3D (F2)"
+
+msgid "UI_MENU_SAVE"
+msgstr "Lưu nhanh tiến độ"
+
+msgid "UI_MENU_CLOSE"
+msgstr "Đóng (X/C)"
+
+msgid "UI_EMPATHY_STAT"
+msgstr "Thấu hiểu (ĐRL)"
+
+msgid "UI_SAVED_NOTICE"
+msgstr "* Đã lưu tiến độ tại 280 An Dương Vương!"
+
+msgid "UI_SHOWCASE_TITLE"
+msgstr "PHÒNG DUYỆT PIXEL ART 2.5D-IN-3D (SEA OF STARS PIPELINE)"
+
+msgid "UI_SHOWCASE_HELP"
+msgstr "1: Final | 2: Albedo | 3: Normal | 4: Emissive | 5: Zoom x6 | [/]: Giờ nắng | Space: Tự xoay nắng | Rê chuột: Đèn động | F2: Về trường"
+
+# ---- SPEAKERS ----
+msgid "SPEAKER_NARRATOR"
+msgstr ""
+
+msgid "SPEAKER_PLAYER"
+msgstr "Tân sinh viên"
+
+msgid "SPEAKER_GUARD"
+msgstr "Chú Bảo Vệ Cổng 2"
+
+msgid "SPEAKER_PARTNER"
+msgstr "Minh (Năm 2)"
+
+msgid "SPEAKER_KEBAB"
+msgstr "Cô Quầy Kebab"
+
+msgid "SPEAKER_CAT"
+msgstr "Mèo Trường"
+
+# ---- CAMPUS SIGNS & PROPS (ZONE 1 & 2) ----
+msgid "OBJ_GATE1_1"
+msgstr "* Cổng số 1 — 280 An Dương Vương. Cánh cổng sắt rèn đen đang khóa chặt."
+
+msgid "OBJ_GATE1_2"
+msgstr "* Nghe nói cổng này chỉ mở vào ngày Khai giảng và Lễ trao bằng Tốt nghiệp."
+
+msgid "OBJ_STAIRS_A_1"
+msgstr "* Bậc tam cấp lớn trước Nhà A với 4 dải gạch đỏ quen thuộc."
+
+msgid "OBJ_STAIRS_A_2"
+msgstr "* Nhìn từ trên cao, sinh viên thường đứng kín bậc thang này để xếp chữ chụp ảnh kỷ yếu."
+
+msgid "OBJ_LOVE_SIGN_1"
+msgstr "* Tiểu cảnh chữ nổi \"I ♥ HCMUE\" đặt giữa hàng cây cảnh trước sảnh Nhà A."
+
+msgid "OBJ_LOVE_SIGN_2"
+msgstr "* Ánh nắng chiều chiếu qua khiến trái tim đỏ lấp lánh một cách kỳ lạ."
+
+msgid "OBJ_BOARD_36_1"
+msgstr "* Bảng \"CÁC NGÀNH ĐÀO TẠO\" — 19 ngành Sư phạm và 17 ngành Ngoài Sư phạm."
+
+msgid "OBJ_BOARD_36_2"
+msgstr "* Bạn thấy tên ngành của mình nằm gọn gàng ở hàng giữa. Tự nhiên thấy hồi hộp..."
+
+msgid "OBJ_CARD_BOOTH_1"
+msgstr "* Trạm quẹt thẻ xe dưới mái tôn phủ kín mành dây leo cúc tần Ấn Độ."
+
+msgid "OBJ_CARD_BOOTH_2"
+msgstr "* 2 làn rào vàng–đen hẹp đến mức giờ cao điểm sáng nào cũng tắc cứng!"
+
+msgid "OBJ_PARKING_PUDDLE_1"
+msgstr "* Bãi giữ xe trung tâm rộng mênh mông — nhưng 100% KHÔNG CÓ MÁI CHE."
+
+msgid "OBJ_PARKING_PUDDLE_2"
+msgstr "* Một vũng nước mưa phản chiếu bầu trời Sài Gòn. Nhớ cất kỹ nón bảo hiểm trước khi trời đổ mưa nhé!"
+
+msgid "OBJ_PEPSI_1"
+msgstr "* Máy bán nước tự động sáng rực bên trái cầu thang Sảnh B."
+
+msgid "OBJ_PEPSI_2"
+msgstr "* Tiếng máy làm lạnh rè nhẹ. Nhìn chai nước mát lạnh làm bạn thấy đỡ mệt hẳn."
+
+msgid "OBJ_BENCH_VNPT_1"
+msgstr "* Một chiếc ghế đá trắng có in dòng chữ tài trợ quen thuộc nằm dưới tán cây."
+
+msgid "OBJ_BENCH_VNPT_2"
+msgstr "* Trên mặt ghế còn vài vết phấn trắng ai đó ngồi ôn bài bỏ quên."
+
+msgid "OBJ_SANHB_TABLES_1"
+msgstr "* Dãy bàn tự học mặt đỏ đô ở Sảnh B — có cả ổ điện và bình nước uống miễn phí!"
+
+msgid "OBJ_SANHB_TABLES_2"
+msgstr "* Gió thổi lồng lộng qua các hàng cột. Đây đúng là trái tim của khuôn viên trường."
+
+msgid "OBJ_LOCKERS_1"
+msgstr "* Tủ gửi đồ 12 ngăn màu xám đặt ngay ngoài cửa Siêu thị mini Căn tin."
+
+msgid "OBJ_LOCKERS_2"
+msgstr "* Muốn vào siêu thị mua phiếu ăn nhớ cất balo gọn gàng nhé."
+
+msgid "OBJ_SAVE_SANHB_1"
+msgstr "* Ánh nắng xiên qua tán cau vua chiếu thẳng xuống bậc nền Sảnh B."
+
+msgid "OBJ_SAVE_SANHB_2"
+msgstr "* Mùi bánh mì nóng từ Căn tin Nhà C và tiếng cười rì rầm khiến lòng bạn tràn đầy [color=#ffd166]THẤU HIỂU[/color]."
+
+# ---- NPC DIALOGUES ----
+msgid "NPC_GUARD_1"
+msgstr "Ủa tân sinh viên mới vô hả con? Cổng 1 đóng ngày thường, cứ đi Cổng 2 này cho tiện nghe!"
+
+msgid "NPC_GUARD_2"
+msgstr "Quẹo phải qua giàn dây leo là bãi giữ xe. Chiều nay mây kéo đó, nhớ móc áo mưa sẵn!"
+
+msgid "NPC_PARTNER_1"
+msgstr "Ê tân sinh viên! Đứng ngơ ngác trước Sảnh B chi vậy, mới đi nộp hồ sơ Nhà A xong hả?"
+
+msgid "NPC_PARTNER_2"
+msgstr "Trường này nhìn vậy chứ lắm bí mật lắm. Nhất là cái Lầu 5 Tòa Thư viện Nhà G... bảng ghi Không gian Văn hóa các nước mà trống trơn à."
+
+msgid "NPC_PARTNER_3"
+msgstr "Thôi khoan nghĩ nhiều, qua Căn tin Nhà C làm ổ Kebab với dĩa Spaghetti đã. Nhớ vô siêu thị mua phiếu trước nha!"
+
+msgid "NPC_KEBAB_1"
+msgstr "Bánh mì Thổ Nhĩ Kỳ nóng hổi đây em ơi! Hôm nay có cả Spaghetti với Chè sương sáo nữa."
+
+msgid "NPC_KEBAB_2"
+msgstr "Nhớ luật Căn tin Sư phạm nha: ghé vô siêu thị mua phiếu trước rồi cầm phiếu ra đây cô làm liền cho!"
+
+msgid "NPC_CAT_1"
+msgstr "Meow... (Chú mèo trường đang cuộn tròn ngủ nướng bên bồn gạch Sân Nhà C.)"
+
+msgid "NPC_CAT_2"
+msgstr "* Bạn nhẹ nhàng gãi cằm nó. Nó rừ rừ đầy mãn nguyện. (+1 Thấu hiểu!)"
