@@ -1,16 +1,15 @@
 extends Node
 class_name BuildingOcclusionController
 
-const STEP_LENGTH_M := 0.75
-const FADE_START_STEPS := 10.0
-const FADE_START_M := STEP_LENGTH_M * FADE_START_STEPS
-const FADE_SPEED := 4.5
+const SIDE_FADE_M := 2.20
+const WALL_TOUCH_MARGIN_M := 0.28
+const REAR_FADE_M := 2.20
+const FADE_SPEED := 5.0
 const FADE_SHADER_PATH := "res://shaders/pixel_lit_3d_fade.gdshader"
-const FRONT_FACADE_MARGIN_M := 0.35
-const BEHIND_SOUTH_MARGIN_M := 0.60
+const FRONT_FACADE_MARGIN_M := 0.15
 const PLAYER_TORSO_Y_M := 0.85
 const MIN_OCCLUSION_DEPTH_M := 2.5
-const MAX_OCCLUSION_DEPTH_M := 22.0
+const MAX_OCCLUSION_DEPTH_M := 24.0
 const STAIR_CLIMB_MIN_Y_M := 0.35
 const STAIR_ZONE_SOUTH_M := 8.5
 const STAIR_ZONE_NORTH_M := 20.0
@@ -63,6 +62,7 @@ func register_building(
 		"labels": labels,
 		"orig_mats": orig_mats,
 		"fade_mats": {},
+		"shadow_proxies": {},
 		"upper_opacity": 1.0,
 		"target_opacity": 1.0,
 		"cur_floor": 0,
@@ -110,33 +110,32 @@ func _evaluate_target(b: Dictionary, player_pos: Vector3) -> Dictionary:
 	if not stair_eval.is_empty():
 		return stair_eval
 
-	if player_pos.z > z_max - FRONT_FACADE_MARGIN_M:
+	if player_pos.z > z_max + FRONT_FACADE_MARGIN_M:
 		return {"opacity": 1.0, "cur_floor": 0}
 
 	var occ_depth := clampf(total_h - (player_pos.y + PLAYER_TORSO_Y_M), MIN_OCCLUSION_DEPTH_M, MAX_OCCLUSION_DEPTH_M)
-	var bz_south := z_max - BEHIND_SOUTH_MARGIN_M
 	var bz_north := z_min - occ_depth
 
 	var dx := 0.0
-	if player_pos.x < x_min:
-		dx = x_min - player_pos.x
-	elif player_pos.x > x_max:
-		dx = player_pos.x - x_max
+	if player_pos.x < x_min - WALL_TOUCH_MARGIN_M:
+		dx = (x_min - WALL_TOUCH_MARGIN_M) - player_pos.x
+	elif player_pos.x > x_max + WALL_TOUCH_MARGIN_M:
+		dx = player_pos.x - (x_max + WALL_TOUCH_MARGIN_M)
 
-	var dz := 0.0
+	var dz_north := 0.0
 	if player_pos.z < bz_north:
-		dz = bz_north - player_pos.z
-	elif player_pos.z > bz_south:
-		dz = player_pos.z - bz_south
+		dz_north = bz_north - player_pos.z
 
-	var dist := sqrt(dx * dx + dz * dz)
-	if dist <= 0.001:
+	if dx <= 0.001 and dz_north <= 0.001:
 		return {"opacity": 0.0, "cur_floor": cur_floor}
-	if dist >= FADE_START_M:
+
+	var norm_dx := dx / SIDE_FADE_M
+	var norm_dz := dz_north / REAR_FADE_M
+	var norm_dist := sqrt(norm_dx * norm_dx + norm_dz * norm_dz)
+	if norm_dist >= 1.0:
 		return {"opacity": 1.0, "cur_floor": cur_floor}
 
-	var t := clampf(dist / FADE_START_M, 0.0, 1.0)
-	return {"opacity": _smooth_fade(t), "cur_floor": cur_floor}
+	return {"opacity": clampf(norm_dist, 0.0, 1.0), "cur_floor": cur_floor}
 
 
 func _evaluate_stair_climb_target(
@@ -156,11 +155,7 @@ func _evaluate_stair_climb_target(
 		return {}
 	var f1_h := elevs[1]
 	var climb_t := clampf((f1_h - 0.25 - player_pos.y) / maxf(0.5, f1_h - 0.60), 0.0, 1.0)
-	return {"opacity": _smooth_fade(climb_t), "cur_floor": maxi(1, cur_floor)}
-
-
-func _smooth_fade(t: float) -> float:
-	return t * t * (3.0 - 2.0 * t)
+	return {"opacity": climb_t, "cur_floor": maxi(1, cur_floor)}
 
 
 func _state_for(op: float, cur_floor: int) -> String:
@@ -201,34 +196,65 @@ func _apply_building_opacity(b: Dictionary, upper_op: float, cur_floor: int) -> 
 func _apply_mesh_group(b: Dictionary, meshes: Array, op: float) -> void:
 	var orig_mats: Dictionary = b["orig_mats"]
 	var fade_mats: Dictionary = b["fade_mats"]
+	var proxies: Dictionary = b["shadow_proxies"]
 
 	for m in meshes:
 		if not is_instance_valid(m) or not (m is Node3D):
 			continue
-		var n3 := m as Node3D
-		if op <= 0.005:
-			n3.visible = false
+		if not (m is MeshInstance3D):
+			(m as Node3D).visible = op > 0.005
 			continue
 
-		n3.visible = true
-		if not (m is MeshInstance3D):
-			continue
 		var mi := m as MeshInstance3D
 		var iid := mi.get_instance_id()
 		var orig: Material = orig_mats.get(iid, mi.material_override)
 
 		if op >= 0.995:
+			mi.visible = true
 			mi.material_override = orig
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		else:
-			var fmat: ShaderMaterial = fade_mats.get(iid, null)
-			if fmat == null and orig is ShaderMaterial and _fade_shader != null:
-				fmat = _make_fade_material(orig as ShaderMaterial)
-				fade_mats[iid] = fmat
-			if fmat != null:
-				fmat.set_shader_parameter("building_opacity", op)
-				mi.material_override = fmat
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if op >= 0.35 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var existing_proxy: MeshInstance3D = proxies.get(iid, null)
+			if existing_proxy != null and is_instance_valid(existing_proxy):
+				existing_proxy.visible = false
+			continue
+
+		var proxy := _ensure_shadow_proxy(mi, orig, proxies)
+		if proxy != null:
+			proxy.visible = true
+
+		if op <= 0.005:
+			mi.visible = false
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			continue
+
+		mi.visible = true
+		var fmat: ShaderMaterial = fade_mats.get(iid, null)
+		if fmat == null and orig is ShaderMaterial and _fade_shader != null:
+			fmat = _make_fade_material(orig as ShaderMaterial)
+			fade_mats[iid] = fmat
+		if fmat != null:
+			fmat.set_shader_parameter("building_opacity", op)
+			mi.material_override = fmat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _ensure_shadow_proxy(mi: MeshInstance3D, orig_mat: Material, proxies: Dictionary) -> MeshInstance3D:
+	var iid := mi.get_instance_id()
+	var existing: MeshInstance3D = proxies.get(iid, null)
+	if existing != null and is_instance_valid(existing):
+		return existing
+	var parent := mi.get_parent()
+	if parent == null or mi.mesh == null:
+		return null
+	var proxy := MeshInstance3D.new()
+	proxy.mesh = mi.mesh
+	proxy.transform = mi.transform
+	proxy.material_override = orig_mat
+	proxy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	proxy.visible = false
+	parent.add_child(proxy)
+	proxies[iid] = proxy
+	return proxy
 
 
 func _make_fade_material(src: ShaderMaterial) -> ShaderMaterial:
@@ -261,6 +287,18 @@ func get_building_opacity(id: String) -> float:
 		if String(b["id"]) == id:
 			return float(b["upper_opacity"])
 	return 1.0
+
+
+func get_active_shadow_proxy_count(id: String) -> int:
+	for b in _buildings:
+		if String(b["id"]) == id:
+			var n := 0
+			var proxies: Dictionary = b["shadow_proxies"]
+			for p in proxies.values():
+				if is_instance_valid(p) and (p as MeshInstance3D).visible and (p as MeshInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+					n += 1
+			return n
+	return 0
 
 
 func get_building_state(id: String) -> String:

@@ -102,9 +102,12 @@ void fragment() {
 		em += texture(emissive_tex, v_uv).rgb * emissive_energy * em_mult;
 	}
 
-	if (is_character && night_factor > 0.05) {
+	if (is_character) {
 		float lum = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722));
-		em += col.rgb * (0.05 + smoothstep(0.22, 0.80, lum) * 0.28) * night_factor;
+		em += col.rgb * 0.048 * (1.0 - night_factor);
+		if (night_factor > 0.05) {
+			em += col.rgb * (0.05 + smoothstep(0.22, 0.80, lum) * 0.28) * night_factor;
+		}
 	}
 
 	if (pixel_debug_mode == 1) {

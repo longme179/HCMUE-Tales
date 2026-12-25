@@ -17,6 +17,7 @@ research/raw/k51_handbook.txt
 research/raw/sea_of_stars/
 research/raw/hcmue_zone1_refs/
 tools/harness/out/
+tools/external/
 
 # Secrets & local credentials (NEVER commit)
 .env

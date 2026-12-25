@@ -30,14 +30,14 @@ var _results: Dictionary = {
 }
 
 var _occ_tests := [
-	{"id": "occ_01_courtyard_corner_clean", "label": "User Screenshot Corner (Zero Z-Fighting!)", "pos": Vector3(17.5, 0.0, -13.5), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01},
-	{"id": "occ_02_block_a_10steps_full", "label": "10+ Steps West of Block A (FULL op=1.0)", "pos": Vector3(9.5, 0.0, -44.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01},
-	{"id": "occ_03_block_a_5steps_fade", "label": "5 Steps West / Card Booth (FADE op~0.50)", "pos": Vector3(13.65, 0.0, -48.0), "bldg": "bldg_block_a", "expect": "FADE_0", "op_min": 0.35, "op_max": 0.65},
-	{"id": "occ_04_block_a_2steps_fade", "label": "2 Steps West of Block A (FADE op~0.10)", "pos": Vector3(15.9, 0.0, -45.0), "bldg": "bldg_block_a", "expect": "FADE_0", "op_min": 0.04, "op_max": 0.25},
-	{"id": "occ_05_block_a_truly_behind", "label": "Truly Behind Block A (OCC_0 op=0.0)", "pos": Vector3(24.0, 0.0, -45.0), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01},
-	{"id": "occ_06_block_a_lau1_stairs", "label": "Block A Floor 1 Portico (OCC_1 op=0.0)", "pos": Vector3(76.5, 4.18, -18.0), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01},
-	{"id": "occ_07_bookshop_behind", "label": "Behind Gate 2 Bookshop (OCC_0 + Silhouette)", "pos": Vector3(5.0, 0.0, -14.2), "bldg": "bldg_gate2_bookshop", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01},
-	{"id": "occ_08_z54_seam_check", "label": "Z=-54m Card Booth Ground Seam Check", "pos": Vector3(13.65, 0.0, -51.0), "bldg": "bldg_block_a", "expect": "FADE_0", "op_min": 0.35, "op_max": 0.65},
+	{"id": "occ_01_courtyard_corner_clean", "label": "User Screenshot Corner (Zero Z-Fighting!)", "pos": Vector3(17.5, 0.0, -13.5), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
+	{"id": "occ_02_block_a_side_100pct", "label": "Sidewalk Outer Edge 2.2m (FULL op=1.00)", "pos": Vector3(14.92, 0.0, -28.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
+	{"id": "occ_03_block_a_side_50pct", "label": "Sidewalk Mid 1.1m (FADE op=0.50 + Shadow)", "pos": Vector3(16.02, 0.0, -28.0), "bldg": "bldg_block_a", "expect": "FADE_0", "op_min": 0.45, "op_max": 0.55, "expect_shadow_proxies": true},
+	{"id": "occ_04_block_a_side_0pct", "label": "Wall Touch 0.0m (OCC_0 op=0.00 + Shadow)", "pos": Vector3(17.12, 0.0, -28.0), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_05_block_a_truly_behind", "label": "Behind Block A (OCC_0 op=0.00 + Real Shadow)", "pos": Vector3(24.0, 0.0, -45.0), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_06_block_a_lau1_stairs", "label": "Block A Floor 1 Portico (OCC_1 + Shadow)", "pos": Vector3(76.5, 4.18, -18.0), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_07_bookshop_behind", "label": "Behind Gate 2 Bookshop (OCC_0 + Silhouette)", "pos": Vector3(5.0, 0.0, -14.2), "bldg": "bldg_gate2_bookshop", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_08_z54_card_booth", "label": "Card Booth Z=-51m (FULL op=1.00, Zero Seam)", "pos": Vector3(13.65, 0.0, -51.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 ]
 var _occ_idx: int = 0
 
@@ -167,12 +167,15 @@ func _process(delta: float) -> bool:
 					Input.action_release("move_right")
 				var actual := String(_occlusion.call("get_building_state", String(t["bldg"])))
 				var actual_op := float(_occlusion.call("get_building_opacity", String(t["bldg"])))
+				var active_proxies := int(_occlusion.call("get_active_shadow_proxy_count", String(t["bldg"])))
 				var expected := String(t["expect"])
 				var op_min := float(t.get("op_min", 0.0))
 				var op_max := float(t.get("op_max", 1.0))
+				var expect_proxies := bool(t.get("expect_shadow_proxies", false))
+				var proxies_ok := (active_proxies > 0) if expect_proxies else (active_proxies == 0)
 				var path := "%s/occ/%s.png" % [OUT_DIR, String(t["id"])]
 				_capture_screen(path)
-				var passed := (actual == expected) and (actual_op >= op_min) and (actual_op <= op_max)
+				var passed := (actual == expected) and (actual_op >= op_min) and (actual_op <= op_max) and proxies_ok
 				_results["occlusion_checks"].append({
 					"id": String(t["id"]),
 					"label": String(t["label"]),
@@ -180,12 +183,13 @@ func _process(delta: float) -> bool:
 					"expected": expected,
 					"actual": actual,
 					"opacity": snappedf(actual_op, 0.01),
+					"shadow_proxies": active_proxies,
 					"passed": passed,
 					"path": path,
 					"player_pos": [_player.global_position.x, _player.global_position.y, _player.global_position.z],
 				})
-				print("OCCLUSION %s: bldg=%s expected=%s actual=%s op=%.2f -> %s" % [
-					String(t["id"]), String(t["bldg"]), expected, actual, actual_op, "PASS" if passed else "FAIL"
+				print("OCCLUSION %s: bldg=%s expected=%s actual=%s op=%.2f proxies=%d -> %s" % [
+					String(t["id"]), String(t["bldg"]), expected, actual, actual_op, active_proxies, "PASS" if passed else "FAIL"
 				])
 				_occ_idx += 1
 				_frame_in_phase = 0
