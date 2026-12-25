@@ -13,6 +13,11 @@ research/raw/videos/*.srt
 research/raw/videos/*.clean.txt
 research/raw/k51_handbook.txt
 
+# Local Sea of Stars & HCMUE reference footage & extracted frames (keep local only)
+research/raw/sea_of_stars/
+research/raw/hcmue_zone1_refs/
+tools/harness/out/
+
 # Secrets & local credentials (NEVER commit)
 .env
 .env.*

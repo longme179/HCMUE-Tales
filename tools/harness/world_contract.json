@@ -1,0 +1,187 @@
+{
+  "version": "1.0",
+  "description": "HCMUE Tales — Machine-readable 1:1 Real-World Scale, Travel-Time, and Sea of Stars Visual Style Contract",
+  "camera": {
+    "native_width": 640,
+    "native_height": 360,
+    "pitch_deg": -45.0,
+    "pitch_tol_deg": 0.5,
+    "ortho_size_m": 9.375,
+    "ortho_size_tol_m": 0.05,
+    "px_per_m_x": 38.4,
+    "px_per_m_yz": 27.1529004,
+    "max_texel_aspect_error": 0.02
+  },
+  "player": {
+    "height_m": 1.70,
+    "height_tol_m": 0.03,
+    "projected_height_px_min": 44.0,
+    "projected_height_px_max": 48.5,
+    "walk_speed_mps": 1.40,
+    "jog_speed_mps": 3.40,
+    "speed_tol_ratio": 0.015
+  },
+  "landmarks": {
+    "gate_2": {
+      "center": [13.81, 0.0, 0.0],
+      "clear_width_m": 6.0,
+      "width_tol_m": 0.6,
+      "pillar_height_m": 3.65,
+      "height_tol_m": 0.4
+    },
+    "gate_1": {
+      "center": [75.12, 0.0, 0.0],
+      "clear_width_m": 8.0,
+      "width_tol_m": 0.8,
+      "pillar_height_m": 4.0,
+      "height_tol_m": 0.5
+    },
+    "bldg_block_a": {
+      "width_m": 118.2,
+      "width_tol_m": 1.5,
+      "depth_m": 24.3,
+      "depth_tol_m": 1.5,
+      "height_m": 25.5,
+      "height_tol_m": 2.5,
+      "center_x": 76.5,
+      "center_x_tol_m": 2.0
+    },
+    "bldg_gate2_bookshop": {
+      "width_m": 10.6,
+      "width_tol_m": 1.2,
+      "depth_m": 12.3,
+      "depth_tol_m": 1.2
+    },
+    "campus_full": {
+      "required_buildings": 16,
+      "min_span_x_m": 170.0,
+      "min_span_z_m": 265.0
+    }
+  },
+  "travel_tests": [
+    {
+      "id": "gate2_to_gate1_walk",
+      "label": "Gate 2 -> Gate 1 (280 ADV sidewalk, Walk 1.40 m/s)",
+      "from": [13.81, 0.0, 2.0],
+      "to": [75.12, 0.0, 2.0],
+      "distance_m": 61.31,
+      "mode": "walk",
+      "expected_s": 43.79,
+      "tol_ratio": 0.015
+    },
+    {
+      "id": "gate2_to_gate1_jog",
+      "label": "Gate 2 -> Gate 1 (280 ADV sidewalk, Jog 3.40 m/s)",
+      "from": [13.81, 0.0, 2.0],
+      "to": [75.12, 0.0, 2.0],
+      "distance_m": 61.31,
+      "mode": "jog",
+      "expected_s": 18.03,
+      "tol_ratio": 0.015
+    },
+    {
+      "id": "gate2_to_card_booth_walk",
+      "label": "Gate 2 -> Card Check Booth (West Spine, Walk 1.40 m/s)",
+      "from": [13.81, 0.0, 0.0],
+      "to": [13.0, 0.0, -48.0],
+      "distance_m": 48.01,
+      "mode": "walk",
+      "expected_s": 34.29,
+      "tol_ratio": 0.02
+    }
+  ],
+  "capture_views": [
+    {
+      "id": "view_01_gate2_morning",
+      "label": "Gate 2 & Guard Booth (08:30 Morning)",
+      "focus": [13.81, 0.0, -1.5],
+      "hour": 8.5,
+      "lighting": "day",
+      "sos_ref": "brisk_002.png"
+    },
+    {
+      "id": "view_02_block_a_west_morning",
+      "label": "Block A West Wing & Glass Canopy (08:30)",
+      "focus": [30.0, 0.0, -11.0],
+      "hour": 8.5,
+      "lighting": "day",
+      "sos_ref": "brisk_023.png"
+    },
+    {
+      "id": "view_03_gate1_stairs_morning",
+      "label": "Gate 1 & Block A Grand Stairs (08:30)",
+      "focus": [75.12, 0.0, -8.0],
+      "hour": 8.5,
+      "lighting": "day",
+      "sos_ref": "zenith_001.png"
+    },
+    {
+      "id": "view_04_west_spine_morning",
+      "label": "West Spine Road & Lawn (08:30)",
+      "focus": [10.0, 0.0, -28.0],
+      "hour": 8.5,
+      "lighting": "day",
+      "sos_ref": "moorlands_010.png"
+    },
+    {
+      "id": "view_05_block_a_sunset",
+      "label": "Block A Grand Portico (17:00 Sunset)",
+      "focus": [75.12, 0.0, -10.0],
+      "hour": 17.0,
+      "lighting": "sunset",
+      "sos_ref": "brisk_004.png"
+    },
+    {
+      "id": "view_06_gate2_night",
+      "label": "Gate 2 Lamps & Street (19:30 Night)",
+      "focus": [13.81, 0.0, -1.5],
+      "hour": 19.5,
+      "lighting": "night",
+      "sos_ref": "lucent_017.png"
+    }
+  ],
+  "visual_gates": {
+    "day": {
+      "lum_mean_min": 0.28,
+      "lum_mean_max": 0.48,
+      "lum_p05_min": 0.06,
+      "lum_p05_max": 0.18,
+      "blown_pct_max": 0.50,
+      "sat_mean_min": 0.35,
+      "sat_mean_max": 0.65,
+      "flat_ratio_max": 0.52,
+      "mid_edge_min": 0.24,
+      "mid_to_hard_min": 2.80,
+      "warmth_split_min": 0.10,
+      "edge_void_pct_max": 1.0
+    },
+    "sunset": {
+      "lum_mean_min": 0.18,
+      "lum_mean_max": 0.42,
+      "lum_p05_min": 0.03,
+      "lum_p05_max": 0.16,
+      "blown_pct_max": 0.60,
+      "sat_mean_min": 0.40,
+      "sat_mean_max": 0.72,
+      "flat_ratio_max": 0.55,
+      "mid_edge_min": 0.22,
+      "mid_to_hard_min": 2.50,
+      "warmth_split_min": 0.12,
+      "edge_void_pct_max": 1.0
+    },
+    "night": {
+      "lum_mean_min": 0.05,
+      "lum_mean_max": 0.18,
+      "lum_p05_min": 0.005,
+      "lum_p05_max": 0.06,
+      "blown_pct_max": 0.60,
+      "sat_mean_min": 0.38,
+      "sat_mean_max": 0.78,
+      "flat_ratio_max": 0.85,
+      "mid_edge_min": 0.07,
+      "mid_to_hard_min": 2.50,
+      "warmth_split_min": 0.06,
+      "edge_void_pct_max": 1.0
+    }
+  }
+}
