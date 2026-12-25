@@ -1331,8 +1331,8 @@ def build_foliage_and_props():
     # Central card-swipe kiosk booth (x=66..102, y=46..104)
     c.rect(66, 46, 36, 58, P["cr1"], h=1.06)
     c.rect(70, 52, 28, 22, P["gl3"], h=0.82, emissive=(165, 225, 240))
-    # Yellow-black hazard barrier arms
-    for bx in range(16, 66, 8):
+    # Yellow-black hazard barrier arms (stop cleanly at x=64 before central booth at x=66)
+    for bx in range(16, 64, 8):
         c.rect(bx, 74, 4, 5, P["gd0"], h=1.12)
         c.rect(bx + 4, 74, 4, 5, P["sl4"], h=1.12)
     for bx in range(102, 152, 8):

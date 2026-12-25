@@ -1,9 +1,14 @@
 extends SceneTree
-## HCMUE Tales v2.3 — Automated Live-Motion Playtest & Building Occlusion Harness
-## Captures the REAL final blitted 1280x720 screen (AFTER pixel_blit.gdshader + subpixel_offset!)
-## during real PlayerController3D movement, stair climbing, and multi-floor building occlusion.
-## Run:
-##   godot --path game --windowed --resolution 1280x720 --position 20,20 --script ../tools/harness/playtest_motion_harness.gd
+
+enum Phase {
+	BOOT,
+	SETTLE_EAST,
+	WALK_EAST,
+	SETTLE_NORTH,
+	WALK_NORTH,
+	STAIR_CLIMB,
+	OCCLUSION_SWEEP,
+}
 
 const OUT_DIR := "/home/kimhoanglong/agent-collab/hcmue-tale/tools/harness/out/playtest"
 const SCENE_PATH := "res://scenes/world/CampusWorld.tscn"
@@ -12,7 +17,7 @@ var _scene: Node = null
 var _player: CharacterBody3D = null
 var _cam_rig: Node = null
 var _occlusion: Node = null
-var _phase: int = 0
+var _phase: Phase = Phase.BOOT
 var _frame_in_phase: int = 0
 var _phase_time: float = 0.0
 var _results: Dictionary = {
@@ -25,14 +30,14 @@ var _results: Dictionary = {
 }
 
 var _occ_tests := [
-	{"id": "occ_01_block_a_front", "label": "Front of Block A & Split Portico (FULL)", "pos": Vector3(76.5, 0.0, -9.5), "cam_override": Vector3(76.5, 5.5, -16.5), "bldg": "bldg_block_a", "expect": "FULL"},
-	{"id": "occ_02_block_a_behind_f0", "label": "Behind Block A West Wing (OCC_0: Floor 0 Only)", "pos": Vector3(46.0, 0.0, -45.0), "bldg": "bldg_block_a", "expect": "OCC_0"},
-	{"id": "occ_03_block_a_behind_f0_center", "label": "Behind Block A Center (OCC_0: Floor 0 Only)", "pos": Vector3(76.5, 0.0, -45.5), "bldg": "bldg_block_a", "expect": "OCC_0"},
-	{"id": "occ_04_block_a_lau1_stairs", "label": "Block A Floor 1 Portico Deck (OCC_1: Floor 0-1 Only)", "pos": Vector3(76.5, 4.15, -17.5), "bldg": "bldg_block_a", "expect": "OCC_1"},
-	{"id": "occ_05_block_a_lau1_inside", "label": "Block A Floor 1 Sanh A Interior (OCC_1)", "pos": Vector3(76.5, 4.15, -24.5), "bldg": "bldg_block_a", "expect": "OCC_1"},
-	{"id": "occ_06_bookshop_behind", "label": "Behind Gate 2 Bookshop (OCC_0 + Player Silhouette)", "pos": Vector3(5.0, 0.0, -14.2), "bldg": "bldg_gate2_bookshop", "expect": "OCC_0"},
-	{"id": "occ_07_block_b_behind", "label": "Behind 7F Block B (OCC_0)", "pos": Vector3(80.0, 0.0, -104.5), "bldg": "bldg_block_b", "expect": "OCC_0"},
-	{"id": "occ_08_gate2_walk_blit", "label": "Gate 2 Live Walk Blitted Screen (Zero Scanlines)", "pos": Vector3(13.81, 0.0, 2.0), "bldg": "bldg_block_a", "expect": "FULL"},
+	{"id": "occ_01_courtyard_corner_clean", "label": "User Screenshot Corner (Zero Z-Fighting!)", "pos": Vector3(17.5, 0.0, -13.5), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01},
+	{"id": "occ_02_block_a_10steps_full", "label": "10+ Steps West of Block A (FULL op=1.0)", "pos": Vector3(9.5, 0.0, -44.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01},
+	{"id": "occ_03_block_a_5steps_fade", "label": "5 Steps West / Card Booth (FADE op~0.50)", "pos": Vector3(13.65, 0.0, -48.0), "bldg": "bldg_block_a", "expect": "FADE_0", "op_min": 0.35, "op_max": 0.65},
+	{"id": "occ_04_block_a_2steps_fade", "label": "2 Steps West of Block A (FADE op~0.10)", "pos": Vector3(15.9, 0.0, -45.0), "bldg": "bldg_block_a", "expect": "FADE_0", "op_min": 0.04, "op_max": 0.25},
+	{"id": "occ_05_block_a_truly_behind", "label": "Truly Behind Block A (OCC_0 op=0.0)", "pos": Vector3(24.0, 0.0, -45.0), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01},
+	{"id": "occ_06_block_a_lau1_stairs", "label": "Block A Floor 1 Portico (OCC_1 op=0.0)", "pos": Vector3(76.5, 4.18, -18.0), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01},
+	{"id": "occ_07_bookshop_behind", "label": "Behind Gate 2 Bookshop (OCC_0 + Silhouette)", "pos": Vector3(5.0, 0.0, -14.2), "bldg": "bldg_gate2_bookshop", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01},
+	{"id": "occ_08_z54_seam_check", "label": "Z=-54m Card Booth Ground Seam Check", "pos": Vector3(13.65, 0.0, -51.0), "bldg": "bldg_block_a", "expect": "FADE_0", "op_min": 0.35, "op_max": 0.65},
 ]
 var _occ_idx: int = 0
 
@@ -40,7 +45,7 @@ var _occ_idx: int = 0
 func _process(delta: float) -> bool:
 	_phase_time += delta
 	match _phase:
-		0:
+		Phase.BOOT:
 			# Request borderless 1280x720 so tiling WMs keep exact 2x integer layout
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
 			DisplayServer.window_set_size(Vector2i(1280, 720))
@@ -61,13 +66,12 @@ func _process(delta: float) -> bool:
 				_results["errors"].append("Missing core nodes: player=%s cam=%s occ=%s" % [str(_player), str(_cam_rig), str(_occlusion)])
 				_finish()
 				return true
-			_phase = 1
+			_phase = Phase.SETTLE_EAST
 			_frame_in_phase = 0
 			_phase_time = 0.0
 			return false
 
-		1:
-			# Settle 10 frames at Gate 2 start before walking East
+		Phase.SETTLE_EAST:
 			_frame_in_phase += 1
 			if _frame_in_phase == 1:
 				_teleport(Vector3(14.0, 0.0, 2.1))
@@ -76,13 +80,12 @@ func _process(delta: float) -> bool:
 				if blit:
 					_results["blit_rect"] = [int(blit.position.x), int(blit.position.y), int(blit.size.x), int(blit.size.y)]
 				Input.action_press("move_right")
-				_phase = 2
+				_phase = Phase.WALK_EAST
 				_frame_in_phase = 0
 				_phase_time = 0.0
 			return false
 
-		2:
-			# Phase 2: Walk East along 280 ADV sidewalk & asphalt (14 frames, capture every frame!)
+		Phase.WALK_EAST:
 			_frame_in_phase += 1
 			if _frame_in_phase >= 3 and _frame_in_phase <= 16:
 				var idx := _frame_in_phase - 3
@@ -92,21 +95,19 @@ func _process(delta: float) -> bool:
 			if _frame_in_phase >= 17:
 				Input.action_release("move_right")
 				_teleport(Vector3(13.81, 0.0, -3.5))
-				_phase = 3
+				_phase = Phase.SETTLE_NORTH
 				_frame_in_phase = 0
 			return false
 
-		3:
-			# Settle 8 frames before walking North into courtyard/West Spine
+		Phase.SETTLE_NORTH:
 			_frame_in_phase += 1
 			if _frame_in_phase >= 8:
 				Input.action_press("move_up")
-				_phase = 4
+				_phase = Phase.WALK_NORTH
 				_frame_in_phase = 0
 			return false
 
-		4:
-			# Phase 4: Walk North into courtyard / Block A drive (14 frames)
+		Phase.WALK_NORTH:
 			_frame_in_phase += 1
 			if _frame_in_phase >= 3 and _frame_in_phase <= 16:
 				var idx := _frame_in_phase - 3
@@ -115,15 +116,13 @@ func _process(delta: float) -> bool:
 				_results["motion_north"].append(_frame_meta(idx, path))
 			if _frame_in_phase >= 17:
 				Input.action_release("move_up")
-				# Setup Phase 5: Physical stair climb from base of Block A Grand Stairs!
 				_teleport(Vector3(75.5, 0.0, -9.2))
-				_phase = 5
+				_phase = Phase.STAIR_CLIMB
 				_frame_in_phase = 0
 				_phase_time = 0.0
 			return false
 
-		5:
-			# Phase 5: Physically jog up Block A Grand Central Stairs to Floor 1 (+4.15m) using real elapsed seconds!
+		Phase.STAIR_CLIMB:
 			_frame_in_phase += 1
 			if _frame_in_phase == 4:
 				Input.action_press("move_up")
@@ -141,14 +140,13 @@ func _process(delta: float) -> bool:
 				print("STAIR_CLIMB: elapsed=%.2fs frames=%d pos=%s state=%s" % [
 					_phase_time, _frame_in_phase, str(_player.global_position), _results["stair_climb"]["block_a_state"]
 				])
-				_phase = 6
+				_phase = Phase.OCCLUSION_SWEEP
 				_occ_idx = 0
 				_frame_in_phase = 0
 				_phase_time = 0.0
 			return false
 
-		6:
-			# Phase 6: Deterministic building occlusion captures across all 8 test spots
+		Phase.OCCLUSION_SWEEP:
 			if _occ_idx >= _occ_tests.size():
 				_finish()
 				return true
@@ -168,22 +166,26 @@ func _process(delta: float) -> bool:
 				if String(t["id"]) == "occ_08_gate2_walk_blit":
 					Input.action_release("move_right")
 				var actual := String(_occlusion.call("get_building_state", String(t["bldg"])))
+				var actual_op := float(_occlusion.call("get_building_opacity", String(t["bldg"])))
 				var expected := String(t["expect"])
+				var op_min := float(t.get("op_min", 0.0))
+				var op_max := float(t.get("op_max", 1.0))
 				var path := "%s/occ/%s.png" % [OUT_DIR, String(t["id"])]
 				_capture_screen(path)
-				var passed := (actual == expected)
+				var passed := (actual == expected) and (actual_op >= op_min) and (actual_op <= op_max)
 				_results["occlusion_checks"].append({
 					"id": String(t["id"]),
 					"label": String(t["label"]),
 					"bldg": String(t["bldg"]),
 					"expected": expected,
 					"actual": actual,
+					"opacity": snappedf(actual_op, 0.01),
 					"passed": passed,
 					"path": path,
 					"player_pos": [_player.global_position.x, _player.global_position.y, _player.global_position.z],
 				})
-				print("OCCLUSION %s: bldg=%s expected=%s actual=%s -> %s" % [
-					String(t["id"]), String(t["bldg"]), expected, actual, "PASS" if passed else "FAIL"
+				print("OCCLUSION %s: bldg=%s expected=%s actual=%s op=%.2f -> %s" % [
+					String(t["id"]), String(t["bldg"]), expected, actual, actual_op, "PASS" if passed else "FAIL"
 				])
 				_occ_idx += 1
 				_frame_in_phase = 0
@@ -195,7 +197,7 @@ func _process(delta: float) -> bool:
 func _teleport(pos: Vector3) -> void:
 	_player.velocity = Vector3.ZERO
 	_player.global_position = pos
-	_occlusion.call("update_occlusion", pos)
+	_occlusion.call("update_occlusion", pos, 0.016, true)
 	_cam_rig.call("snap_immediately", pos)
 
 

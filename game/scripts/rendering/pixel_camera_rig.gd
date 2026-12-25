@@ -26,10 +26,12 @@ var _smooth_focus: Vector3 = Vector3.ZERO
 var _initialized: bool = false
 var _blit_mat: ShaderMaterial = null
 var _blit_scale: int = 2
+var _use_integer_blit: bool = true
 
 
-func set_blit_scale(scale_i: int) -> void:
+func set_blit_scale(scale_i: int, use_integer: bool = true) -> void:
 	_blit_scale = maxi(1, scale_i)
+	_use_integer_blit = use_integer
 	if _initialized:
 		_update_snapped_camera()
 
@@ -114,10 +116,10 @@ func _update_snapped_camera() -> void:
 	var fx := (proj_x - snapped_x) / texel_size
 	var fy := (proj_y - snapped_y) / texel_size
 
-	# Quantize sub-pixel blit offset to exact physical screen pixel increments (0.0 at 1x, 1/s at >=2x).
-	# Mathematically prevents floor() boundary jitter, horizontal scanlines, and tearing at ALL scales!
 	var sub_px := Vector2.ZERO
-	if _blit_scale >= 2:
+	if not _use_integer_blit:
+		sub_px = Vector2(fx, -fy)
+	elif _blit_scale >= 2:
 		var s := float(_blit_scale)
 		sub_px = Vector2(
 			floorf(fx * s) / s,

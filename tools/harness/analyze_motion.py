@@ -1,20 +1,9 @@
 #!/usr/bin/env python3
-"""
-HCMUE Tales v2.3 — Live-Motion Shimmer, Scanline & Building-Occlusion Analyzer
-Reads real blitted 1280x720 frames produced by playtest_motion_harness.gd and measures:
-  1. Motion-compensated ground flicker / shimmer (residual MAD & % flickering pixels > 18/255)
-  2. Horizontal row-alternation & 1D FFT periodic scanline artifacts (post-blit 1280x720 AND native 640x360)
-  3. Multi-floor building occlusion assertions (FULL / OCC_0 / OCC_1) + physical stair climb to Lầu 1
-  4. Generates labeled visual proof contact sheets for Art Director review:
-       - tools/harness/out/playtest_motion_sheet.png
-       - tools/harness/out/playtest_shimmer_diff.png
-"""
 import json
-import math
 import sys
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 OUT_DIR = Path("/home/kimhoanglong/agent-collab/hcmue-tale/tools/harness/out")
 PT_DIR = OUT_DIR / "playtest"
@@ -22,6 +11,10 @@ REPORT_PATH = PT_DIR / "playtest_report.json"
 
 PX_PER_M_X = 38.4
 PX_PER_M_YZ = 27.15290039756
+GROUND_REGION_START_RATIO = 0.55
+MAX_BLIT_ROW_ALT = 1.5
+MAX_FFT_PEAK_RATIO = 12.0
+MAX_DIAG_STRIPE = 4.5
 
 
 def load_active_rgb(path: str, blit_rect: list) -> np.ndarray:
@@ -35,20 +28,33 @@ def load_active_rgb(path: str, blit_rect: list) -> np.ndarray:
     return im[y0:y1, x0:x1]
 
 
+def _shift_bilinear(img: np.ndarray, dx: float, dy: float) -> np.ndarray:
+    h, w, _ = img.shape
+    ys = np.clip(np.arange(h, dtype=np.float32) + dy, 0.0, h - 1.001)
+    xs = np.clip(np.arange(w, dtype=np.float32) + dx, 0.0, w - 1.001)
+    y0 = np.floor(ys).astype(np.int32)
+    x0 = np.floor(xs).astype(np.int32)
+    wy = (ys - y0)[:, None, None]
+    wx = (xs - x0)[None, :, None]
+    c00 = img[y0[:, None], x0[None, :]]
+    c10 = img[y0[:, None], x0[None, :] + 1]
+    c01 = img[y0[:, None] + 1, x0[None, :]]
+    c11 = img[y0[:, None] + 1, x0[None, :] + 1]
+    return (c00 * (1.0 - wx) + c10 * wx) * (1.0 - wy) + (c01 * (1.0 - wx) + c11 * wx) * wy
+
+
 def analyze_sequence_shimmer(name: str, frames_meta: list, blit_rect: list) -> dict:
-    """Align consecutive active WorldBlitRect frames using exact integer pixel shift best-fit
-    and measure static-world pixel shimmer excluding the center moving player sprite."""
     imgs = [load_active_rgb(m["path"], blit_rect) for m in frames_meta]
     h, w, _ = imgs[0].shape
     scale_x = w / 640.0
     scale_y = h / 360.0
+    is_fractional = (w % 640 != 0) or (h % 360 != 0)
 
     pair_mads = []
     pair_flicker_pcts = []
     worst_diff_vis = None
     worst_mad = -1.0
 
-    # Mask out center moving player avatar & border margin scaled to active resolution
     pad = int(round(12 * scale_x))
     mask = np.ones((h, w), dtype=bool)
     mask[:pad, :] = False
@@ -68,13 +74,14 @@ def analyze_sequence_shimmer(name: str, frames_meta: list, blit_rect: list) -> d
         s0 = frames_meta[i]["subpixel_offset"]
         s1 = frames_meta[i + 1]["subpixel_offset"]
 
-        # Moving camera +X shifts world -X on screen; moving camera -Z shifts world +Y on screen
         dx_virt = -(((c1[0] - c0[0]) * PX_PER_M_X) + (s1[0] - s0[0]))
         dz_cam = c1[2] - c0[2]
         dy_virt = (-(dz_cam) * PX_PER_M_YZ) - (s1[1] - s0[1])
 
-        est_dx = int(round(dx_virt * scale_x))
-        est_dy = int(round(dy_virt * scale_y))
+        exact_dx = dx_virt * scale_x
+        exact_dy = dy_virt * scale_y
+        est_dx = int(round(exact_dx))
+        est_dy = int(round(exact_dy))
 
         best_mad = 1e9
         best_diff = None
@@ -94,6 +101,17 @@ def analyze_sequence_shimmer(name: str, frames_meta: list, blit_rect: list) -> d
                 if mad < best_mad:
                     best_mad = mad
                     best_diff = (diff, sub_m, y0_a, y1_a, x0_a, x1_a)
+
+        if is_fractional:
+            shifted_b = _shift_bilinear(b, exact_dx, exact_dy)
+            y0_a, y1_a = pad, h - pad
+            x0_a, x1_a = pad, w - pad
+            diff_f = np.abs(a[y0_a:y1_a, x0_a:x1_a] - shifted_b[y0_a:y1_a, x0_a:x1_a]).mean(axis=2)
+            sub_m = mask[y0_a:y1_a, x0_a:x1_a]
+            mad_f = float(diff_f[sub_m].mean())
+            if mad_f < best_mad:
+                best_mad = mad_f
+                best_diff = (diff_f, sub_m, y0_a, y1_a, x0_a, x1_a)
 
         diff_map, sub_m, y0_a, y1_a, x0_a, x1_a = best_diff
         flicker_pct = float((diff_map[sub_m] > 18.0).mean() * 100.0)
@@ -128,28 +146,22 @@ def analyze_sequence_shimmer(name: str, frames_meta: list, blit_rect: list) -> d
 
 
 def analyze_scanlines(img_path: str, blit_rect: list) -> dict:
-    """Detect horizontal scanlines (odd/even row alternation & periodic vertical FFT spikes)
-    AND diagonal scanlines strictly on the active WorldBlitRect."""
     rgb = load_active_rgb(img_path, blit_rect)
     luma = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
     h, w = luma.shape
     scale_i = max(1, int(round(h / 360.0)))
 
-    # Downsample to native 640x360 virtual grid cleanly
     if scale_i > 1 and h == 360 * scale_i and w == 640 * scale_i:
         native = luma.reshape(360, scale_i, 640, scale_i).mean(axis=(1, 3))
-        # At >=2x integer scale, odd/even screen rows inside each virtual pixel should match (~0.0)
-        g_full = luma[int(h * 0.55):, :]
+        g_full = luma[int(h * GROUND_REGION_START_RATIO):, :]
         rm = g_full.mean(axis=1)
         m_len = min(len(rm[0::2]), len(rm[1::2]))
         blit_row_alt = float(np.abs(rm[0::2][:m_len] - rm[1::2][:m_len]).mean())
     else:
         native = luma
-        # At 1x native 640x360, there is no sub-row scaling; check true CRT scanline alternation via FFT & 2nd diff
         blit_row_alt = 0.0
 
-    # Check native 360-row alternating stripe energy on ground region (bottom 45% = street/courtyard ground)
-    ground = native[int(native.shape[0] * 0.55):, :]
+    ground = native[int(native.shape[0] * GROUND_REGION_START_RATIO):, :]
     g_row_means = ground.mean(axis=1)
     hp_y = np.abs(g_row_means[1:-1] - 0.5 * (g_row_means[:-2] + g_row_means[2:]))
     native_row_stripe = float(hp_y.mean())
@@ -168,8 +180,11 @@ def analyze_scanlines(img_path: str, blit_rect: list) -> dict:
     diag_arr = np.array(diag_prof, dtype=np.float32)
     diag_stripe = float(np.abs(diag_arr[1:-1] - 0.5 * (diag_arr[:-2] + diag_arr[2:])).mean()) if len(diag_arr) > 4 else 0.0
 
-    # Note: FFT peak ratio > 12 indicates periodic scanline stripes; crisp organic pixel art sits at 2.5..8.5
-    passed = blit_row_alt < 1.5 and fft_peak_ratio < 12.0 and diag_stripe < 4.5
+    passed = (
+        blit_row_alt < MAX_BLIT_ROW_ALT
+        and fft_peak_ratio < MAX_FFT_PEAK_RATIO
+        and diag_stripe < MAX_DIAG_STRIPE
+    )
     return {
         "file": Path(img_path).name,
         "active_size": f"{w}x{h}",
@@ -196,7 +211,8 @@ def make_contact_sheet(occ_checks: list, blit_rect: list, out_path: Path) -> Non
         y = pad + r * (th + hdr + pad)
         status = "PASS" if item["passed"] else "FAIL"
         col = (120, 240, 150) if item["passed"] else (255, 110, 110)
-        title = f"[{status}] {item['label']} ({item['actual']})"
+        op_str = f" op={item['opacity']:.2f}" if "opacity" in item else ""
+        title = f"[{status}] {item['label']} ({item['actual']}{op_str})"
         draw.text((x + 6, y + 8), title, fill=col)
         raw = Image.open(item["path"]).convert("RGB")
         cropped = raw.crop((bx, by, min(raw.width, bx + bw), min(raw.height, by + bh)))

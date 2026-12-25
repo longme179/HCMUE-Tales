@@ -1,13 +1,26 @@
 extends Node
 class_name BuildingOcclusionController
-## Clean Per-Floor Building Visibility & Occlusion Controller (ZERO scanlines, ZERO Bayer dither!).
-## When the player walks BEHIND (North of) a building in the -45 deg camera occlusion zone:
-##   - All floors strictly ABOVE the player's current floor level + Roof become invisible
-##     using GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY (preserves full 1:1 3D shadows!).
-##   - ONLY the floor slab and walls of the player's CURRENT floor level (plus lower supporting floors)
-##     remain 100% fully visible!
 
+const STEP_LENGTH_M := 0.75
+const FADE_START_STEPS := 10.0
+const FADE_START_M := STEP_LENGTH_M * FADE_START_STEPS
+const FADE_SPEED := 4.5
+const FADE_SHADER_PATH := "res://shaders/pixel_lit_3d_fade.gdshader"
+const FRONT_FACADE_MARGIN_M := 0.35
+const BEHIND_SOUTH_MARGIN_M := 0.60
+const PLAYER_TORSO_Y_M := 0.85
+const MIN_OCCLUSION_DEPTH_M := 2.5
+const MAX_OCCLUSION_DEPTH_M := 22.0
+const STAIR_CLIMB_MIN_Y_M := 0.35
+const STAIR_ZONE_SOUTH_M := 8.5
+const STAIR_ZONE_NORTH_M := 20.0
+
+var _fade_shader: Shader
 var _buildings: Array[Dictionary] = []
+
+
+func _ready() -> void:
+	_fade_shader = load(FADE_SHADER_PATH) as Shader
 
 
 func register_building(
@@ -23,6 +36,19 @@ func register_building(
 	roof_meshes: Array,
 	labels: Array = []
 ) -> void:
+	var orig_mats: Dictionary = {}
+	var all_meshes: Array = []
+	for arr in floor_meshes.values():
+		all_meshes.append_array(arr)
+	for arr in floor_caps.values():
+		all_meshes.append_array(arr)
+	all_meshes.append_array(roof_meshes)
+
+	for m in all_meshes:
+		if is_instance_valid(m) and m is MeshInstance3D:
+			var mi := m as MeshInstance3D
+			orig_mats[mi.get_instance_id()] = mi.material_override
+
 	_buildings.append({
 		"id": id,
 		"x_min": x_min,
@@ -35,72 +61,206 @@ func register_building(
 		"floor_caps": floor_caps,
 		"roof_meshes": roof_meshes,
 		"labels": labels,
-		"last_state": "",
+		"orig_mats": orig_mats,
+		"fade_mats": {},
+		"upper_opacity": 1.0,
+		"target_opacity": 1.0,
+		"cur_floor": 0,
+		"last_state": "FULL",
 	})
 
 
-func update_occlusion(player_pos: Vector3) -> void:
+func update_occlusion(player_pos: Vector3, delta: float = 0.016, snap: bool = false) -> void:
+	if _fade_shader == null:
+		_fade_shader = load(FADE_SHADER_PATH) as Shader
+
 	for b in _buildings:
-		var x_min: float = b["x_min"]
-		var x_max: float = b["x_max"]
-		var z_min: float = b["z_min"]
-		var z_max: float = b["z_max"]
-		var total_h: float = b["total_h"]
+		var eval := _evaluate_target(b, player_pos)
+		var target_op: float = eval["opacity"]
+		var cur_floor: int = eval["cur_floor"]
+		b["target_opacity"] = target_op
+		b["cur_floor"] = cur_floor
 
-		# Camera looks from (+Z, +Y) toward (-Z, 0) at -45 deg.
-		# Player is occluded when horizontally inside building span and North of building's South face
-		# within the building's vertical projection distance (z_min - total_h).
-		var in_x := player_pos.x >= x_min - 2.8 and player_pos.x <= x_max + 2.8
-		var in_z := player_pos.z <= z_max - 0.35 and player_pos.z >= z_min - (total_h + 3.0)
-		var occluded := in_x and in_z
+		var prev_op: float = b["upper_opacity"]
+		var new_op: float = target_op if snap else move_toward(prev_op, target_op, FADE_SPEED * maxf(delta, 0.001))
+		b["upper_opacity"] = new_op
 
-		var elevs: Array[float] = b["elevations"]
-		var cur_floor := 0
-		if occluded:
-			for i in range(elevs.size()):
-				if player_pos.y + 0.45 >= elevs[i]:
-					cur_floor = i
-
-		var state_key := ("OCC_%d" % cur_floor) if occluded else "FULL"
-		if String(b["last_state"]) == state_key:
+		var state_key := _state_for(new_op, cur_floor)
+		var needs_apply := (absf(new_op - prev_op) > 0.001) or (String(b["last_state"]) != state_key) or snap
+		if not needs_apply:
 			continue
 		b["last_state"] = state_key
+		_apply_building_opacity(b, new_op, cur_floor)
 
-		var fmeshes: Dictionary = b["floor_meshes"]
-		var fcaps: Dictionary = b["floor_caps"]
-		var rmeshes: Array = b["roof_meshes"]
-		var lbls: Array = b["labels"]
 
-		if not occluded:
-			# Full building visible (normal front-facing view!)
-			for f_key in fmeshes.keys():
-				_set_meshes_visible(fmeshes[f_key], true)
-			for c_key in fcaps.keys():
-				_set_meshes_visible(fcaps[c_key], true)
-			_set_meshes_visible(rmeshes, true)
-			for l in lbls:
-				if is_instance_valid(l):
-					(l as Node3D).visible = true
+func _evaluate_target(b: Dictionary, player_pos: Vector3) -> Dictionary:
+	var x_min: float = b["x_min"]
+	var x_max: float = b["x_max"]
+	var z_min: float = b["z_min"]
+	var z_max: float = b["z_max"]
+	var total_h: float = b["total_h"]
+	var elevs: Array[float] = b["elevations"]
+
+	var cur_floor := 0
+	for i in range(elevs.size()):
+		if player_pos.y + 0.45 >= elevs[i]:
+			cur_floor = i
+
+	var stair_eval := _evaluate_stair_climb_target(x_min, x_max, z_min, z_max, elevs, cur_floor, player_pos)
+	if not stair_eval.is_empty():
+		return stair_eval
+
+	if player_pos.z > z_max - FRONT_FACADE_MARGIN_M:
+		return {"opacity": 1.0, "cur_floor": 0}
+
+	var occ_depth := clampf(total_h - (player_pos.y + PLAYER_TORSO_Y_M), MIN_OCCLUSION_DEPTH_M, MAX_OCCLUSION_DEPTH_M)
+	var bz_south := z_max - BEHIND_SOUTH_MARGIN_M
+	var bz_north := z_min - occ_depth
+
+	var dx := 0.0
+	if player_pos.x < x_min:
+		dx = x_min - player_pos.x
+	elif player_pos.x > x_max:
+		dx = player_pos.x - x_max
+
+	var dz := 0.0
+	if player_pos.z < bz_north:
+		dz = bz_north - player_pos.z
+	elif player_pos.z > bz_south:
+		dz = player_pos.z - bz_south
+
+	var dist := sqrt(dx * dx + dz * dz)
+	if dist <= 0.001:
+		return {"opacity": 0.0, "cur_floor": cur_floor}
+	if dist >= FADE_START_M:
+		return {"opacity": 1.0, "cur_floor": cur_floor}
+
+	var t := clampf(dist / FADE_START_M, 0.0, 1.0)
+	return {"opacity": _smooth_fade(t), "cur_floor": cur_floor}
+
+
+func _evaluate_stair_climb_target(
+	x_min: float,
+	x_max: float,
+	z_min: float,
+	z_max: float,
+	elevs: Array[float],
+	cur_floor: int,
+	player_pos: Vector3
+) -> Dictionary:
+	if elevs.size() <= 1 or player_pos.y <= STAIR_CLIMB_MIN_Y_M:
+		return {}
+	if player_pos.x < x_min or player_pos.x > x_max:
+		return {}
+	if player_pos.z > z_max + STAIR_ZONE_SOUTH_M or player_pos.z < z_min - STAIR_ZONE_NORTH_M:
+		return {}
+	var f1_h := elevs[1]
+	var climb_t := clampf((f1_h - 0.25 - player_pos.y) / maxf(0.5, f1_h - 0.60), 0.0, 1.0)
+	return {"opacity": _smooth_fade(climb_t), "cur_floor": maxi(1, cur_floor)}
+
+
+func _smooth_fade(t: float) -> float:
+	return t * t * (3.0 - 2.0 * t)
+
+
+func _state_for(op: float, cur_floor: int) -> String:
+	if op >= 0.995:
+		return "FULL"
+	if op <= 0.005:
+		return "OCC_%d" % cur_floor
+	return "FADE_%d" % cur_floor
+
+
+func _apply_building_opacity(b: Dictionary, upper_op: float, cur_floor: int) -> void:
+	var fmeshes: Dictionary = b["floor_meshes"]
+	var fcaps: Dictionary = b["floor_caps"]
+	var rmeshes: Array = b["roof_meshes"]
+	var lbls: Array = b["labels"]
+
+	for f_key in fmeshes.keys():
+		var fi := int(f_key)
+		var op := 1.0 if fi <= cur_floor else upper_op
+		_apply_mesh_group(b, fmeshes[f_key], op)
+
+	for c_key in fcaps.keys():
+		var ci := int(c_key)
+		var op := 1.0 if ci < cur_floor else upper_op
+		_apply_mesh_group(b, fcaps[c_key], op)
+
+	_apply_mesh_group(b, rmeshes, upper_op)
+
+	for l in lbls:
+		if is_instance_valid(l) and l is Label3D:
+			var lbl := l as Label3D
+			lbl.visible = upper_op > 0.05
+			var mod := lbl.modulate
+			mod.a = upper_op
+			lbl.modulate = mod
+
+
+func _apply_mesh_group(b: Dictionary, meshes: Array, op: float) -> void:
+	var orig_mats: Dictionary = b["orig_mats"]
+	var fade_mats: Dictionary = b["fade_mats"]
+
+	for m in meshes:
+		if not is_instance_valid(m) or not (m is Node3D):
+			continue
+		var n3 := m as Node3D
+		if op <= 0.005:
+			n3.visible = false
+			continue
+
+		n3.visible = true
+		if not (m is MeshInstance3D):
+			continue
+		var mi := m as MeshInstance3D
+		var iid := mi.get_instance_id()
+		var orig: Material = orig_mats.get(iid, mi.material_override)
+
+		if op >= 0.995:
+			mi.material_override = orig
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		else:
-			# Occluded: hide all upper floors (> cur_floor), ceiling cap of cur_floor, and roof!
-			# Keep ONLY floors & walls up to and including cur_floor 100% fully visible!
-			for f_key in fmeshes.keys():
-				var fi := int(f_key)
-				_set_meshes_visible(fmeshes[f_key], fi <= cur_floor)
-			for c_key in fcaps.keys():
-				var ci := int(c_key)
-				_set_meshes_visible(fcaps[c_key], ci < cur_floor)
-			_set_meshes_visible(rmeshes, false)
-			for l in lbls:
-				if is_instance_valid(l):
-					(l as Node3D).visible = false
+			var fmat: ShaderMaterial = fade_mats.get(iid, null)
+			if fmat == null and orig is ShaderMaterial and _fade_shader != null:
+				fmat = _make_fade_material(orig as ShaderMaterial)
+				fade_mats[iid] = fmat
+			if fmat != null:
+				fmat.set_shader_parameter("building_opacity", op)
+				mi.material_override = fmat
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if op >= 0.35 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _make_fade_material(src: ShaderMaterial) -> ShaderMaterial:
+	var dst := ShaderMaterial.new()
+	dst.shader = _fade_shader
+	for pname in [
+		"albedo_tex", "normal_tex", "orm_tex", "emissive_tex",
+		"use_normal_map", "use_orm_map", "use_emissive_map",
+		"normal_strength", "emissive_energy", "alpha_scissor",
+		"uv_scale", "uv_offset", "tint_color",
+		"shadow_tint", "shadow_floor", "rim_strength", "light_banding",
+		"ground_ao_height", "ground_ao_strength", "receive_cloud_shadows",
+	]:
+		var val = src.get_shader_parameter(pname)
+		if val != null:
+			dst.set_shader_parameter(pname, val)
+	dst.set_shader_parameter("building_opacity", 1.0)
+	return dst
 
 
 func is_building_occluded(id: String) -> bool:
 	for b in _buildings:
 		if String(b["id"]) == id:
-			return String(b["last_state"]).begins_with("OCC_")
+			return float(b["upper_opacity"]) <= 0.005
 	return false
+
+
+func get_building_opacity(id: String) -> float:
+	for b in _buildings:
+		if String(b["id"]) == id:
+			return float(b["upper_opacity"])
+	return 1.0
 
 
 func get_building_state(id: String) -> String:
@@ -108,11 +268,3 @@ func get_building_state(id: String) -> String:
 		if String(b["id"]) == id:
 			return String(b["last_state"])
 	return "UNKNOWN"
-
-
-func _set_meshes_visible(meshes: Array, show_mesh: bool) -> void:
-	# Toggle real visibility (NOT SHADOWS_ONLY) so hidden upper floors & roofs do not dump
-	# huge dark-navy shadows over the player and cutaway current-floor interior!
-	for m in meshes:
-		if is_instance_valid(m) and m is Node3D:
-			(m as Node3D).visible = show_mesh

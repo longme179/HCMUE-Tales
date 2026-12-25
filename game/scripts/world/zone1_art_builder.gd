@@ -93,13 +93,13 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 		z1, Vector3(75.12, 0.03, -4.2), Vector2(12.0, 8.4),
 		"res://assets/sprites/tiles_v2/tile_courtyard_plaza_v2"
 	)
-	# West Spine Road Terrazzo Pedestrian Sidewalks on BOTH flanks (Z = -12.0..-50.0m)
+	# West Spine Road Terrazzo Pedestrian Sidewalks on BOTH flanks (East flank starts cleanly at Z = -18.8m -> ZERO overlap with Courtyard Plaza!)
 	PixelMaterialFactory.make_ground_patch_metric(
 		z1, Vector3(7.15, 0.03, -31.0), Vector2(1.9, 38.0),
 		"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2"
 	)
 	PixelMaterialFactory.make_ground_patch_metric(
-		z1, Vector3(16.45, 0.03, -31.0), Vector2(1.9, 38.0),
+		z1, Vector3(16.45, 0.03, -34.4), Vector2(1.9, 31.2),
 		"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2"
 	)
 
@@ -131,7 +131,7 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 	var lawns := [
 		{"x0": 18.5, "x1": 69.0, "z0": -0.7, "z1": -8.2},
 		{"x0": 81.2, "x1": 134.0, "z0": -0.7, "z1": -8.2},
-		{"x0": -1.5, "x1": 6.1, "z0": -14.0, "z1": -45.0},
+		{"x0": -0.35, "x1": 6.1, "z0": -14.0, "z1": -45.0},
 	]
 	for lw in lawns:
 		var lx0: float = lw["x0"]
@@ -185,7 +185,7 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 		z1, Vector3(18.6, 0.8, 0.18), "res://assets/sprites/props_v2/prop_vine_canopy_v2", 0.03, true
 	)
 	PixelMaterialFactory.make_upright_sprite_metric(
-		z1, Vector3(22.2, 0.7, 0.18), "res://assets/sprites/props_v2/prop_vine_canopy_v2", 0.03, true
+		z1, Vector3(22.2, 0.7, 0.21), "res://assets/sprites/props_v2/prop_vine_canopy_v2", 0.03, true
 	)
 
 	# Gate 2 Bookshop & Guard Booth Complex (registered in harness_building AND BuildingOcclusionController!)
@@ -284,7 +284,7 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 	z1.add_child(gate1_node)
 
 	PixelMaterialFactory.make_upright_sprite_metric(
-		z1, Vector3(75.12, 0.0, 0.0), "res://assets/sprites/props_v2/prop_gate1_closed_v2", 0.0, true
+		z1, Vector3(75.12, 0.0, -0.04), "res://assets/sprites/props_v2/prop_gate1_closed_v2", 0.0, true
 	)
 	_add_static_box_collider(z1, Vector3(75.12, 0.0, 0.0), Vector3(8.0, 2.8, 0.5))
 	_add_interactable(z1, Vector3(75.12, 0.0, 0.8), "SPEAKER_NARRATOR", "narrator", "", ["OBJ_GATE1_1", "OBJ_GATE1_2"], 2.2)
@@ -552,9 +552,9 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 		)
 		ba_f2_meshes.append(col_hi)
 
-	# Projecting Portico Entablature Beam & Tall Central Mansard Dome Crown (Roof group!)
+	# Projecting Portico Entablature Beam & Tall Central Mansard Dome Crown (Roof group! Trimmed cleanly to Z = -18.30m -> ZERO roof/wall overlap!)
 	var ent := PixelMaterialFactory.make_floor_slice_metric(
-		block_a, Vector3(76.5, 18.35, -17.5), Vector3(26.5, 3.35, 2.8),
+		block_a, Vector3(76.5, 18.35, -17.20), Vector3(26.5, 3.35, 2.20),
 		"res://assets/sprites/buildings_v2/wall_block_a_upper_v2", "",
 		"res://assets/sprites/buildings_v2/roof_mansard_slate_v2", false
 	)
@@ -608,10 +608,10 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 	ramp_body.add_child(ramp_cs)
 	stairs_root.add_child(ramp_body)
 
-	# Walkable Lầu 1 Portico Landing Deck flush with top of stairs ramp (Y = 4.15m, Z = -17.50..-18.75m -> ZERO lip!)
-	_add_static_box_collider(block_a, Vector3(76.5, 3.85, -18.12), Vector3(25.0, 0.30, 1.26))
+	# Walkable Lầu 1 Portico Landing Deck flush with top of stairs ramp (Y = 4.18m, Z = -17.45..-18.43m -> ZERO lip, ZERO Floor 1 slab overlap!)
+	_add_static_box_collider(block_a, Vector3(76.5, 3.85, -17.94), Vector3(25.0, 0.30, 0.98))
 	PixelMaterialFactory.make_ground_patch_metric(
-		block_a, Vector3(76.5, 4.16, -18.12), Vector2(25.0, 1.26),
+		block_a, Vector3(76.5, 4.18, -17.94), Vector2(25.0, 0.98),
 		"res://assets/sprites/tiles_v2/tile_courtyard_plaza_v2"
 	)
 

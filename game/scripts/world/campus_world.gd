@@ -1,8 +1,6 @@
 extends Node
-## Master Controller for HCMUE Tales Seamless 1:1 3.06 ha Campus World (Sea of Stars v2.0 Pipeline).
-##   - Zone 1 (280 ADV, Gate 2, Gate 1, Full 118.2m Block A, West Spine -> Card Booth): 100% Sea of Stars Art!
-##   - Zones 2-6 (All 16 OSM Buildings across 181.3m x 274.7m): Exact 1:1 Metric Walkable Greybox!
-##   - Zero-Clutter Exploration HUD (F3 toggles 1:1 Real-World Metric & F4 Stopwatch Overlay).
+
+const DEFAULT_MORNING_HOUR := 8.5
 
 @onready var world_viewport: SubViewport = $WorldViewport
 @onready var world_root: Node3D = $WorldViewport/World3D
@@ -25,17 +23,14 @@ func _ready() -> void:
 	_occlusion.name = "BuildingOcclusionController"
 	add_child(_occlusion)
 
-	# Build 1:1 full 3.06 ha campus greybox (Zones 2-6) + 100% Sea of Stars Zone 1 Starting Map!
 	CampusGreyboxBuilder.build_full_campus_greybox(world_root, _occlusion)
 	Zone1ArtBuilder.build_zone1(world_root, _occlusion)
 	_spawn_player_and_npcs()
-	_occlusion.update_occlusion(_player.global_position)
+	_occlusion.update_occlusion(_player.global_position, 0.016, true)
 
-	# Ensure default crisp Saigon morning lighting (08:30) applies to all newly added night lamps
-	GameState.set_time_hour(8.5)
-	atmosphere.apply_hour(GameState.time_hour)
+	GameState.set_time_hour(DEFAULT_MORNING_HOUR)
+	atmosphere.apply_hour(DEFAULT_MORNING_HOUR)
 
-	# Wire UI & Camera
 	hud.dialogue_started.connect(func(): _player.movement_locked = true)
 	hud.dialogue_finished.connect(func(): _player.movement_locked = false)
 	hud.menu_toggled.connect(func(is_open: bool): _player.movement_locked = is_open)
@@ -56,21 +51,26 @@ func _setup_screen_blits() -> void:
 func _resize_integer_layout() -> void:
 	var win := get_viewport().get_visible_rect().size
 	var scale_i := maxi(1, mini(int(floor(win.x / 640.0)), int(floor(win.y / 360.0))))
-	var target_sz := Vector2(640 * scale_i, 360 * scale_i)
+	var int_sz := Vector2(640 * scale_i, 360 * scale_i)
+	var fit_scale := minf(win.x / 640.0, win.y / 360.0)
+	var use_integer := (float(scale_i) / maxf(0.01, fit_scale)) >= 0.92 or fit_scale < 1.05
+	var target_sz := int_sz if use_integer else (Vector2(640.0, 360.0) * fit_scale).floor()
 	var top_left := ((win - target_sz) * 0.5).floor()
 	for rect in [world_blit, ui_blit]:
 		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		rect.stretch_mode = TextureRect.STRETCH_SCALE
 		rect.position = top_left
 		rect.size = target_sz
+	if world_blit.material is ShaderMaterial:
+		(world_blit.material as ShaderMaterial).set_shader_parameter("is_integer_scale", use_integer)
 	if camera_rig and camera_rig.has_method("set_blit_scale"):
-		camera_rig.set_blit_scale(scale_i)
+		camera_rig.set_blit_scale(scale_i if use_integer else maxi(2, int(round(fit_scale))), use_integer)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _player:
 		if _occlusion:
-			_occlusion.update_occlusion(_player.global_position)
+			_occlusion.update_occlusion(_player.global_position, delta, false)
 		hud.update_metric_overlay(_player, _zone_label_for_pos(_player.global_position))
 
 
@@ -110,7 +110,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("toggle_showcase"):
 		get_tree().change_scene_to_file("res://scenes/tools/AssetShowcase3D.tscn")
 	elif event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_BRACKETLEFT:
+		if event.keycode == KEY_F11 or (event.keycode == KEY_ENTER and event.alt_pressed):
+			var mode := DisplayServer.window_get_mode()
+			DisplayServer.window_set_mode(
+				DisplayServer.WINDOW_MODE_WINDOWED if mode == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN
+			)
+		elif event.keycode == KEY_BRACKETLEFT:
 			GameState.set_time_hour(GameState.time_hour - 1.0)
 		elif event.keycode == KEY_BRACKETRIGHT:
 			GameState.set_time_hour(GameState.time_hour + 1.0)

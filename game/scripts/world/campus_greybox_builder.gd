@@ -9,6 +9,10 @@ class_name CampusGreyboxBuilder
 ##     current floor slab & perimeter walls 100% visible!
 
 const DATA_PATH := "res://data/campus_micro_data.json"
+const SEAM_BACKING_Y := -0.030
+const BASE_GROUND_Y := 0.0
+const OUTDOOR_ZONE_TIER_Y := 0.035
+const INTERNAL_ROAD_TIER_Y := 0.065
 
 const BUILDING_HEIGHTS_M := {
 	"bldg_link_a_c": 7.8,
@@ -67,13 +71,16 @@ static func build_full_campus_greybox(parent: Node3D, occlusion: BuildingOcclusi
 	floor_body.add_child(fcs)
 	root.add_child(floor_body)
 
-	# 2. Full-campus greybox ground base starting STRICTLY at Z = -54.0m (ZERO overlap with Zone 1!)
 	PixelMaterialFactory.make_ground_patch_metric(
-		root, Vector3(89.0, 0.0, -99.0), Vector2(206.0, 90.0),
-		"res://assets/sprites/tiles_v2/tile_greybox_campus_v2"
+		root, Vector3(86.0, SEAM_BACKING_Y, -131.0), Vector2(244.0, 314.0),
+		"res://assets/sprites/tiles_v2/tile_campus_drive_v2"
 	)
 	PixelMaterialFactory.make_ground_patch_metric(
-		root, Vector3(32.0, 0.0, -215.0), Vector2(92.0, 142.0),
+		root, Vector3(89.0, BASE_GROUND_Y, -99.0), Vector2(206.0, 90.0),
+		"res://assets/sprites/tiles_v2/tile_campus_drive_v2"
+	)
+	PixelMaterialFactory.make_ground_patch_metric(
+		root, Vector3(32.0, BASE_GROUND_Y, -215.0), Vector2(92.0, 142.0),
 		"res://assets/sprites/tiles_v2/tile_greybox_campus_v2"
 	)
 
@@ -83,18 +90,20 @@ static func build_full_campus_greybox(parent: Node3D, occlusion: BuildingOcclusi
 		push_error("CampusGreyboxBuilder: failed to parse " + DATA_PATH)
 		return
 
-	# 3. Outdoor zones North of Zone 1 (clean Tier 1 at Y = 0.035m, zero Z-fighting!)
 	for oz_raw in data.get("outdoorZones", []):
 		var oz: Dictionary = oz_raw
+		var oid := String(oz.get("id", ""))
 		var oy := float(oz.get("y", 0.0))
 		var oh := float(oz.get("h", 10.0))
-		# Clip to North of Z=-54m so it never overlaps Zone 1's Y=0.03 tiles
 		var y0 := maxf(54.0, oy)
 		var y1 := oy + oh
 		if y1 <= y0 + 0.5:
 			continue
 		var ox := float(oz.get("x", 0.0))
 		var ow := float(oz.get("w", 10.0))
+		if oid == "parking_central_west" and ox < 17.0:
+			ow -= (17.0 - ox)
+			ox = 17.0
 		var ztype := String(oz.get("type", "courtyard"))
 		var cx := ox + ow * 0.5
 		var cz := -(y0 + y1) * 0.5
@@ -108,16 +117,19 @@ static func build_full_campus_greybox(parent: Node3D, occlusion: BuildingOcclusi
 		elif ztype == "courtyard":
 			tile_path = "res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2"
 		PixelMaterialFactory.make_ground_patch_metric(
-			root, Vector3(cx, 0.035, cz), Vector2(ow, y1 - y0), tile_path, tint
+			root, Vector3(cx, OUTDOOR_ZONE_TIER_Y, cz), Vector2(ow, y1 - y0), tile_path, tint
 		)
 
-	# 4. Internal East-West Road (Z = -108m) & North Spine Road starting cleanly at Z = -54m (Y = 0.065m!)
 	PixelMaterialFactory.make_ground_patch_metric(
-		root, Vector3(92.0, 0.065, -108.0), Vector2(182.0, 7.5),
+		root, Vector3(92.0, INTERNAL_ROAD_TIER_Y, -108.0), Vector2(182.0, 7.5),
 		"res://assets/sprites/tiles_v2/tile_campus_drive_v2"
 	)
 	PixelMaterialFactory.make_ground_patch_metric(
-		root, Vector3(7.5, 0.065, -164.0), Vector2(6.5, 220.0),
+		root, Vector3(7.5, INTERNAL_ROAD_TIER_Y, -79.125), Vector2(6.5, 50.25),
+		"res://assets/sprites/tiles_v2/tile_campus_drive_v2"
+	)
+	PixelMaterialFactory.make_ground_patch_metric(
+		root, Vector3(7.5, INTERNAL_ROAD_TIER_Y, -192.875), Vector2(6.5, 162.25),
 		"res://assets/sprites/tiles_v2/tile_campus_drive_v2"
 	)
 
@@ -133,6 +145,11 @@ static func build_full_campus_greybox(parent: Node3D, occlusion: BuildingOcclusi
 		var x_max := float(bb.get("xMax", 10.0))
 		var y_min := float(bb.get("yMin", 0.0))
 		var y_max := float(bb.get("yMax", 10.0))
+		if bid == "bldg_link_a_c":
+			y_min = maxf(y_min, 40.68)
+			y_max = minf(y_max, 43.62)
+		elif bid == "bldg_block_c":
+			y_max = minf(y_max, 67.08)
 		var w_m := x_max - x_min
 		var d_m := y_max - y_min
 		var num_floors := maxi(1, int(b.get("floors", 3)))

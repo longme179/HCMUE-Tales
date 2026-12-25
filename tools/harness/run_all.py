@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""
-HCMUE Tales — Master Verification Harness Runner (4 Gates):
-  Gate 1: 0-Mixel Pixel Asset Auditor (audit_assets.py)
-  Gate 2: 1:1 Real-World Scale, Travel-Time & Texel Projection Harness (metric_scale_harness.gd)
-  Gate 3: RTX Vulkan Forward+ Native 640x360 Viewpoint Capture (capture_views.gd)
-  Gate 4: Sea of Stars Quantitative Visual Benchmark + Side-by-Side Contact Sheet (visual_benchmark.py)
-
-Usage:
-  python3 tools/harness/run_all.py --scene res://scenes/world/Zone12Campus.tscn
-"""
 from __future__ import annotations
 import argparse
 import json
@@ -36,12 +26,10 @@ def main() -> int:
     args = ap.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Gate 1: Asset 0-Mixel Audit
     rc_audit, _ = run_step("GATE 1: Pixel Asset 0-Mixel Audit", [
         sys.executable, "tools/pixel_pipeline/audit_assets.py"
     ])
 
-    # Gate 2: Headless 1:1 Metric Scale & Travel-Time Harness
     rc_metric, _ = run_step("GATE 2: 1:1 Metric Scale & Travel-Time Harness", [
         "godot", "--headless", "--path", "game",
         "--script", "../tools/harness/metric_scale_harness.gd",
@@ -50,14 +38,17 @@ def main() -> int:
     metric_path = OUT_DIR / "metric_report.json"
     metric_rep = json.loads(metric_path.read_text()) if metric_path.exists() else {"passed": False}
 
-    # Gate 3: Vulkan Forward+ Native 640x360 Viewpoint Capture
+    rc_coplanar, _ = run_step("GATE 2B: 3D Coplanar Z-Fighting Overlap Audit", [
+        "godot", "--headless", "--path", "game",
+        "--script", "../tools/harness/audit_coplanar_overlaps.gd",
+    ])
+
     rc_cap, _ = run_step("GATE 3: Vulkan Forward+ Native 640x360 Capture", [
         "godot", "--path", "game", "--windowed", "--resolution", "640x360", "--position", "20,20",
         "--script", "../tools/harness/capture_views.gd",
         "--", "--scene", args.scene,
     ])
 
-    # Gate 4: Sea of Stars Quantitative Visual Benchmark
     rc_vis, _ = run_step("GATE 4: Sea of Stars Visual Benchmark", [
         sys.executable, "tools/harness/visual_benchmark.py"
     ])
@@ -68,6 +59,7 @@ def main() -> int:
         "scene": args.scene,
         "gate_1_asset_audit": rc_audit == 0,
         "gate_2_metric_scale": bool(metric_rep.get("passed", False)),
+        "gate_2b_zero_coplanar_overlaps": rc_coplanar == 0,
         "gate_3_vulkan_capture": rc_cap == 0,
         "gate_4_visual_benchmark": bool(vis_rep.get("passed", False)),
         "metric_passed": f"{metric_rep.get('passed_count', 0)}/{metric_rep.get('total_count', 0)}",
@@ -77,6 +69,7 @@ def main() -> int:
     all_ok = all([
         gate_summary["gate_1_asset_audit"],
         gate_summary["gate_2_metric_scale"],
+        gate_summary["gate_2b_zero_coplanar_overlaps"],
         gate_summary["gate_3_vulkan_capture"],
         gate_summary["gate_4_visual_benchmark"],
     ])
