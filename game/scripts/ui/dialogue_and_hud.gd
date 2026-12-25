@@ -1,10 +1,10 @@
 extends CanvasLayer
 class_name DialogueAndHUD
 ## Crisp 640x360 Pixel-Perfect UI Overlay (1:1 Bitmap Vietnamese Font — ZERO mixels!)
-## Provides:
-## - Top Saigon Campus HUD (Zone, 24h Clock, Empathy/DRL, Locale badge)
-## - Deltarune Dialogue Box with 64x64 hand-crafted portrait, typewriter & character voice blips
-## - Pause / Freshman Dossier Menu with live VI <-> EN hot-swap, Quick Save & F2 Showcase toggle.
+## Sea of Stars Exploration Discipline:
+##   - 0% persistent HUD bars during free roam!
+##   - Toggleable F3 Live 1:1 Real-World Metric & Travel-Time Stopwatch Overlay (F4 reset/start).
+##   - Deltarune Dialogue Box (64x64 portrait, typewriter, voice blips) & Freshman Dossier Menu.
 
 signal dialogue_started()
 signal dialogue_finished()
@@ -13,9 +13,9 @@ signal menu_toggled(is_open: bool)
 const FONT_PATH := "res://assets/fonts/hcmue_pixel_vi.fnt"
 
 var _font: FontFile
-var _hud_zone_lbl: Label
-var _hud_stats_lbl: Label
-var _hud_hint_lbl: Label
+var _metric_panel: PanelContainer
+var _metric_lbl: Label
+var _metric_visible: bool = false
 
 var _dlg_panel: PanelContainer
 var _dlg_portrait: TextureRect
@@ -47,9 +47,6 @@ func _ready() -> void:
 	layer = 10
 	_build_ui()
 	LocaleManager.locale_changed.connect(_on_locale_changed)
-	GameState.empathy_changed.connect(func(_v): _refresh_hud())
-	GameState.time_changed.connect(func(_h): _refresh_hud())
-	_refresh_hud()
 	_refresh_menu_labels()
 
 
@@ -79,43 +76,21 @@ func _build_ui() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 
-	# ---- 1. TOP CAMPUS HUD BAR ----
-	var top_bar := PanelContainer.new()
-	top_bar.position = Vector2(8, 6)
-	top_bar.size = Vector2(624, 28)
-	top_bar.add_theme_stylebox_override("panel", _make_box_style(Color(0.05, 0.07, 0.13, 0.86), Color(0.92, 0.78, 0.42, 1.0), 1))
-	root.add_child(top_bar)
+	# ---- 1. TOGGLEABLE F3 1:1 REAL-WORLD METRIC & STOPWATCH OVERLAY (HIDDEN BY DEFAULT!) ----
+	_metric_panel = PanelContainer.new()
+	_metric_panel.position = Vector2(8, 8)
+	_metric_panel.size = Vector2(360, 86)
+	_metric_panel.visible = false
+	_metric_panel.add_theme_stylebox_override("panel", _make_box_style(Color(0.05, 0.07, 0.14, 0.88), Color(0.90, 0.76, 0.42, 0.95), 1))
+	root.add_child(_metric_panel)
 
-	var top_hb := HBoxContainer.new()
-	top_bar.add_child(top_hb)
-
-	_hud_zone_lbl = Label.new()
-	_hud_zone_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_style_label(_hud_zone_lbl, Color(1.0, 0.96, 0.84))
-	top_hb.add_child(_hud_zone_lbl)
-
-	_hud_stats_lbl = Label.new()
-	_style_label(_hud_stats_lbl, Color(0.55, 0.92, 0.86))
-	top_hb.add_child(_hud_stats_lbl)
-
-	# Bottom compact controls strip (hidden while dialogue is open)
-	var hint_bar := PanelContainer.new()
-	hint_bar.name = "HintBar"
-	hint_bar.position = Vector2(8, 336)
-	hint_bar.size = Vector2(624, 20)
-	hint_bar.add_theme_stylebox_override("panel", _make_box_style(Color(0.05, 0.07, 0.13, 0.78), Color(0.32, 0.42, 0.58, 0.9), 1))
-	hint_bar.get_theme_stylebox("panel").content_margin_top = 2
-	hint_bar.get_theme_stylebox("panel").content_margin_bottom = 2
-	root.add_child(hint_bar)
-
-	_hud_hint_lbl = Label.new()
-	_hud_hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_style_label(_hud_hint_lbl, Color(0.78, 0.84, 0.94))
-	hint_bar.add_child(_hud_hint_lbl)
+	_metric_lbl = Label.new()
+	_style_label(_metric_lbl, Color(0.95, 0.96, 0.90))
+	_metric_panel.add_child(_metric_lbl)
 
 	# ---- 2. DELTARUNE DIALOGUE BOX ----
 	_dlg_panel = PanelContainer.new()
-	_dlg_panel.position = Vector2(32, 250)
+	_dlg_panel.position = Vector2(32, 252)
 	_dlg_panel.size = Vector2(576, 98)
 	_dlg_panel.visible = false
 	_dlg_panel.add_theme_stylebox_override("panel", _make_box_style(Color(0.04, 0.05, 0.10, 0.96), Color(1.0, 1.0, 1.0, 1.0), 2))
@@ -184,6 +159,25 @@ func _build_ui() -> void:
 		_style_label(ml, Color.WHITE)
 		_menu_items_vbox.add_child(ml)
 		_menu_buttons.append(ml)
+
+
+func toggle_metric_overlay() -> void:
+	_metric_visible = not _metric_visible
+	if _metric_panel:
+		_metric_panel.visible = _metric_visible
+
+
+func update_metric_overlay(player: PlayerController3D, zone_label: String) -> void:
+	if not _metric_visible or _metric_lbl == null or player == null:
+		return
+	var p := player.global_position
+	var mode_str := "JOG" if player.is_jogging else "WALK"
+	_metric_lbl.text = (
+		"1:1 METRIC | %s | %s [%s]\n" % [zone_label, GameState.format_time_hhmm(), LocaleManager.current_locale.to_upper()]
+		+ "Pos: X=%.2fm  North=%.2fm  Elev=%.2fm\n" % [p.x, -p.z, p.y]
+		+ "Player: 1.70m (46px) | Speed: %.2f m/s (%s)\n" % [player.current_speed_mps, mode_str]
+		+ "[F4] Timer: %.2fm / %.1fs | [F3] Hide" % [player.distance_walked_m, player.stopwatch_elapsed_s]
+	)
 
 
 func start_dialogue(interactable: Interactable3D) -> void:
@@ -318,37 +312,24 @@ func _toggle_menu() -> void:
 
 func _activate_menu_option() -> void:
 	match _menu_cursor:
-		0: # Hot-swap language!
+		0:
 			LocaleManager.toggle_locale()
-		1: # Quick Save
+		1:
 			_toggle_menu()
 			GameState.save_slot(1)
 			show_system_notice("UI_SAVED_NOTICE")
-		2: # Jump to 3D Pixel Art Showcase
+		2:
 			_toggle_menu()
 			get_tree().change_scene_to_file("res://scenes/tools/AssetShowcase3D.tscn")
-		3: # Close
+		3:
 			_toggle_menu()
 
 
 func _on_locale_changed(_loc: String) -> void:
-	_refresh_hud()
 	_refresh_menu_labels()
 	if _dlg_active and _dlg_index < _dlg_keys.size():
 		_dlg_speaker.text = tr(_dlg_speaker_key) if _dlg_speaker_key != "" else ""
 		_dlg_text.text = tr(_dlg_keys[_dlg_index])
-
-
-func _refresh_hud() -> void:
-	if _hud_zone_lbl == null:
-		return
-	_hud_zone_lbl.text = tr("UI_ZONE_1_2")
-	_hud_stats_lbl.text = "%s: %s  |  %s: %d  |  [%s]" % [
-		tr("UI_TIME_LABEL"), GameState.format_time_hhmm(),
-		tr("UI_EMPATHY_STAT"), GameState.empathy_points,
-		LocaleManager.current_locale.to_upper()
-	]
-	_hud_hint_lbl.text = tr("UI_CONTROLS_HINT")
 
 
 func _refresh_menu_labels() -> void:

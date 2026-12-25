@@ -1,14 +1,20 @@
 extends RefCounted
 class_name PixelMaterialFactory
-## Loads 4-channel hand-crafted pixel material packs (albedo, normal, orm, emissive)
-## onto our custom Sea of Stars pixel_lit_3d.gdshader with strict 0-mixel NEAREST filtering.
+## Sea of Stars v2.0 0-Mixel 1:1 Metric Material & Geometry Factory
+## Enforces exact 1.0000:1.0000 screen-pixel texel ratio on EVERY surface:
+##   - Horizontal surfaces (X x Z): U = 38.400 texel/m, V = 27.1529 texel/m
+##   - Vertical front/back surfaces & upright sprites (X x Y): U = 38.400 texel/m, V = 27.1529 texel/m
+##   - Zero world distortion: 1.0 Godot unit = 1.0 real-world meter on X, Y, Z!
 
 const PIXEL_SHADER_PATH := "res://shaders/pixel_lit_3d.gdshader"
 const PUDDLE_SHADER_PATH := "res://shaders/water_puddle_pixel.gdshader"
-const SQRT2 := 1.41421356
+const SQRT2 := 1.41421356237
+const PX_PER_M_X := 38.4
+const PX_PER_M_YZ := 27.15290039756 # 38.4 / SQRT2
 
 static var _pixel_shader: Shader
 static var _puddle_shader: Shader
+static var _tex_cache: Dictionary = {}
 
 
 static func get_pixel_shader() -> Shader:
@@ -24,12 +30,33 @@ static func get_puddle_shader() -> Shader:
 
 
 static func load_tex_nearest(path: String) -> Texture2D:
+	if _tex_cache.has(path):
+		return _tex_cache[path] as Texture2D
 	if not ResourceLoader.exists(path):
 		return null
-	return load(path) as Texture2D
+	var t := load(path) as Texture2D
+	_tex_cache[path] = t
+	return t
 
 
-static func make_material(base_path: String, uv_scale: Vector2 = Vector2.ONE, wind_strength: float = 0.0, emissive_energy: float = 2.0) -> ShaderMaterial:
+static func get_albedo_size(base_path: String) -> Vector2:
+	var t := load_tex_nearest(base_path + "_albedo.png")
+	if t:
+		return Vector2(t.get_width(), t.get_height())
+	return Vector2(64.0, 64.0)
+
+
+static func make_material(
+	base_path: String,
+	uv_scale: Vector2 = Vector2.ONE,
+	wind_strength: float = 0.0,
+	emissive_energy: float = 1.8,
+	cutaway: bool = false,
+	cutaway_min_y: float = 4.25,
+	is_character: bool = false,
+	ground_ao_h: float = 0.0,
+	tint: Color = Color.WHITE
+) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = get_pixel_shader()
 	var albedo := load_tex_nearest(base_path + "_albedo.png")
@@ -51,95 +78,141 @@ static func make_material(base_path: String, uv_scale: Vector2 = Vector2.ONE, wi
 	mat.set_shader_parameter("emissive_energy", emissive_energy)
 	mat.set_shader_parameter("uv_scale", uv_scale)
 	mat.set_shader_parameter("wind_strength", wind_strength)
+	mat.set_shader_parameter("cutaway_enabled", cutaway)
+	mat.set_shader_parameter("cutaway_min_y", cutaway_min_y)
+	mat.set_shader_parameter("is_character", is_character)
+	mat.set_shader_parameter("ground_ao_height", ground_ao_h)
+	mat.set_shader_parameter("tint_color", tint)
 	return mat
 
 
-static func make_ground_patch(parent: Node3D, pos: Vector3, size_xz: Vector2, tile_base_path: String, tile_world_size: float = 2.0) -> MeshInstance3D:
+## Exact 0-Mixel Horizontal Ground / Flat Surface (1.000:1.000 screen pixels!)
+static func make_ground_patch_metric(
+	parent: Node3D,
+	center_pos: Vector3,
+	size_xz: Vector2,
+	tile_base_path: String,
+	tint: Color = Color.WHITE,
+	cast_shadow: bool = false
+) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
 	plane.size = size_xz
 	mi.mesh = plane
-	mi.position = pos
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var uv_s := Vector2(size_xz.x / tile_world_size, size_xz.y / tile_world_size)
-	mi.material_override = make_material(tile_base_path, uv_s)
+	mi.position = center_pos
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var tex_sz := get_albedo_size(tile_base_path)
+	var uv_s := Vector2(
+		(size_xz.x * PX_PER_M_X) / tex_sz.x,
+		(size_xz.y * PX_PER_M_YZ) / tex_sz.y
+	)
+	mi.material_override = make_material(tile_base_path, uv_s, 0.0, 1.8, false, 4.25, false, 0.0, tint)
 	parent.add_child(mi)
 	return mi
 
 
-static func make_puddle(parent: Node3D, pos: Vector3, size_xz: Vector2, is_puddle: bool = true) -> MeshInstance3D:
+## Exact 0-Mixel Vertical Front/Back Wall Quad facing +Z (or rotated 180 deg)
+static func make_wall_quad_metric(
+	parent: Node3D,
+	center_base_pos: Vector3,
+	width_m: float,
+	height_m: float,
+	tex_base_path: String,
+	cutaway: bool = false,
+	cutaway_min_y: float = 4.25,
+	ground_ao_h: float = 0.45,
+	tint: Color = Color.WHITE,
+	cast_shadow: bool = true,
+	exact_fit_uv: bool = false
+) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = size_xz
-	mi.mesh = plane
-	mi.position = pos + Vector3(0.0, 0.02, 0.0)
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var mat := ShaderMaterial.new()
-	mat.shader = get_puddle_shader()
-	mat.set_shader_parameter("is_puddle_shape", is_puddle)
-	mat.set_shader_parameter("pixel_density", maxf(16.0, size_xz.x * 16.0))
-	mi.material_override = mat
+	var q := QuadMesh.new()
+	q.size = Vector2(width_m, height_m)
+	mi.mesh = q
+	mi.position = center_base_pos + Vector3(0.0, height_m * 0.5, 0.0)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var uv_s := Vector2.ONE
+	if not exact_fit_uv:
+		var tex_sz := get_albedo_size(tex_base_path)
+		uv_s = Vector2(
+			(width_m * PX_PER_M_X) / tex_sz.x,
+			(height_m * PX_PER_M_YZ) / tex_sz.y
+		)
+	mi.material_override = make_material(tex_base_path, uv_s, 0.0, 1.8, cutaway, cutaway_min_y, false, ground_ao_h, tint)
 	parent.add_child(mi)
 	return mi
 
 
-static func make_upright_prop(parent: Node3D, pos: Vector3, prop_base_path: String, px_w: float, px_h: float, wind: float = 0.0, cast_shadows: bool = true) -> MeshInstance3D:
-	# 16px = 1.0 world unit; upright quad height compensated by SQRT2 so 45-deg ortho projection is 1:1!
-	var w_world := px_w / 16.0
-	var h_world := (px_h / 16.0) * SQRT2
+## Exact 0-Mixel Upright Sprite Prop in 1:1 Metric Space (px_w -> X, px_h -> Y with exact 1:1 screen pixels!)
+static func make_upright_sprite_metric(
+	parent: Node3D,
+	base_pos: Vector3,
+	prop_base_path: String,
+	wind: float = 0.0,
+	cast_shadows: bool = true,
+	is_character: bool = false,
+	emissive_energy: float = 2.0,
+	cutaway: bool = false
+) -> MeshInstance3D:
+	var tex_sz := get_albedo_size(prop_base_path)
+	var w_m := tex_sz.x / PX_PER_M_X
+	var h_m := tex_sz.y / PX_PER_M_YZ
 	var mi := MeshInstance3D.new()
 	var quad := QuadMesh.new()
-	quad.size = Vector2(w_world, h_world)
+	quad.size = Vector2(w_m, h_m)
 	mi.mesh = quad
-	mi.position = pos + Vector3(0.0, h_world * 0.5, 0.0)
+	mi.position = base_pos + Vector3(0.0, h_m * 0.5, 0.0)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.material_override = make_material(prop_base_path, Vector2.ONE, wind)
+	mi.material_override = make_material(prop_base_path, Vector2.ONE, wind, emissive_energy, cutaway, 4.25, is_character, 0.0, Color.WHITE)
 	parent.add_child(mi)
 	return mi
 
 
-static func make_building_block(parent: Node3D, pos_center_base: Vector3, size_xyz: Vector3, front_tex: String, roof_tex: String, front_uv: Vector2, roof_uv: Vector2, add_collider: bool = true) -> Node3D:
-	var root := StaticBody3D.new() if add_collider else Node3D.new()
-	root.position = pos_center_base
+## Exact 0-Mixel 3D Architectural Block (front, back, sides, roof with independent exact metric UVs + optional collider & cutaway!)
+static func make_box_metric(
+	parent: Node3D,
+	center_base_pos: Vector3,
+	size_xyz: Vector3,
+	front_tex: String,
+	roof_tex: String,
+	add_collider: bool = true,
+	cutaway: bool = false,
+	cutaway_min_y: float = 4.25,
+	front_tint: Color = Color.WHITE,
+	roof_tint: Color = Color.WHITE,
+	ground_ao_h: float = 0.45
+) -> Node3D:
+	var root: Node3D = StaticBody3D.new() if add_collider else Node3D.new()
+	root.position = center_base_pos
 	parent.add_child(root)
 
-	# Front wall (+Z facing camera)
-	var front := MeshInstance3D.new()
-	var qf := QuadMesh.new()
-	qf.size = Vector2(size_xyz.x, size_xyz.y)
-	front.mesh = qf
-	front.position = Vector3(0.0, size_xyz.y * 0.5, size_xyz.z * 0.5)
-	front.material_override = make_material(front_tex, front_uv)
-	root.add_child(front)
+	# Front wall (+Z)
+	make_wall_quad_metric(root, Vector3(0.0, 0.0, size_xyz.z * 0.5), size_xyz.x, size_xyz.y, front_tex, cutaway, cutaway_min_y, ground_ao_h, front_tint, true)
 
-	# Back wall (-Z, casts clean shadow)
-	var back := MeshInstance3D.new()
-	back.mesh = qf
-	back.position = Vector3(0.0, size_xyz.y * 0.5, -size_xyz.z * 0.5)
+	# Back wall (-Z)
+	var back := make_wall_quad_metric(root, Vector3(0.0, 0.0, -size_xyz.z * 0.5), size_xyz.x, size_xyz.y, front_tex, cutaway, cutaway_min_y, ground_ao_h, front_tint, true)
 	back.rotation_degrees = Vector3(0.0, 180.0, 0.0)
-	back.material_override = make_material(front_tex, front_uv)
-	root.add_child(back)
 
-	# Left & Right side walls
+	# Side walls (+X, -X)
+	var ftex_sz := get_albedo_size(front_tex)
+	var side_uv := Vector2((size_xyz.z * PX_PER_M_X) / ftex_sz.x, (size_xyz.y * PX_PER_M_YZ) / ftex_sz.y)
+	var side_mat := make_material(front_tex, side_uv, 0.0, 1.8, cutaway, cutaway_min_y, false, ground_ao_h, front_tint)
 	var qs := QuadMesh.new()
 	qs.size = Vector2(size_xyz.z, size_xyz.y)
-	var side_mat := make_material(front_tex, Vector2(maxf(1.0, front_uv.x * (size_xyz.z / maxf(1.0, size_xyz.x))), front_uv.y))
-	for side_dir in [-1.0, 1.0]:
+	for sdir in [-1.0, 1.0]:
 		var sw := MeshInstance3D.new()
 		sw.mesh = qs
-		sw.position = Vector3(side_dir * size_xyz.x * 0.5, size_xyz.y * 0.5, 0.0)
-		sw.rotation_degrees = Vector3(0.0, 90.0 * side_dir, 0.0)
+		sw.position = Vector3(sdir * size_xyz.x * 0.5, size_xyz.y * 0.5, 0.0)
+		sw.rotation_degrees = Vector3(0.0, 90.0 * sdir, 0.0)
 		sw.material_override = side_mat
 		root.add_child(sw)
 
 	# Top Roof (+Y)
-	var roof := MeshInstance3D.new()
-	var pr := PlaneMesh.new()
-	pr.size = Vector2(size_xyz.x, size_xyz.z)
-	roof.mesh = pr
-	roof.position = Vector3(0.0, size_xyz.y, 0.0)
-	roof.material_override = make_material(roof_tex, roof_uv)
-	root.add_child(roof)
+	var roof := make_ground_patch_metric(root, Vector3(0.0, size_xyz.y, 0.0), Vector2(size_xyz.x, size_xyz.z), roof_tex, roof_tint, true)
+	var rmat := roof.material_override as ShaderMaterial
+	if rmat:
+		rmat.set_shader_parameter("cutaway_enabled", cutaway)
+		rmat.set_shader_parameter("cutaway_min_y", cutaway_min_y)
 
 	if add_collider and root is StaticBody3D:
 		var cs := CollisionShape3D.new()
@@ -149,3 +222,68 @@ static func make_building_block(parent: Node3D, pos_center_base: Vector3, size_x
 		cs.position = Vector3(0.0, size_xyz.y * 0.5, 0.0)
 		root.add_child(cs)
 	return root
+
+
+## Classical 3D Cylindrical Column (e.g., Block A 6 Colossal Portico Columns)
+static func make_column_metric(
+	parent: Node3D,
+	base_pos: Vector3,
+	radius_m: float,
+	height_m: float,
+	tex_base_path: String,
+	cutaway: bool = true,
+	cutaway_min_y: float = 4.25
+) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = radius_m * 0.94
+	cyl.bottom_radius = radius_m
+	cyl.height = height_m
+	cyl.radial_segments = 12
+	cyl.rings = 1
+	mi.mesh = cyl
+	mi.position = base_pos + Vector3(0.0, height_m * 0.5, 0.0)
+	var tex_sz := get_albedo_size(tex_base_path)
+	var uv_s := Vector2((2.0 * PI * radius_m * PX_PER_M_X) / tex_sz.x, (height_m * PX_PER_M_YZ) / tex_sz.y)
+	mi.material_override = make_material(tex_base_path, uv_s, 0.0, 1.0, cutaway, cutaway_min_y, false, 0.35, Color.WHITE)
+	parent.add_child(mi)
+	return mi
+
+
+static func make_puddle(parent: Node3D, pos: Vector3, size_xz: Vector2, is_puddle: bool = true) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = size_xz
+	mi.mesh = plane
+	mi.position = pos + Vector3(0.0, 0.015, 0.0)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := ShaderMaterial.new()
+	mat.shader = get_puddle_shader()
+	mat.set_shader_parameter("is_puddle_shape", is_puddle)
+	mat.set_shader_parameter("pixel_density", maxf(24.0, size_xz.x * PX_PER_M_X))
+	mi.material_override = mat
+	parent.add_child(mi)
+	return mi
+
+
+# ---- Backward-compatible wrappers (for AssetShowcase3D / legacy scripts) ----
+static func make_ground_patch(parent: Node3D, pos: Vector3, size_xz: Vector2, tile_base_path: String, _tile_world_size: float = 2.0) -> MeshInstance3D:
+	return make_ground_patch_metric(parent, pos, size_xz, tile_base_path)
+
+
+static func make_upright_prop(parent: Node3D, pos: Vector3, prop_base_path: String, px_w: float, px_h: float, wind: float = 0.0, cast_shadows: bool = true) -> MeshInstance3D:
+	var w_m := px_w / PX_PER_M_X
+	var h_m := px_h / PX_PER_M_YZ
+	var mi := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(w_m, h_m)
+	mi.mesh = quad
+	mi.position = pos + Vector3(0.0, h_m * 0.5, 0.0)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.material_override = make_material(prop_base_path, Vector2.ONE, wind)
+	parent.add_child(mi)
+	return mi
+
+
+static func make_building_block(parent: Node3D, pos_center_base: Vector3, size_xyz: Vector3, front_tex: String, roof_tex: String, _front_uv: Vector2, _roof_uv: Vector2, add_collider: bool = true) -> Node3D:
+	return make_box_metric(parent, pos_center_base, size_xyz, front_tex, roof_tex, add_collider, true, 4.25)

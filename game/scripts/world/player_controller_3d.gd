@@ -1,65 +1,99 @@
 extends CharacterBody3D
 class_name PlayerController3D
-## 2.5D-in-3D Sea of Stars Character Controller with Deltarune controls (WASD/Arrows, Shift/X Run, Z/Enter Interact).
+## HCMUE Tales v2.0 — Strict 1:1 Real-World Metric Character Controller
+##   - Real Height: 1.70 m (Collider 1.70m, Visual Sprite 24x46 px @ 38.4x27.15 px/m = exact 1.70m!)
+##   - Real Speeds: Walk 1.40 m/s (~5.0 km/h), Jog 3.40 m/s (~12.2 km/h)
+##   - Sea of Stars Traversal: Hop/Mantle (Space) over low curbs, planters & +0.45m plinths!
 
 signal interacted_with(interactable: Interactable3D)
 
-const WALK_SPEED := 5.2
-const RUN_SPEED := 8.6
-const SQRT2 := 1.41421356
+const PLAYER_HEIGHT_M := 1.70
+const PLAYER_WIDTH_M := 0.625 # 24 px / 38.4 px/m = exact 0.625m (0-mixel!)
+const WALK_SPEED := 1.40
+const JOG_SPEED := 3.40
+const RUN_SPEED := 3.40 # Alias for harness/legacy compatibility
+const GRAVITY := 18.0
+const HOP_VELOCITY := 4.45 # ~0.55m smooth Sea of Stars curb/planter hop!
 
 var movement_locked: bool = false
+var current_speed_mps: float = 0.0
+var is_jogging: bool = false
+var distance_walked_m: float = 0.0
+var stopwatch_elapsed_s: float = 0.0
+var stopwatch_running: bool = false
+
 var _facing: int = 0 # 0=Down, 1=Up, 2=Left, 3=Right
 var _anim_timer: float = 0.0
 var _anim_frame: int = 0
 var _step_sfx_cd: float = 0.0
 var _sprite_mat: ShaderMaterial
+var _sprite_node: MeshInstance3D
 var _interact_area: Area3D
+var _prev_xz: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 1
+	floor_max_angle = deg_to_rad(50.0)
+	floor_snap_length = 0.35
 
-	# Capsule collider for smooth sliding around campus corners & stairs
+	# Exact 1.70m real-world student capsule collider
 	var cs := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
-	cap.radius = 0.42
-	cap.height = 1.4
+	cap.radius = 0.24
+	cap.height = PLAYER_HEIGHT_M
 	cs.shape = cap
-	cs.position = Vector3(0.0, 0.7, 0.0)
+	cs.position = Vector3(0.0, PLAYER_HEIGHT_M * 0.5, 0.0)
 	add_child(cs)
 
-	# Hand-crafted 24x38 px upright Sprite Quad with paired Normal Map!
-	var mesh_node := MeshInstance3D.new()
-	var q := QuadMesh.new()
-	q.size = Vector2(24.0 / 16.0, (38.0 / 16.0) * SQRT2)
-	mesh_node.mesh = q
-	mesh_node.position = Vector3(0.0, q.size.y * 0.5, 0.0)
-	mesh_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	_sprite_mat = PixelMaterialFactory.make_material("res://assets/sprites/characters/char_player", Vector2(0.25, 0.25))
-	mesh_node.material_override = _sprite_mat
-	add_child(mesh_node)
+	# Hand-crafted 24x46 px Sea of Stars-scale student sprite (exact 1.70m tall in 3D!)
+	var char_base := "res://assets/sprites/characters/char_player_v2"
+	if not ResourceLoader.exists(char_base + "_albedo.png"):
+		char_base = "res://assets/sprites/characters/char_player"
 
-	# Forward interaction detector
+	_sprite_node = MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(PLAYER_WIDTH_M, PLAYER_HEIGHT_M)
+	_sprite_node.mesh = q
+	_sprite_node.position = Vector3(0.0, PLAYER_HEIGHT_M * 0.5, 0.0)
+	_sprite_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	_sprite_mat = PixelMaterialFactory.make_material(char_base, Vector2(0.25, 0.25), 0.0, 1.5, false, 4.25, true, 0.0, Color.WHITE)
+	_sprite_node.material_override = _sprite_mat
+	add_child(_sprite_node)
+
+	# Forward interaction detector (1.35m reach — natural real-world arm/conversation distance)
 	_interact_area = Area3D.new()
 	_interact_area.collision_layer = 0
 	_interact_area.collision_mask = 2
 	_interact_area.monitoring = true
 	var ics := CollisionShape3D.new()
 	var isph := SphereShape3D.new()
-	isph.radius = 1.25
+	isph.radius = 1.35
 	ics.shape = isph
-	ics.position = Vector3(0.0, 0.8, 0.7)
+	ics.position = Vector3(0.0, 0.9, 0.65)
 	_interact_area.add_child(ics)
 	add_child(_interact_area)
 
+	_prev_xz = Vector2(global_position.x, global_position.z)
 	_update_sprite_uv()
+	RenderingServer.global_shader_parameter_set("player_world_pos", global_position)
+
+
+func reset_stopwatch() -> void:
+	distance_walked_m = 0.0
+	stopwatch_elapsed_s = 0.0
+	stopwatch_running = true
 
 
 func _physics_process(delta: float) -> void:
 	if movement_locked:
-		velocity = Vector3.ZERO
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if not is_on_floor():
+			velocity.y -= GRAVITY * delta
+		move_and_slide()
+		current_speed_mps = 0.0
 		_anim_frame = 0
 		_update_sprite_uv()
 		return
@@ -71,41 +105,67 @@ func _physics_process(delta: float) -> void:
 
 	if inp.length() > 0.05:
 		inp = inp.normalized()
-		var running := Input.is_action_pressed("cancel")
-		var spd := RUN_SPEED if running else WALK_SPEED
-		velocity = Vector3(inp.x * spd, 0.0, inp.y * spd)
+		is_jogging = Input.is_action_pressed("cancel")
+		var spd := JOG_SPEED if is_jogging else WALK_SPEED
+		velocity.x = inp.x * spd
+		velocity.z = inp.y * spd
 
-		# Update facing direction
 		if absf(inp.x) > absf(inp.y):
 			_facing = 3 if inp.x > 0.0 else 2
 		else:
 			_facing = 0 if inp.y > 0.0 else 1
 
-		# Place interaction probe in front of facing direction
 		var probe := Vector3.ZERO
 		match _facing:
-			0: probe = Vector3(0.0, 0.0, 0.85)
-			1: probe = Vector3(0.0, 0.0, -0.85)
-			2: probe = Vector3(-0.85, 0.0, 0.0)
-			3: probe = Vector3(0.85, 0.0, 0.0)
+			0: probe = Vector3(0.0, 0.0, 0.75)
+			1: probe = Vector3(0.0, 0.0, -0.75)
+			2: probe = Vector3(-0.75, 0.0, 0.0)
+			3: probe = Vector3(0.75, 0.0, 0.0)
 		_interact_area.position = probe
 
-		# Animate 4-frame stride
-		_anim_timer += delta * (10.0 if running else 6.8)
+		# Animate stride synced to real-world cadence (1.8 steps/s walk, 3.0 steps/s jog)
+		_anim_timer += delta * (9.5 if is_jogging else 5.8)
 		if _anim_timer >= 1.0:
 			_anim_timer = 0.0
 			_anim_frame = (_anim_frame + 1) % 4
 		_step_sfx_cd -= delta
-		if _step_sfx_cd <= 0.0 and _anim_frame in [1, 3]:
-			AudioManager.play_sfx("step", 0.12)
-			_step_sfx_cd = 0.24 if running else 0.34
+		if _step_sfx_cd <= 0.0 and is_on_floor() and _anim_frame in [1, 3]:
+			AudioManager.play_sfx("step", 0.10)
+			_step_sfx_cd = 0.24 if is_jogging else 0.44
 	else:
-		velocity = Vector3.ZERO
+		velocity.x = 0.0
+		velocity.z = 0.0
+		is_jogging = false
 		_anim_frame = 0
 		_anim_timer = 0.0
 
+	# Sea of Stars hop / curb mantle
+	if is_on_floor():
+		if Input.is_action_just_pressed("hop"):
+			velocity.y = HOP_VELOCITY
+			AudioManager.play_sfx("ui_move", 0.08)
+	else:
+		velocity.y -= GRAVITY * delta
+
 	move_and_slide()
+
+	# Safety floor clamp so player never falls below campus ground plane
+	if global_position.y < 0.0:
+		global_position.y = 0.0
+		velocity.y = 0.0
+
+	var cur_xz := Vector2(global_position.x, global_position.z)
+	var step_d := cur_xz.distance_to(_prev_xz)
+	current_speed_mps = step_d / maxf(0.0001, delta)
+	if stopwatch_running and step_d > 0.0005:
+		distance_walked_m += step_d
+		stopwatch_elapsed_s += delta
+	elif stopwatch_running and distance_walked_m > 0.0:
+		stopwatch_elapsed_s += delta
+	_prev_xz = cur_xz
+
 	GameState.player_world_pos = global_position
+	RenderingServer.global_shader_parameter_set("player_world_pos", global_position)
 	_update_sprite_uv()
 
 

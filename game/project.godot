@@ -1,13 +1,13 @@
 ; Engine configuration file.
-; HCMUE Tales — Godot 4.7.2 (Vulkan Forward+, 640x360 Sea of Stars 2.5D-in-3D Pipeline)
+; HCMUE Tales — Godot 4.7.2 (Vulkan Forward+, 640x360 Sea of Stars 2.5D-in-3D 1:1 Metric Pipeline)
 
 config_version=5
 
 [application]
 
 config/name="HCMUE Tales"
-config/description="A Sea of Stars-inspired 2.5D pixel-art RPG with Deltarune gameplay set at HCMUE (280 An Duong Vuong)."
-run/main_scene="res://scenes/world/Zone12Campus.tscn"
+config/description="A Sea of Stars-inspired 2.5D pixel-art RPG with Deltarune gameplay set at HCMUE (280 An Duong Vuong) in strict 1:1 real-world metric scale."
+run/main_scene="res://scenes/world/CampusWorld.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
@@ -50,6 +50,10 @@ cancel={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":88,"key_label":0,"unicode":120,"location":0,"echo":false,"script":null), Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194325,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
 }
+hop={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)]
+}
 menu={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":67,"key_label":0,"unicode":99,"location":0,"echo":false,"script":null), Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
@@ -61,6 +65,14 @@ toggle_lang={
 toggle_showcase={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194333,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+toggle_metrics={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194334,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+reset_stopwatch={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194335,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
 }
 
 [internationalization]
@@ -74,12 +86,24 @@ pixel_debug_mode={
 "type": "int",
 "value": 0
 }
+player_world_pos={
+"type": "vec3",
+"value": Vector3(13.81, 0, 1.8)
+}
+cloud_shadow_strength={
+"type": "float",
+"value": 0.18
+}
+night_factor={
+"type": "float",
+"value": 0.0
+}
 
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-lights_and_shadows/directional_shadow/size=2048
-lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
 anti_aliasing/quality/msaa_3d=0
 anti_aliasing/quality/screen_space_aa=0
 environment/defaults/default_clear_color=Color(0.08, 0.1, 0.16, 1)

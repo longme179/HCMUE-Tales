@@ -32,8 +32,12 @@ for png in sorted(ROOT.rglob("*.png")):
     # 2. Grid dimension checks
     if rel.startswith("sprites/tiles/") and (w % 16 != 0 or h % 16 != 0):
         errors.append(f"[GRID] {rel}: {w}x{h} not divisible by 16")
-    if rel.startswith("sprites/characters/") and (w, h) != (96, 152):
-        errors.append(f"[GRID] {rel}: character sheet must be 96x152 (4x4 of 24x38), got {w}x{h}")
+    if rel.startswith("sprites/characters/"):
+        if "_v2_" in rel:
+            if (w, h) != (96, 184):
+                errors.append(f"[GRID] {rel}: v2 character sheet must be 96x184 (4x4 of 24x46 = 1.70m), got {w}x{h}")
+        elif (w, h) != (96, 152):
+            errors.append(f"[GRID] {rel}: legacy character sheet must be 96x152 (4x4 of 24x38), got {w}x{h}")
     if rel.startswith("sprites/portraits/") and (w, h) != (64, 64):
         errors.append(f"[GRID] {rel}: portrait must be 64x64, got {w}x{h}")
 

@@ -1,0 +1,2163 @@
+{
+  "meta": {
+    "project": "hcmue-tale",
+    "version": "2.0-micro-verified",
+    "campus": "Trường Đại học Sư phạm TP.HCM (HCMUE) – Cơ sở chính 280 An Dương Vương, Phường Chợ Quán, Q.5",
+    "sources": [
+      "OpenStreetMap way#140703173",
+      "Google Maps Satellite / Street View (2024) / 360 Photo Sphere",
+      "Sổ tay Sinh viên K51 (2025-2026) & SoDoHCMUE.jpg",
+      "10 YouTube Campus/POV/Official Videos (2019–07/2026)"
+    ],
+    "majorCorrectionsFromMacroV1": [
+      "Tòa nhà G (Thư viện – Nhà làm việc Giáo sư) thực tế cao 11 TẦNG (Trệt + Lầu 1–10: L1–7 Thư viện, L8 Hội trường, L9–10 Giáo sư).",
+      "Khối #9 (way#1085632348, OSM ghi nhầm Lecture hall 2) và #10 (way#1184231460) thực tế thuộc ĐH KHOA HỌC TỰ NHIÊN (Khoa Vật lý / Bộ môn Vật lý Hạt nhân) nằm xen vào ranh HCMUE.",
+      "Cây Bao Báp (Angola 1993) nằm ngay cạnh ram dốc lối vào mặt Tây Tòa nhà G.",
+      "Sân M (2025–2026) đã được sơn XANH DƯƠNG tươi mới kèm nhà tôn xanh lắp ghép ở mép Đông.",
+      "Tòa H (way#1085632339, 4 tầng trắng có thang thoát hiểm sắt đen góc Đông) đặt Trung tâm Tin học & Tổ GD Nữ công (H.103–105).",
+      "Dãy cổ Pháp 3 tầng tường vàng nghệ mái ngói đỏ là khối giữa way#1042586778 (giữa Sân M và Sân cờ THTH).",
+      "Dãy J (way#1085632340) thực tế cao 5 TẦNG hiện đại (không phải 2–3 tầng), có bảng LED đỏ và trống trường gỗ đỏ.",
+      "Dãy I cực Bắc (way#1085632341, biển I.101) là dãy 3 tầng hiện đại hóa màu kem/vàng nhạt, có bảng rổ gắn tường Lầu 1 và Căn tin mái ngói nhỏ (dù NESCAFÉ) ở góc Tây Bắc.",
+      "Nhà C cao 10 tầng + Trệt (là Căn tin Sư phạm), đánh số phòng LẺ TRÁI / CHẴN PHẢI từ sảnh thang máy."
+    ]
+  },
+  "campusGeometry": {
+    "areaM2": 30595.4,
+    "areaHa": 3.06,
+    "rotationDegCCW": 22.32,
+    "bboxM": {
+      "xMin": -4.5,
+      "xMax": 176.7,
+      "yMin": 0.0,
+      "yMax": 274.7,
+      "widthM": 181.3,
+      "depthM": 274.7,
+      "cx": 86.1,
+      "cy": 137.3
+    },
+    "boundaryPolygonM": [
+      [
+        176.74,
+        137.07
+      ],
+      [
+        72.71,
+        138.51
+      ],
+      [
+        72.73,
+        141.76
+      ],
+      [
+        61.21,
+        141.92
+      ],
+      [
+        62.26,
+        258.44
+      ],
+      [
+        72.03,
+        258.3
+      ],
+      [
+        71.98,
+        274.18
+      ],
+      [
+        -2.78,
+        274.7
+      ],
+      [
+        -4.55,
+        146.8
+      ],
+      [
+        -3.46,
+        146.73
+      ],
+      [
+        -3.74,
+        133.78
+      ],
+      [
+        -1.28,
+        133.79
+      ],
+      [
+        -1.4,
+        104.56
+      ],
+      [
+        0.56,
+        104.5
+      ],
+      [
+        0.28,
+        80.05
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        13.81,
+        -0.0
+      ],
+      [
+        75.12,
+        0.0
+      ],
+      [
+        141.23,
+        0.0
+      ],
+      [
+        141.79,
+        43.4
+      ],
+      [
+        165.49,
+        43.01
+      ],
+      [
+        165.57,
+        50.3
+      ],
+      [
+        168.21,
+        50.26
+      ],
+      [
+        168.33,
+        61.47
+      ],
+      [
+        175.51,
+        61.34
+      ],
+      [
+        175.59,
+        68.6
+      ],
+      [
+        142.12,
+        69.13
+      ],
+      [
+        142.56,
+        104.51
+      ],
+      [
+        176.1,
+        104.19
+      ],
+      [
+        176.74,
+        137.07
+      ]
+    ]
+  },
+  "gates": [
+    {
+      "id": "gate_1_main",
+      "code": "CỔNG 1",
+      "name": "Cổng chính (Lễ tân / Khai giảng / Tốt nghiệp) — 280 An Dương Vương",
+      "x": 67.5,
+      "y": 0.0,
+      "status": "Đóng ngày thường, mở dịp lễ lớn; sát trạm xe buýt ĐH Sư phạm"
+    },
+    {
+      "id": "gate_2_west",
+      "code": "CỔNG 2",
+      "name": "Cổng xe máy & Sinh viên (Chính hằng ngày) — 280 An Dương Vương",
+      "x": 9.5,
+      "y": 0.0,
+      "status": "Mở hằng ngày; thẳng vào trục đường nội bộ Tây & rẽ phải vào trạm quẹt thẻ Bãi xe"
+    },
+    {
+      "id": "gate_3_nvc",
+      "code": "CỔNG 221 NVC",
+      "name": "Cổng phụ — 221 Nguyễn Văn Cừ",
+      "x": 175.0,
+      "y": 109.0,
+      "status": "2 trụ gạch nâu đèn đỉnh, kẹp giữa Circle K/GS25 (Nam) và Nhà thi đấu TDTT (Bắc), thông thẳng đường nhựa ngang Y=108m"
+    }
+  ],
+  "outdoorZones": [
+    {
+      "id": "parking_central_west",
+      "name": "Bãi giữ xe KHÔNG MÁI CHE (Sân A–B–C & Cánh Tây)",
+      "x": 11,
+      "y": 41,
+      "w": 90,
+      "h": 26,
+      "type": "parking"
+    },
+    {
+      "id": "parking_west_lane",
+      "name": "Đường xe Tây + Giàn cây leo + Ghế đá",
+      "x": 2,
+      "y": 14,
+      "w": 15,
+      "h": 92,
+      "type": "parking"
+    },
+    {
+      "id": "canteen_patio",
+      "name": "Sân Nhà C & Dù đỏ Căn tin",
+      "x": 124,
+      "y": 18,
+      "w": 36,
+      "h": 25,
+      "type": "canteen"
+    },
+    {
+      "id": "library_car_plaza",
+      "name": "Sân đậu ô tô Nhà G & Cây Bao Báp",
+      "x": 26,
+      "y": 141,
+      "w": 32,
+      "h": 20,
+      "type": "courtyard"
+    },
+    {
+      "id": "san_m_blue_court",
+      "name": "SÂN M — Sân bóng rổ sơn XANH DƯƠNG",
+      "x": 8,
+      "y": 181,
+      "w": 35,
+      "h": 52,
+      "type": "sports_blue"
+    },
+    {
+      "id": "thth_flag_courtyard",
+      "name": "Sân cờ THTH (2 bảng rổ + Cột cờ)",
+      "x": 10,
+      "y": 249,
+      "w": 48,
+      "h": 13,
+      "type": "courtyard"
+    }
+  ],
+  "internalPaths": [
+    {
+      "osmWayId": 612147465,
+      "name": "Trục đường nội bộ Tây (Cổng 2 → Ngã tư giữa, mái tôn xanh bên trái)",
+      "polylineM": [
+        [
+          2.68,
+          109.1
+        ],
+        [
+          3.08,
+          29.72
+        ],
+        [
+          13.83,
+          12.45
+        ],
+        [
+          13.81,
+          -0.0
+        ],
+        [
+          13.77,
+          -13.01
+        ],
+        [
+          13.71,
+          -16.24
+        ]
+      ]
+    },
+    {
+      "osmWayId": 612135603,
+      "name": "Đường sân mặt tiền Nhà A (Cổng 1 → Cổng 2)",
+      "polylineM": [
+        [
+          13.83,
+          12.45
+        ],
+        [
+          75.32,
+          4.27
+        ],
+        [
+          75.12,
+          0.0
+        ],
+        [
+          74.34,
+          -16.46
+        ]
+      ]
+    },
+    {
+      "osmWayId": 140703188,
+      "name": "Trục đường nhựa Đông–Tây Y=108m (nối ra Cổng phụ 221 NVC)",
+      "polylineM": [
+        [
+          181.88,
+          106.46
+        ],
+        [
+          174.96,
+          106.58
+        ],
+        [
+          75.18,
+          107.82
+        ],
+        [
+          2.68,
+          109.1
+        ]
+      ]
+    },
+    {
+      "osmWayId": 612135601,
+      "name": "Nhánh nối Bắc Nhà B → Nhà G & Giảng đường D",
+      "polylineM": [
+        [
+          75.26,
+          147.17
+        ],
+        [
+          75.31,
+          127.85
+        ],
+        [
+          75.18,
+          107.82
+        ]
+      ]
+    },
+    {
+      "osmWayId": 140703193,
+      "name": "Trục đường nội bộ Bắc (qua Tòa H → Sân M → Dãy J/I)",
+      "polylineM": [
+        [
+          9.21,
+          272.57
+        ],
+        [
+          9.1,
+          248.82
+        ],
+        [
+          8.96,
+          232.98
+        ],
+        [
+          8.52,
+          180.09
+        ],
+        [
+          5.08,
+          179.92
+        ],
+        [
+          2.68,
+          109.1
+        ]
+      ]
+    },
+    {
+      "osmWayId": 140703192,
+      "name": "Lối vòng quanh Sân M",
+      "polylineM": [
+        [
+          8.96,
+          232.98
+        ],
+        [
+          43.15,
+          232.67
+        ],
+        [
+          42.33,
+          179.07
+        ],
+        [
+          8.52,
+          180.09
+        ]
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "bldg_gate2_bookshop",
+      "osmWayId": 1043358634,
+      "code": "CỔNG 2 / NXB",
+      "name": "Cổng số 2 (Tây) — Nhà sách giới thiệu SP, Quầy photo & Chốt bảo vệ",
+      "zone": "zone_1_front_gate",
+      "owner": "HCMUE",
+      "category": "service",
+      "floors": 2,
+      "floorLabel": "1–2 tầng",
+      "verifiedBy": [
+        "StreetView 2024",
+        "qePbhxra820 (2023)",
+        "7MIoOTSc2co (07/2026)"
+      ],
+      "palette": {
+        "wall": "#F1F5F9",
+        "accent": "#0284C7",
+        "roof": "#64748B",
+        "trim": "#10B981"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 0,
+        "corridorType": "exterior_driveway"
+      },
+      "microDetails": [
+        "Vỉa hè Tây: xe đẩy ăn vặt dù cam → quầy photocopy & nhà sách 'GIỚI THIỆU SẢN PHẨM' (ghế nhựa đỏ)",
+        "Cổng mặt đường ghi biển đỏ–trắng 'TRƯỜNG ĐH SƯ PHẠM TP.HCM — TRƯỜNG TRUNG HỌC THỰC HÀNH' + cây phố #29",
+        "Qua cổng sắt lùa đen: bên trái là chốt bảo vệ trắng + nhà tường xanh bạc hà có bảng tin xanh; bên phải là đầu Tây Nhà A có chữ 'A' lớn & mái kính vòm cong"
+      ],
+      "areaM2": 128.5,
+      "bbox": {
+        "xMin": 0.4,
+        "xMax": 11.0,
+        "yMin": 0.1,
+        "yMax": 12.4,
+        "widthM": 10.6,
+        "depthM": 12.3,
+        "cx": 5.7,
+        "cy": 6.3
+      },
+      "polygonM": [
+        [
+          0.43,
+          12.39
+        ],
+        [
+          10.88,
+          12.44
+        ],
+        [
+          11.01,
+          0.14
+        ],
+        [
+          0.56,
+          0.09
+        ],
+        [
+          0.43,
+          12.39
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_a",
+      "osmWayId": 330262019,
+      "code": "NHÀ A (6T)",
+      "name": "Tòa nhà A — Khu Hiệu bộ, Hành chính, Sảnh A, Hội trường A & 7 Khoa",
+      "zone": "zone_1_front_gate",
+      "owner": "HCMUE",
+      "category": "academic_admin",
+      "floors": 6,
+      "floorLabel": "6 tầng (Trệt + Lầu 1–5)",
+      "verifiedBy": [
+        "SoDoHCMUE",
+        "K51 Handbook",
+        "qePbhxra820",
+        "baCaKfIenMY (2025)",
+        "2FzfF2Bevj4 (03/2026)"
+      ],
+      "palette": {
+        "wall": "#F8FAFC",
+        "ground": "#D97757",
+        "roof": "#334155",
+        "accent": "#7F1D1D",
+        "tile": "#FEF3C7"
+      },
+      "circulation": {
+        "elevators": 2,
+        "elevatorNote": "2 thang máy nằm bên PHẢI cầu thang bộ trung tâm (khi đứng Sảnh A nhìn vào trong), ốp đá/gỗ màu đỏ đô (burgundy), bảng số tầng vuông xanh dương (1, 2, 3...)",
+        "stairs": 3,
+        "stairNote": "Cầu thang trung tâm ốp đá granite hồng–nâu có chiếu nghỉ cửa sổ kính vòng cung lớn nhìn ra bãi xe & Nhà C; thêm bậc tam cấp grand stairs mặt tiền 4 dải gạch đỏ",
+        "corridorType": "single_loaded_open_north",
+        "restrooms": "WC cải tạo hiện đại (nền đá xám, tường trắng bóng, 3 buồng HPL kem, bồn tiểu cảm ứng tự động, bàn đá đen)"
+      },
+      "floorPlan": {
+        "Trệt": "Sảnh vòm màu đất nung xuyên từ bãi xe ra sân trước; đi từ Tây→Đông: A002, 5 bậc granite đen + ram dốc xe lăn inox, VP Đoàn–Hội (P.001), NXB ĐHSP (P.007), TT Tin học Thsp (P.004–005), Trạm Y tế (P.011), Ngân hàng Agribank, sân tự học mở góc Đông + ~6 bảng tin lớn; góc Đông mặt tiền ADV: Phòng ghi danh CN1 TT Ngoại ngữ",
+        "Lầu 1 (Sảnh A)": "Sảnh thông tầng lộng lẫy lát gạch kem 60x60 với hoa văn ngôi sao 8 cánh khổng lồ chính giữa, cột tròn trắng đế đá nâu, ghế đá VNPT, hòm thư góp ý, bảng 'CÁC NGÀNH ĐÀO TẠO' (36 ngành) ngoài hiên trái; TT HTSV (P.101), TC–HC (P.104–105), Phòng Đào tạo (P.106–107), Phòng CTCT&HSSV (P.108–110), HTQT (P.111), KHCN (P.112), NXB (P.114), quầy thu học phí kiểu quầy ngân hàng",
+        "Lầu 2": "Ban công nhìn xuống Sảnh A; TT PTKNSP (P.201), Khảo thí & ĐBCL (P.202/206), KH–TC (P.205), Thanh tra Đào tạo (P.209), NXB (P.212)",
+        "Lầu 3": "Hành lang mở hướng Bắc, bảng tin Khoa GDCT & Khoa GDTH; Khoa GD Đặc biệt (P.301–302), GD Mầm non (P.306–307), GD Tiểu học (P.308–310)",
+        "Lầu 4": "Khoa Tâm lý học (P.401–403), Tiếng Nga (P.405/407), Tiếng Trung (P.408/410–411), Tiếng Pháp (P.409/412)",
+        "Lầu 5": "VP ETEP (P.502), Phòng CNTT (P.503), Hội trường A (A.509)"
+      },
+      "microDetails": [
+        "Mặt tiền 280 ADV: Bậc tam cấp lớn có 4 dải gạch đỏ (chỗ sinh viên xếp chữ), tiểu cảnh chữ nổi 'I ❤️ HCMUE' & cây bonsai, hàng cau vua sau lưng hướng Bắc",
+        "Phòng học lý thuyết Nhà A: KHÔNG điều hòa (4 quạt trần + 1 quạt tường bục giảng), bục giảng nâng 1 bậc, 2 bảng xanh + màn chiếu kéo, ghế gấp đệm xanh dương, kính dán decal ô vuông xanh ngọc"
+      ],
+      "areaM2": 2050.0,
+      "bbox": {
+        "xMin": 17.4,
+        "xMax": 135.6,
+        "yMin": 16.3,
+        "yMax": 40.6,
+        "widthM": 118.2,
+        "depthM": 24.3,
+        "cx": 76.5,
+        "cy": 28.5
+      },
+      "polygonM": [
+        [
+          17.48,
+          19.39
+        ],
+        [
+          17.38,
+          33.17
+        ],
+        [
+          55.23,
+          33.25
+        ],
+        [
+          55.17,
+          40.51
+        ],
+        [
+          97.49,
+          40.6
+        ],
+        [
+          97.55,
+          33.02
+        ],
+        [
+          110.98,
+          33.14
+        ],
+        [
+          123.4,
+          33.0
+        ],
+        [
+          135.49,
+          33.12
+        ],
+        [
+          135.59,
+          18.69
+        ],
+        [
+          118.02,
+          18.65
+        ],
+        [
+          116.2,
+          17.04
+        ],
+        [
+          113.58,
+          16.3
+        ],
+        [
+          110.81,
+          17.2
+        ],
+        [
+          108.63,
+          18.76
+        ],
+        [
+          95.46,
+          18.94
+        ],
+        [
+          95.44,
+          17.48
+        ],
+        [
+          58.85,
+          17.96
+        ],
+        [
+          58.87,
+          19.22
+        ],
+        [
+          41.45,
+          19.45
+        ],
+        [
+          39.86,
+          17.93
+        ],
+        [
+          37.41,
+          17.36
+        ],
+        [
+          35.17,
+          18.08
+        ],
+        [
+          33.34,
+          19.42
+        ],
+        [
+          17.48,
+          19.39
+        ]
+      ]
+    },
+    {
+      "id": "bldg_link_a_c",
+      "osmWayId": 1085632350,
+      "code": "NỐI A–C",
+      "name": "Khối nối cánh Đông Nhà A ↔ Nhà C (lối thông Căn tin)",
+      "zone": "zone_2_central_abc",
+      "owner": "HCMUE",
+      "category": "connector",
+      "floors": 2,
+      "floorLabel": "1–2 tầng",
+      "verifiedBy": [
+        "OSM",
+        "Satellite",
+        "qePbhxra820"
+      ],
+      "palette": {
+        "wall": "#E2E8F0",
+        "accent": "#C2410C",
+        "roof": "#94A3B8"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 1,
+        "corridorType": "covered_passage"
+      },
+      "microDetails": [
+        "Hành lang kết nối góc Đông Nam Nhà A với cạnh Nam Nhà C và sân Căn tin Sư phạm"
+      ],
+      "areaM2": 141.4,
+      "bbox": {
+        "xMin": 111.0,
+        "xMax": 123.5,
+        "yMin": 33.0,
+        "yMax": 44.6,
+        "widthM": 12.5,
+        "depthM": 11.6,
+        "cx": 117.2,
+        "cy": 38.8
+      },
+      "polygonM": [
+        [
+          111.06,
+          44.59
+        ],
+        [
+          110.98,
+          33.14
+        ],
+        [
+          123.4,
+          33.0
+        ],
+        [
+          123.47,
+          44.32
+        ],
+        [
+          111.06,
+          44.59
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_c",
+      "osmWayId": 330262017,
+      "code": "NHÀ C (10T + Căn tin)",
+      "name": "Tòa nhà C — 10 tầng học thuật, Vòm kính bán nguyệt & Căn tin Sư phạm ở Trệt",
+      "zone": "zone_2_central_abc",
+      "owner": "HCMUE",
+      "category": "academic_admin",
+      "floors": 11,
+      "floorLabel": "Trệt (Căn tin) + Lầu 1–10",
+      "verifiedBy": [
+        "SoDoHCMUE",
+        "K51 Handbook",
+        "qePbhxra820",
+        "baCaKfIenMY (2025)",
+        "2FzfF2Bevj4 (03/2026)"
+      ],
+      "palette": {
+        "wall": "#FEF9EF",
+        "ground": "#C97A5C",
+        "glass": "#38BDF8",
+        "roof": "#B45309",
+        "tile": "#E8B4A0"
+      },
+      "circulation": {
+        "elevators": 3,
+        "elevatorNote": "3 thang máy nằm trên tường phẳng bên trong Vòm kính bán nguyệt đầu Đông (ốp đá cẩm thạch cam đất + xám, cửa bạc)",
+        "stairs": 2,
+        "stairNote": "1 cầu thang đá granite đen lớn uốn quanh cột tròn màu cam đất (bồn cây tròn ở chân thang) + 1 thang kín cạnh 3 thang máy + 1 cầu thang sáng ở sảnh kính đầu Tây",
+        "corridorType": "double_loaded_indoor_with_accordion_gate",
+        "roomNumbering": "Đi từ sảnh thang máy/cửa xếp sắt dọc hành lang kín: PHÒNG LẺ BÊN TRÁI (603, 701, 705, 707, 1001) — PHÒNG CHẴN BÊN PHẢI (702, 704, 706, 1002)",
+        "skybridge": "Cầu vượt trên cao (cầu nối) thông trực tiếp sang Nhà B ở tầng giữa (L3–L5)",
+        "restrooms": "WC nằm ở góc trên-phải bên trong Vòm kính bán nguyệt (đối diện dãy 3 thang máy)"
+      },
+      "floorPlan": {
+        "Trệt (Căn tin Sư phạm)": "4 khu rõ rệt: (1) Xe Bánh mì Thổ Nhĩ Kỳ (Döner Kebab) + tượng đầu bếp hoạt hình + biển bắt buộc mua phiếu trong siêu thị; (2) Cửa hàng tiện lợi có máy lạnh + tủ gửi đồ 12 ngăn bên ngoài + quầy ăn mì cạnh cửa kính + quầy văn phòng phẩm; (3) Khu quầy ăn nóng/phiếu (Hủ tiếu, Bún gạo, Cơm tấm, Spaghetti đặc trưng, Quầy Chè, Quầy nước Xí muội/Trà đào/Bún thịt nướng); (4) Hành lang ăn uống có mái + cột tròn màu kem/cam đất + sân dù đỏ ngoài trời",
+        "Lầu 1": "Vòm kính bán nguyệt kê bàn gỗ dài làm khu chờ/tự học; Phòng Sau Đại học (P.102–104), Khoa GD Quốc phòng (P.106/108), VP Công đoàn; Phòng QT–TB (P.004–006 ở tầng trệt/nền)",
+        "Lầu 3": "Các Phòng máy tính (IT Labs) với cửa kính quan sát lớn, chia ô vách ngăn trắng đánh số (11–25+), tai nghe chụp tai treo bên hông",
+        "Lầu 4": "Phòng học cải tạo có máy lạnh, màn hình cảm ứng tương tác trung tâm + 2 bảng kính trượt xanh nhạt",
+        "Lầu 5": "Phòng học + phòng hội thảo vách kính + 3 ghế bành bọc nỉ đỏ mận ở sảnh cuối",
+        "Lầu 6": "Khoa Tiếng Hàn (P.604/606), Tiếng Nhật (P.607/609); Phòng 603 logo KOICA có KỆ ĐỂ GIÀY GỖ nhiều tầng & tủ khóa ngay hành lang!",
+        "Lầu 7": "Phòng học máy lạnh kiểu cũ (701–707): bàn gỗ vecni tối màu liền băng ghế dài, ghế tựa đỏ khung sắt (707)",
+        "Lầu 8–9": "Khóa sau cửa xếp sắt (hạn chế vào khi không có lịch)",
+        "Lầu 10": "Trung tâm Tiếng Pháp Châu Á – TBD (CREFAP): biển vòm xanh, quầy lễ tân gỗ cong ở hành lang, hội trường hội thảo cao cấp rèm đỏ đô & tường xanh hoàng gia"
+      },
+      "microDetails": [
+        "Đầu mỗi hành lang L1–L10 đều có cửa xếp sắt màu kem (accordion gate) — nút thắt cổ chai khi chuyển tiết",
+        "Dùng chung căn tin với sinh viên ĐH KHTN & ĐH Sài Gòn (meme '90% là nữ' & quy trình mua phiếu -> đổi món)"
+      ],
+      "areaM2": 1273.9,
+      "bbox": {
+        "xMin": 101.7,
+        "xMax": 161.3,
+        "yMin": 43.7,
+        "yMax": 67.3,
+        "widthM": 59.6,
+        "depthM": 23.6,
+        "cx": 131.5,
+        "cy": 55.5
+      },
+      "polygonM": [
+        [
+          103.84,
+          67.26
+        ],
+        [
+          108.41,
+          67.21
+        ],
+        [
+          118.96,
+          67.09
+        ],
+        [
+          151.58,
+          66.72
+        ],
+        [
+          155.87,
+          65.46
+        ],
+        [
+          159.2,
+          62.46
+        ],
+        [
+          161.13,
+          58.39
+        ],
+        [
+          161.35,
+          54.56
+        ],
+        [
+          160.32,
+          50.69
+        ],
+        [
+          158.59,
+          47.57
+        ],
+        [
+          156.0,
+          45.07
+        ],
+        [
+          153.0,
+          43.69
+        ],
+        [
+          123.47,
+          44.32
+        ],
+        [
+          111.06,
+          44.59
+        ],
+        [
+          103.75,
+          44.75
+        ],
+        [
+          103.82,
+          49.43
+        ],
+        [
+          102.43,
+          52.42
+        ],
+        [
+          101.73,
+          56.09
+        ],
+        [
+          102.44,
+          59.34
+        ],
+        [
+          103.81,
+          61.49
+        ],
+        [
+          103.84,
+          67.26
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_b",
+      "osmWayId": 1085632346,
+      "code": "NHÀ B (7T / Sảnh B)",
+      "name": "Tòa nhà B — Tòa nhà lớn nhất trường (Sảnh B tự học, 10 Khoa, Hội trường B)",
+      "zone": "zone_2_central_abc",
+      "owner": "HCMUE",
+      "category": "academic_main",
+      "floors": 7,
+      "floorLabel": "7 tầng (Trệt Sảnh B + Lầu 1–6)",
+      "verifiedBy": [
+        "SoDoHCMUE",
+        "K51 Handbook",
+        "qePbhxra820",
+        "baCaKfIenMY (2025)",
+        "2FzfF2Bevj4 (03/2026)"
+      ],
+      "palette": {
+        "wall": "#FFFFFF",
+        "accent": "#881337",
+        "louver": "#94A3B8",
+        "roof": "#E2E8F0",
+        "table": "#9F1239"
+      },
+      "circulation": {
+        "elevators": 3,
+        "elevatorNote": "3 thang máy cạnh nhau ở lõi giữa (ốp đá granite xám chấm + sọc ngang ĐỎ ĐÔ bản rộng + 2 màn hình thông tin đen giữa các cửa)",
+        "stairs": 2,
+        "stairNote": "Cầu thang trung tâm granite trắng–xám lan can inox dọc + cầu thang phụ granite đen cuối hành lang",
+        "corridorType": "hybrid_double_loaded_indoor_plus_open_balcony",
+        "skybridge": "Cầu vượt trên cao (cầu nối) thông trực tiếp cánh Đông sang Nhà C",
+        "restrooms": "Có WC cải tạo đèn cảm biến chuyển động trên tuyến hành lang B–C"
+      },
+      "floorPlan": {
+        "Trệt (Sảnh B)": "Nền nâng cao ~45cm (2–3 bậc + ram xe lăn), thoáng gió nhìn ra cây xanh & bãi xe; bàn dài mặt đỏ đô liền ghế tự học có Ổ ĐIỆN & BÌNH NƯỚC UỐNG miễn phí; tường cây dây leo giả, tủ AED/Sơ cứu trắng, màn hình Grab xanh trên cột, máy bán nước tự động Pepsi xanh dương/xanh lá ngay trái cầu thang",
+        "Lầu 1": "Phòng học máy lạnh âm trần (VD: B.111), bàn gỗ sáng + ghế nệm nâu đỏ, cửa mở ra CẢ hành lang giữa lẫn ban công ngoài trời",
+        "Lầu 2": "Phòng học chủ động (Active Learning, VD: B.206/B.209) bàn lục giác ghép cụm 6 người + bảng kính trắng bao quanh 4 tường; bộ phận thư viện cũ",
+        "Lầu 3": "Phòng học lý thuyết máy lạnh (B.302/B.307), cửa chớp/rèm xanh dương",
+        "Lầu 4": "6 Khoa Xã hội & Giáo dục: Khoa KHGD (P.401–402), Ngữ văn (P.403), P.404, Địa lý (P.407/410), Lịch sử (P.408–409), GD Chính trị (P.411)",
+        "Lầu 5": "5 Khoa Tự nhiên dọc ban công nhìn sang mái Nhà A: Khoa Sinh học (P.501–502) → Vật lý (P.504/509) → máy photocopy giữa hành lang → Hóa học (P.505/508), Toán–Tin (P.503), CNTT (P.506–507) + HỘI TRƯỜNG B (cửa đôi gỗ gụ, thảm đỏ, rèm sân khấu xanh hoàng gia, màn LED lớn)",
+        "Lầu 6": "Trung tâm Ngoại ngữ (P.601/602/608), Khoa Tiếng Anh (P.603/607), phòng B.606 (biển nổi tiếng 'không tập văn nghệ, nằm, ngủ'), cuối hành lang Đông là Phòng Trợ lý & Co-Office có cửa kính ngắm tháp Bitexco!"
+      },
+      "microDetails": [
+        "Hành lang kép cực độc đáo cho tilemap: hành lang giữa trong nhà (lát gạch kem + ô nhấn 2x2 xám đậm chạy dọc tim đường) SONG SONG với ban công ngoài trời có con tiện trắng + lam chắn nắng xám",
+        "Sảnh chờ thang máy mỗi tầng đều có khoảng ban công hóng gió sinh viên hay ngồi bệt nghỉ giải lao"
+      ],
+      "areaM2": 2616.9,
+      "bbox": {
+        "xMin": 33.6,
+        "xMax": 129.6,
+        "yMin": 67.1,
+        "yMax": 99.0,
+        "widthM": 95.9,
+        "depthM": 32.0,
+        "cx": 81.6,
+        "cy": 83.1
+      },
+      "polygonM": [
+        [
+          33.65,
+          98.74
+        ],
+        [
+          129.37,
+          99.04
+        ],
+        [
+          129.55,
+          76.43
+        ],
+        [
+          118.89,
+          76.4
+        ],
+        [
+          118.96,
+          67.09
+        ],
+        [
+          108.41,
+          67.21
+        ],
+        [
+          108.34,
+          75.94
+        ],
+        [
+          92.15,
+          75.89
+        ],
+        [
+          92.2,
+          70.34
+        ],
+        [
+          33.89,
+          70.15
+        ],
+        [
+          33.65,
+          98.74
+        ]
+      ]
+    },
+    {
+      "id": "bldg_gym_tdtt",
+      "osmWayId": 1042586773,
+      "code": "NHÀ THI ĐẤU TDTT",
+      "name": "Nhà thi đấu Thể dục Thể thao & VP Khoa GD Thể chất (sát Cổng 221 NVC)",
+      "zone": "zone_3_east_nvc_gym",
+      "owner": "HCMUE",
+      "category": "sports",
+      "floors": 2,
+      "floorLabel": "2 tầng (Mái dàn thép tôn xanh đậm)",
+      "verifiedBy": [
+        "GoogleMaps",
+        "StreetView 2019",
+        "K51 Handbook",
+        "7tDYuOYQ_Ko",
+        "baCaKfIenMY (2025)"
+      ],
+      "palette": {
+        "roof": "#065F46",
+        "floor": "#9A3412",
+        "wall": "#FEF3C7",
+        "seat1": "#2563EB",
+        "seat2": "#DC2626"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 1,
+        "corridorType": "indoor_arena"
+      },
+      "floorPlan": {
+        "Trệt (Sân thi đấu)": "Cửa đôi sắt uốn hoa văn khung vàng kem; mặt sân tổng hợp màu ĐỎ ĐẤT / NÂU ĐỎ kẻ vạch trắng–vàng cho 3–4 sân cầu lông/bóng chuyền/pickleball, trụ bóng rổ di động bên trái, dãy bàn bóng bàn xanh dương sát tường sau, bảng viền 'I ♥ HCMUE', khán đài bê tông gắn ghế nhựa chia mảng Xanh–Đỏ–Vàng, ảnh Chủ tịch Hồ Chí Minh treo cao ở tường cuối",
+        "Tầng 1 (Hành lang trên)": "Ban công hành lang nhìn xuống sân + Văn phòng Khoa Giáo dục Thể chất"
+      },
+      "microDetails": [
+        "Bên ngoài có biển 'CẤM ĐỖ XE' gắn với truyền thuyết sinh viên mất xe máy năm 2015",
+        "Cửa ra mặt đường nội bộ mở thẳng ra hành lang mái tôn xanh dương + tháp bồn nước bê tông + trục nối Cổng 221 Nguyễn Văn Cừ",
+        "Mặt đường 221 NVC có biển Trung tâm BDVH & Văn phòng ghi danh Trung tâm Tin học"
+      ],
+      "areaM2": 649.2,
+      "bbox": {
+        "xMin": 125.5,
+        "xMax": 157.5,
+        "yMin": 113.6,
+        "yMax": 134.8,
+        "widthM": 31.9,
+        "depthM": 21.2,
+        "cx": 141.5,
+        "cy": 124.2
+      },
+      "polygonM": [
+        [
+          125.88,
+          134.8
+        ],
+        [
+          157.46,
+          134.11
+        ],
+        [
+          157.12,
+          113.57
+        ],
+        [
+          125.53,
+          114.25
+        ],
+        [
+          125.88,
+          134.8
+        ]
+      ]
+    },
+    {
+      "id": "bldg_hall_d",
+      "osmWayId": 1042586774,
+      "code": "GIẢNG ĐƯỜNG D",
+      "name": "Giảng đường D — Dãy phòng học phía Bắc Nhà B (giáp ranh ĐH KHTN)",
+      "zone": "zone_4_mid_library_d",
+      "owner": "HCMUE",
+      "category": "academic_main",
+      "floors": 3,
+      "floorLabel": "3 tầng (bê tông lam chắn nắng ngang)",
+      "verifiedBy": [
+        "UP 2026 Diagram",
+        "Hội thao Diagram",
+        "baCaKfIenMY (2025)"
+      ],
+      "palette": {
+        "wall": "#CBD5E1",
+        "accent": "#0284C7",
+        "roof": "#64748B"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 2,
+        "corridorType": "single_loaded_open"
+      },
+      "microDetails": [
+        "Khối chữ nhật dài 43m × 12m nằm dọc trục đường nhựa ngang Y=108m, giữa Tòa nhà G (Tây) và Nhà thi đấu TDTT (Đông)",
+        "Lưng phía Bắc giáp sát ranh Căn tin ĐH Khoa học Tự nhiên ('ngõ giao thương' giữa hai trường)"
+      ],
+      "areaM2": 498.7,
+      "bbox": {
+        "xMin": 78.1,
+        "xMax": 121.2,
+        "yMin": 123.1,
+        "yMax": 135.1,
+        "widthM": 43.2,
+        "depthM": 12.0,
+        "cx": 99.6,
+        "cy": 129.1
+      },
+      "polygonM": [
+        [
+          78.1,
+          135.05
+        ],
+        [
+          121.22,
+          134.67
+        ],
+        [
+          121.18,
+          123.1
+        ],
+        [
+          78.06,
+          123.49
+        ],
+        [
+          78.1,
+          135.05
+        ]
+      ]
+    },
+    {
+      "id": "bldg_library_g",
+      "osmWayId": 1085632347,
+      "code": "NHÀ G — THƯ VIỆN (11T)",
+      "name": "Tòa nhà G: Thư viện & Nhà làm việc Giáo sư (11 tầng: Trệt + Lầu 1–10)",
+      "zone": "zone_4_mid_library_g",
+      "owner": "HCMUE",
+      "category": "library",
+      "floors": 11,
+      "floorLabel": "11 tầng (Trệt + Lầu 1–10)",
+      "verifiedBy": [
+        "K51 Handbook",
+        "7MIoOTSc2co (07/2026)",
+        "I8OjBK4cL14 (06/2026)",
+        "baCaKfIenMY (2025)",
+        "2FzfF2Bevj4 (03/2026)"
+      ],
+      "palette": {
+        "wall": "#FFFFFF",
+        "louver": "#1E293B",
+        "lattice": "#EA580C",
+        "accent": "#1D4ED8",
+        "granite": "#334155"
+      },
+      "circulation": {
+        "elevators": 2,
+        "elevatorNote": "2 thang máy inox cạnh nhau (ốp đá granite xám đậm + sọc ngang đỏ) ở phía sau sảnh Trệt/Lầu 1 — đi thẳng Lầu 8 (Hội trường) & Lầu 9–10 không cần qua cổng từ thư viện!",
+        "stairs": 2,
+        "stairNote": "2 cầu thang mở đối xứng 2 bên Trệt lên Lầu 1 + cầu thang bộ nội bộ nằm bên PHẢI cụm 2 thang máy ở các tầng 1–10",
+        "corridorType": "open_plan_reading_hall_with_rear_exit",
+        "restrooms": "Có hành lang WC + cây nước uống bên phải sảnh Lầu 1 & mỗi tầng"
+      },
+      "floorPlan": {
+        "Trệt (Sảnh chính)": "Ram dốc lối vào mặt Tây + cửa phụ 4 bậc mặt Nam; ngay cạnh ram Tây là CÂY BAO BÁP (Angola 1993); bên trong: Trạm trả sách 24/7 tự động sát cửa kính, quầy bảo vệ giữa kẹp 2 cổng xoay (turnstiles), bàn chờ tự học, cửa kính hậu nhìn ra hàng rào tôn xanh giáp ĐH KHTN & lõi 2 thang máy",
+        "Lầu 1 (Hướng dẫn & Tủ đồ)": "Biển 'THƯ VIỆN' trên cửa trượt tự động, bảng danh bạ 11 tầng bên phải; 2 tấm cổng từ kính xanh dương; góc trái: khu check-in '2026 LIBRARY — I ❤️ HCMUE Library' & nón lá; bên phải: bàn trưng bày sách mới → Quầy hướng dẫn chữ L quét thẻ SV → Phòng gửi đồ vách kính chứa 150+ tủ sắt xám khóa móc xanh (BẮT BUỘC gửi balo/túi) + cây nước uống",
+        "Lầu 2": "Sách Tiếng Việt (chỉ đọc tại chỗ — tối đa 2 cuốn/lượt), kệ sắt kem, dãy máy tính tra cứu OPAC (4–6+ máy), bàn đọc gỗ tối 4 chỗ & quầy bar sát cửa sổ",
+        "Lầu 3": "Sách Tiếng Việt (đọc & mượn về) + MÁY MƯỢN TRẢ TỰ ĐỘNG 'SELF CHECK' (kiosk trắng–xanh dùng RFID)",
+        "Lầu 4": "Sách Ngoại văn, Luận văn, Luận án (bìa cứng đỏ/xanh/đen, chỉ đọc tại chỗ), bàn sách mới khăn đỏ đô & kệ tạp chí gỗ nghiêng",
+        "Lầu 5": "Bảng ghi 'Không gian văn hóa các nước' NHƯNG thực tế 06/2026 là khu tự học mở rất đẹp (bàn gỗ bán nguyệt lớn, ghế xanh, ổ cắm sàn — dự kiến mới dựng góc văn hóa các nước sau)",
+        "Lầu 6": "Khu vực học nhóm: ~7–8 phòng vách kính khung nhôm đen dọc 2 bên hành lang (thấy rõ phòng 6.5, 6.6, 6.7), mỗi phòng 1 bàn họp dài 8–10 ghế (quy tắc: ≥5 người & đặt lịch online)",
+        "Lầu 7": "Văn phòng Thư viện (Khu vực dành riêng cho nhân viên) — Phòng Giám đốc, họp, nghiệp vụ/CNTT",
+        "Lầu 8": "Hội trường lớn (tổ chức lễ, hội thảo)",
+        "Lầu 9–10": "Không gian làm việc Giáo sư"
+      },
+      "microDetails": [
+        "Mặt đứng cực đặc trưng: khung trắng, mảng lam chắn nắng ngang màu ĐEN, hoa gió hình tròn/vuông trắng ở góc Tây Bắc, hoa gió màu CAM ĐẤT ở lõi thang giữa",
+        "Cây Bao Báp (Adansonia digitata L., thầy Nguyễn Quý Tuấn mang hạt từ Angola về trồng năm 1993 — 1 trong 4 cây ở TP.HCM; truyền thuyết ôm/sờ cây sẽ có người yêu!)"
+      ],
+      "areaM2": 345.1,
+      "bbox": {
+        "xMin": 55.1,
+        "xMax": 72.3,
+        "yMin": 111.6,
+        "yMax": 141.0,
+        "widthM": 17.2,
+        "depthM": 29.4,
+        "cx": 63.7,
+        "cy": 126.3
+      },
+      "polygonM": [
+        [
+          69.78,
+          140.59
+        ],
+        [
+          69.1,
+          120.17
+        ],
+        [
+          72.34,
+          120.05
+        ],
+        [
+          72.05,
+          111.56
+        ],
+        [
+          55.11,
+          112.22
+        ],
+        [
+          55.41,
+          120.85
+        ],
+        [
+          59.29,
+          120.7
+        ],
+        [
+          59.97,
+          140.97
+        ],
+        [
+          69.78,
+          140.59
+        ]
+      ]
+    },
+    {
+      "id": "bldg_hcmus_enclave_west",
+      "osmWayId": 1085632348,
+      "code": "⚠️ ĐH KHTN (Ngoài ranh)",
+      "name": "Khối nhà 3 tầng vàng nhạt của ĐH Khoa học Tự nhiên (nằm xen bên phải đường Tây)",
+      "zone": "zone_4_mid_library_d",
+      "owner": "HCMUS",
+      "category": "neighbor_enclave",
+      "floors": 3,
+      "floorLabel": "3 tầng (gạch bông gió vàng nhạt)",
+      "verifiedBy": [
+        "7MIoOTSc2co (07/2026 — narrator explicit confirmation)"
+      ],
+      "palette": {
+        "wall": "#FEF08A",
+        "accent": "#64748B",
+        "fence": "#94A3B8"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 1,
+        "corridorType": "restricted_neighbor"
+      },
+      "microDetails": [
+        "QUAN TRỌNG: OSM vẽ khối này bên trong đa giác HCMUE và gán 'Lecture hall 2', nhưng video POV 07/2026 xác nhận đây là TÒA CỦA ĐH KHOA HỌC TỰ NHIÊN (ngăn bằng hàng rào lưới sắt xám bên phải trục đường Tây)!",
+        "Trong game 2D nên làm hàng rào ngăn cách không cho đi vào (hoặc NPC sinh viên Tự Nhiên đứng nói chuyện qua hàng rào!)"
+      ],
+      "areaM2": 665.1,
+      "bbox": {
+        "xMin": 6.0,
+        "xMax": 26.0,
+        "yMin": 115.4,
+        "yMax": 151.0,
+        "widthM": 20.0,
+        "depthM": 35.6,
+        "cx": 16.0,
+        "cy": 133.2
+      },
+      "polygonM": [
+        [
+          25.97,
+          150.38
+        ],
+        [
+          25.0,
+          115.44
+        ],
+        [
+          5.98,
+          116.06
+        ],
+        [
+          6.95,
+          150.99
+        ],
+        [
+          25.97,
+          150.38
+        ]
+      ]
+    },
+    {
+      "id": "bldg_hcmus_nuclear_lab",
+      "osmWayId": 1184231460,
+      "code": "⚠️ LAB VẬT LÝ KHTN",
+      "name": "Lab Khoa Vật lý — Bộ môn Vật lý Hạt nhân (ĐH KHTN) & Hẻm 'Cây thí nghiệm CÓ ĐỘC'",
+      "zone": "zone_4_mid_library_d",
+      "owner": "HCMUS",
+      "category": "neighbor_enclave",
+      "floors": 2,
+      "floorLabel": "2 tầng vàng nhạt",
+      "verifiedBy": [
+        "7MIoOTSc2co (07/2026 — sign photographed)",
+        "2FzfF2Bevj4 (03/2026)"
+      ],
+      "palette": {
+        "wall": "#FDE68A",
+        "accent": "#1E40AF",
+        "fence": "#94A3B8"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 1,
+        "corridorType": "restricted_neighbor"
+      },
+      "microDetails": [
+        "Biển xanh ngoài tường ghi rõ: 'ĐHQG TP.HCM — TRƯỜNG ĐH KHOA HỌC TỰ NHIÊN — KHOA VẬT LÝ — BỘ MÔN VẬT LÝ HẠT NHÂN - KỸ THUẬT HẠT NHÂN - VẬT LÝ Y KHOA'",
+        "Con hẻm nhỏ áp sát khu vực này đi sang Nhà G có giá kệ cây ươm gắn biển viết tay: 'Cây thí nghiệm CÓ ĐỘC' (2FzfF2Bevj4 06:28) — cực chất làm prop bí ẩn!"
+      ],
+      "areaM2": 156.2,
+      "bbox": {
+        "xMin": 30.0,
+        "xMax": 38.0,
+        "yMin": 131.1,
+        "yMax": 150.8,
+        "widthM": 8.0,
+        "depthM": 19.6,
+        "cx": 34.0,
+        "cy": 140.9
+      },
+      "polygonM": [
+        [
+          30.02,
+          150.77
+        ],
+        [
+          37.99,
+          150.71
+        ],
+        [
+          37.96,
+          131.13
+        ],
+        [
+          29.98,
+          131.18
+        ],
+        [
+          30.02,
+          150.77
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_h_south",
+      "osmWayId": 1085632339,
+      "code": "TÒA H (4T — TT Tin học)",
+      "name": "Tòa H — Trung tâm Tin học (Phòng máy), Tổ GD Nữ công (H.103–105) & Mặt Nam Sân M",
+      "zone": "zone_5_north_sports_hk",
+      "owner": "HCMUE",
+      "category": "academic_north",
+      "floors": 4,
+      "floorLabel": "4 tầng (Trệt + Lầu 1–3)",
+      "verifiedBy": [
+        "K51 Handbook",
+        "7MIoOTSc2co (07/2026)",
+        "baCaKfIenMY (2025)",
+        "2FzfF2Bevj4 (03/2026)"
+      ],
+      "palette": {
+        "wall": "#F8FAFC",
+        "accent": "#CA8A04",
+        "awning": "#0284C7",
+        "fireEscape": "#1E293B"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 2,
+        "stairNote": "Cầu thang nội bộ + cầu thang thoát hiểm bằng SẮT ĐEN lộ thiên rất dễ nhận diện ở góc Đông",
+        "corridorType": "single_loaded_open"
+      },
+      "floorPlan": {
+        "Trệt": "Mặt Tây chắn cuối trục đường mái tôn xanh có chữ 'H' vàng lớn & biển 'TRUNG TÂM TIN HỌC ĐHSP TP.HCM — PHÒNG HỌC / PHÒNG MÁY TÍNH' (PHÒNG MÁY TÍNH 04); mặt Nam có vòm viền vàng, chòi bảo vệ xanh dương nhìn ra bãi đậu ô tô Nhà G",
+        "Lầu 1": "Tổ Giáo dục Nữ công (P.103, P.104, P.105 — dạy nấu tiệc, làm bánh Âu, hoa giấy nhún, trang điểm, cắt may!) + các phòng máy tính",
+        "Lầu 2–3": "Phòng học, phòng máy thực hành & ban công mở nhìn thẳng sang Sân M sơn xanh dương ở phía Bắc!"
+      },
+      "microDetails": [
+        "Dải cỏ xanh + đá bước dạo rộng ~3m ngăn cách mặt Bắc Tòa H với Sân M (sân bóng rổ sơn xanh dương)",
+        "Cầu thang thoát hiểm sắt đen ngoài trời góc Đông là landmark định vị cực rõ"
+      ],
+      "areaM2": 651.4,
+      "bbox": {
+        "xMin": 12.1,
+        "xMax": 54.6,
+        "yMin": 161.4,
+        "yMax": 178.1,
+        "widthM": 42.5,
+        "depthM": 16.8,
+        "cx": 33.3,
+        "cy": 169.8
+      },
+      "polygonM": [
+        [
+          12.49,
+          178.13
+        ],
+        [
+          54.61,
+          176.83
+        ],
+        [
+          54.21,
+          161.38
+        ],
+        [
+          12.08,
+          162.68
+        ],
+        [
+          12.49,
+          178.13
+        ]
+      ]
+    },
+    {
+      "id": "bldg_north_westwing",
+      "osmWayId": 1085632343,
+      "code": "CÁNH TÂY SÂN M (H/K)",
+      "name": "Dãy cánh Tây ôm Sân M (giáp tường Hồ bơi & Nhà thi đấu Lam Sơn)",
+      "zone": "zone_5_north_sports_hk",
+      "owner": "HCMUE",
+      "category": "academic_north",
+      "floors": 3,
+      "floorLabel": "2–3 tầng (tường trắng)",
+      "verifiedBy": [
+        "OSM",
+        "tCbj6-Al1hM (2022)",
+        "2FzfF2Bevj4 (03/2026)"
+      ],
+      "palette": {
+        "wall": "#F1F5F9",
+        "accent": "#D97706",
+        "roof": "#CBD5E1"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 1,
+        "corridorType": "single_loaded_open"
+      },
+      "microDetails": [
+        "Chạy dọc biên Tây Sân M dài 49m, sát vách Hồ bơi Lam Sơn & Nhà thi đấu Lam Sơn",
+        "Mép sân phía dãy này đặt trụ bảng rổ phía Tây của Sân M"
+      ],
+      "areaM2": 448.5,
+      "bbox": {
+        "xMin": -3.8,
+        "xMax": 6.0,
+        "yMin": 184.7,
+        "yMax": 233.9,
+        "widthM": 9.8,
+        "depthM": 49.2,
+        "cx": 1.1,
+        "cy": 209.3
+      },
+      "polygonM": [
+        [
+          5.97,
+          233.75
+        ],
+        [
+          5.37,
+          184.72
+        ],
+        [
+          -3.78,
+          184.87
+        ],
+        [
+          -3.17,
+          233.9
+        ],
+        [
+          5.97,
+          233.75
+        ]
+      ]
+    },
+    {
+      "id": "bldg_north_eastwing_k",
+      "osmWayId": 1085632342,
+      "code": "DÃY K (4–5T — Phòng TN)",
+      "name": "Dãy cánh Đông ôm Sân M (Cụm Dãy K — Phòng thí nghiệm & lớp học, giáp Block F KHTN)",
+      "zone": "zone_5_north_sports_hk",
+      "owner": "HCMUE",
+      "category": "academic_north",
+      "floors": 5,
+      "floorLabel": "4–5 tầng (tường trắng, lan can sắt đen)",
+      "verifiedBy": [
+        "THTH 2025-2026 Map",
+        "tCbj6-Al1hM (2022)",
+        "2FzfF2Bevj4 (03/2026)"
+      ],
+      "palette": {
+        "wall": "#F8FAFC",
+        "accent": "#1E293B",
+        "booth": "#2563EB"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 2,
+        "corridorType": "single_loaded_open"
+      },
+      "microDetails": [
+        "Tòa nhà trắng 4–5 tầng có cầu thang/ban công góc mở và lan can đen ôm mặt Đông Sân M",
+        "Ngay sát chân dãy này dọc mép Đông Sân M (2025–2026) có một nhà tôn lắp ghép/container dài màu XANH DƯƠNG (kho dụng cụ thể thao/bốt trực sân)"
+      ],
+      "areaM2": 581.9,
+      "bbox": {
+        "xMin": 44.5,
+        "xMax": 59.5,
+        "yMin": 182.3,
+        "yMax": 232.7,
+        "widthM": 14.9,
+        "depthM": 50.4,
+        "cx": 52.0,
+        "cy": 207.5
+      },
+      "polygonM": [
+        [
+          48.05,
+          232.71
+        ],
+        [
+          47.29,
+          208.17
+        ],
+        [
+          44.6,
+          208.27
+        ],
+        [
+          44.51,
+          205.3
+        ],
+        [
+          47.04,
+          205.21
+        ],
+        [
+          46.35,
+          182.75
+        ],
+        [
+          57.91,
+          182.34
+        ],
+        [
+          59.45,
+          232.31
+        ],
+        [
+          48.05,
+          232.71
+        ]
+      ]
+    },
+    {
+      "id": "bldg_thth_colonial_mid",
+      "osmWayId": 1042586778,
+      "code": "DÃY CỔ PHÁP (3T — THTH)",
+      "name": "Dãy cổ Pháp mái ngói đỏ (3 tầng vàng nghệ — Biểu tượng Trường THPT Thực hành)",
+      "zone": "zone_6_thth_ij",
+      "owner": "HCMUE_THTH",
+      "category": "highschool",
+      "floors": 3,
+      "floorLabel": "3 tầng (Trệt + Lầu 1–2, mái ngói đỏ đậm)",
+      "verifiedBy": [
+        "T3AXSK4ngrs",
+        "tCbj6-Al1hM",
+        "tAuQ2RYaYK8",
+        "baCaKfIenMY (2025)",
+        "2FzfF2Bevj4 (03/2026)"
+      ],
+      "palette": {
+        "wall": "#EAB308",
+        "roof": "#991B1B",
+        "shutter": "#3F6212",
+        "bench": "#F8FAFC"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 2,
+        "corridorType": "double_sided_veranda_eaves"
+      },
+      "microDetails": [
+        "CẬP NHẬT LỚN TỪ VIDEO: Đây mới chính là tòa kiến trúc cổ Pháp 3 tầng tường vàng nghệ + mái ngói đỏ đậm (không phải dãy cực Bắc!)",
+        "Mặt Nam (nhìn ra Sân M): Gắn hàng chữ nổi lớn 'TRƯỜNG THPT THỰC HÀNH', có sảnh vòm đón cong mái đỏ ở giữa và 1 CÂY CỔ THỤ XÒE TÁN KHỔNG LỒ ngay trước sảnh",
+        "Mặt Bắc (nhìn ra Sân cờ THTH): 3 tầng mái hiên ngói đỏ vươn ra chống bằng kèo sắt chéo, cửa lá sách gỗ xanh rêu, tủ kính 'BẢNG DANH DỰ' treo tường & hàng ghế đá trắng ngồi dưới hiên"
+      ],
+      "areaM2": 512.1,
+      "bbox": {
+        "xMin": 11.6,
+        "xMax": 56.4,
+        "yMin": 235.6,
+        "yMax": 248.2,
+        "widthM": 44.8,
+        "depthM": 12.6,
+        "cx": 34.0,
+        "cy": 241.9
+      },
+      "polygonM": [
+        [
+          11.83,
+          248.21
+        ],
+        [
+          56.4,
+          247.08
+        ],
+        [
+          56.16,
+          235.6
+        ],
+        [
+          11.6,
+          236.72
+        ],
+        [
+          11.83,
+          248.21
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_j_thth",
+      "osmWayId": 1085632340,
+      "code": "DÃY J (5T — THTH)",
+      "name": "Dãy J / Nhà J — Tòa chính Trường Trung học Thực hành (5 tầng, LED đỏ, Trống trường)",
+      "zone": "zone_6_thth_ij",
+      "owner": "HCMUE_THTH",
+      "category": "highschool",
+      "floors": 5,
+      "floorLabel": "5 tầng (Trệt + Lầu 1–4, hiện đại)",
+      "verifiedBy": [
+        "K51 Handbook",
+        "T3AXSK4ngrs",
+        "tCbj6-Al1hM (2022)",
+        "tAuQ2RYaYK8"
+      ],
+      "palette": {
+        "wall": "#F1F5F9",
+        "interiorWall": "#EAB308",
+        "louver": "#94A3B8",
+        "led": "#EF4444"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 1,
+        "stairNote": "Lõi cầu thang bộ trung tâm nhô ra phía Đông (có chữ 'J' đen lớn ở Lầu 1, ban công chiếu nghỉ uốn cong Lầu 2–3, cửa sổ gạch kính hình mắt mèo ở Lầu 4)",
+        "corridorType": "single_loaded_open_louvered"
+      },
+      "floorPlan": {
+        "Trệt": "5 bậc tam cấp trắng, lan can con tiện trắng, dãy chậu cây nhỏ, bảng LED chữ đỏ chạy chữ tên trường + đồng hồ, cặp loa phát thanh vuông trắng, cửa sắt xếp lõi thang, TRỐNG TRƯỜNG GỖ ĐỎ đặt ngay hốc phải sảnh vào! Văn phòng THTH (bảng 'LỊCH CÔNG TÁC'), Ban Giám hiệu, Phòng Giám thị, Phòng Truyền thống (tượng Bác Hồ, tủ cúp), Phòng Giáo viên (có cây đàn guitar acoustic dựng góc phòng!)",
+        "Lầu 1–4": "Mỗi cánh 2 gian lớp học hai bên lõi thang, lam nhôm chắn nắng ngang che nửa trên hành lang; phòng học cải tạo máy lạnh + bảng tương tác, phòng Lab Vật lý (cột điện thả từ trần xuống bàn thí nghiệm), phòng Tin học"
+      },
+      "microDetails": [
+        "CẬP NHẬT LỚN TỪ VIDEO: Thực tế Dãy J cao 5 TẦNG hiện đại chứ không phải 2–3 tầng!",
+        "Góc Tây Nam (khe hở ~1,5–2m giữa Dãy J và Dãy cổ Pháp): lối đi tắt có mái che nối xuống Sân M / trục đường Tây"
+      ],
+      "areaM2": 421.4,
+      "bbox": {
+        "xMin": -3.2,
+        "xMax": 8.3,
+        "yMin": 234.8,
+        "yMax": 273.1,
+        "widthM": 11.4,
+        "depthM": 38.3,
+        "cx": 2.6,
+        "cy": 253.9
+      },
+      "polygonM": [
+        [
+          8.29,
+          272.9
+        ],
+        [
+          7.9,
+          234.77
+        ],
+        [
+          -3.16,
+          234.94
+        ],
+        [
+          -2.75,
+          273.07
+        ],
+        [
+          8.29,
+          272.9
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_i",
+      "osmWayId": 1085632341,
+      "code": "DÃY I (3T — I.101+)",
+      "name": "Dãy I / Khu I — Cực Bắc khuôn viên (3 tầng hiện đại hóa + Căn tin góc Tây Bắc)",
+      "zone": "zone_6_thth_ij",
+      "owner": "HCMUE_THTH",
+      "category": "highschool",
+      "floors": 3,
+      "floorLabel": "3 tầng (Trệt + Lầu 1–2)",
+      "verifiedBy": [
+        "tCbj6-Al1hM (03:28 plaque I.101)",
+        "T3AXSK4ngrs",
+        "tAuQ2RYaYK8"
+      ],
+      "palette": {
+        "wall": "#FEFCE8",
+        "corridorWall": "#EAB308",
+        "railing": "#64748B",
+        "planter": "#B91C1C"
+      },
+      "circulation": {
+        "elevators": 0,
+        "stairs": 2,
+        "corridorType": "single_loaded_open_x_railing"
+      },
+      "microDetails": [
+        "CẬP NHẬT LỚN TỪ VIDEO: Dãy cực Bắc này là DÃY I (biển xanh đậm chữ trắng 'I.101' ở Lầu 1) — kiến trúc 3 tầng cải tạo màu kem/vàng nhạt, sàn hành lang phẳng, lan can ống thép đan chữ X, bồn hoa gạch đỏ + ghế băng gỗ khung sắt đen",
+        "BẢNG BÓNG RỔ GẮN TƯỜNG: Bắt trực tiếp vào mép ban công Lầu 1 của Dãy I, đối diện trụ rổ di động bên Dãy cổ Pháp!",
+        "CĂN TIN NHỎ GÓC TÂY BẮC (kẹp giữa đầu Tây Dãy I & đầu Bắc Dãy J): Nhà phụ mái ngói đỏ tường vàng có biển 'CĂN TIN', dù đỏ–trắng NESCAFÉ, bàn ghế nhựa xanh & bãi xe giáo viên",
+        "Lưng phía Bắc sát tường THPT Chuyên Lê Hồng Phong"
+      ],
+      "areaM2": 550.2,
+      "bbox": {
+        "xMin": 10.4,
+        "xMax": 61.4,
+        "yMin": 262.8,
+        "yMax": 274.4,
+        "widthM": 51.0,
+        "depthM": 11.6,
+        "cx": 35.9,
+        "cy": 268.6
+      },
+      "polygonM": [
+        [
+          10.37,
+          263.42
+        ],
+        [
+          61.32,
+          262.81
+        ],
+        [
+          61.4,
+          273.82
+        ],
+        [
+          14.96,
+          274.37
+        ],
+        [
+          14.94,
+          271.99
+        ],
+        [
+          10.42,
+          272.05
+        ],
+        [
+          10.37,
+          263.42
+        ]
+      ]
+    }
+  ],
+  "neighbors": [
+    {
+      "side": "Nam (đối diện 280 ADV)",
+      "name": "Trường ĐH Sài Gòn (SGU), Agribank, BIDV, Hẻm 271 An Dương Vương, Trạm xe buýt ĐH Sư phạm",
+      "gameHook": "Đối diện cổng chính; SV SGU hay sang ăn ké căn tin HCMUE"
+    },
+    {
+      "side": "Đông (mặt tiền 221 NVC)",
+      "name": "Đường Nguyễn Văn Cừ, Circle K, GS25 (219–221 NVC), đối diện Bộ Công an phía Nam & Texas Chicken / Bonchon",
+      "gameHook": "Đi Cổng phụ 221 NVC ra mua đồ hồi máu 24/7 tại Circle K / GS25"
+    },
+    {
+      "side": "Đông Bắc & Khối lõm #9–#10",
+      "name": "Trường ĐH Khoa học Tự nhiên – ĐHQG TP.HCM (HCMUS — Block F, Căn tin KHTN, Lab Vật lý Hạt nhân)",
+      "gameHook": "Ngõ giao thương sau Giảng đường D; hàng rào ngăn cạnh đường Tây; dùng chung căn tin & giao lưu"
+    },
+    {
+      "side": "Tây Nam",
+      "name": "Techcombank Q5, FamilyMart, tiệm photo, Trường TH Thực hành Sài Gòn, The Everrich Infinity",
+      "gameHook": "Tiệm photo/in ấn ngay sát Cổng 2 trước giờ nộp tiểu luận"
+    },
+    {
+      "side": "Tây Bắc",
+      "name": "Hồ bơi Lam Sơn, Sân bóng đá & Nhà thi đấu Lam Sơn",
+      "gameHook": "Tiếng còi và nước hồ bơi vọng qua tường cánh Tây Sân M"
+    },
+    {
+      "side": "Bắc (sau Dãy I)",
+      "name": "Trường THPT Chuyên Lê Hồng Phong & Hẻm 320 Trần Bình Trọng",
+      "gameHook": "Đường biên tận cùng phía Bắc sau lưng Dãy I"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "street_an_duong_vuong",
+      "to": "bldg_block_a",
+      "via": "Cổng số 1 (Lễ tân — chỉ mở dịp lễ lớn) -> Bậc tam cấp 4 dải đỏ",
+      "kind": "ceremonial_gate",
+      "distanceM": 16
+    },
+    {
+      "from": "street_an_duong_vuong",
+      "to": "west_spine_road",
+      "via": "Cổng số 2 (Xe máy & SV hằng ngày, sát Nhà sách NXB)",
+      "kind": "main_daily_gate",
+      "distanceM": 10
+    },
+    {
+      "from": "west_spine_road",
+      "to": "parking_central_west",
+      "via": "Trạm quẹt thẻ xe mái dây leo (2–3 làn rào vàng–đen)",
+      "kind": "checkpoint_bottleneck",
+      "distanceM": 38
+    },
+    {
+      "from": "parking_central_west",
+      "to": "bldg_block_a",
+      "via": "Sảnh vòm Trệt tường đất nung xuyên qua hàng cau vua",
+      "kind": "walkway",
+      "distanceM": 12
+    },
+    {
+      "from": "bldg_block_a",
+      "to": "bldg_block_c",
+      "via": "Khối đệm nối cánh Đông Nhà A ↔ Sân Nhà C / Căn tin",
+      "kind": "covered_corridor",
+      "distanceM": 15
+    },
+    {
+      "from": "parking_central_west",
+      "to": "bldg_block_b",
+      "via": "Ram xe lăn / 3 bậc lên Sảnh B tự học nâng nền (+45cm)",
+      "kind": "walkway",
+      "distanceM": 15
+    },
+    {
+      "from": "parking_central_west",
+      "to": "bldg_block_c",
+      "via": "Vào thẳng Trệt (Căn tin Sư phạm) hoặc Cầu thang đá đen lên Lầu 1",
+      "kind": "walkway_or_stairs",
+      "distanceM": 18
+    },
+    {
+      "from": "bldg_block_b",
+      "to": "bldg_block_c",
+      "via": "Cầu vượt trên cao B ↔ C (tầng 3–5, lối tắt không cần xuống sân)",
+      "kind": "skybridge_shortcut",
+      "distanceM": 12
+    },
+    {
+      "from": "bldg_block_c",
+      "to": "canteen_patio",
+      "via": "Hành lang Căn tin mở ra Sân dù đỏ ngoài trời phía Nam Nhà C",
+      "kind": "courtyard",
+      "distanceM": 10
+    },
+    {
+      "from": "bldg_block_b",
+      "to": "east_west_road_y108",
+      "via": "Lối ra phía Bắc Nhà B gặp trục đường nhựa Đông–Tây",
+      "kind": "road",
+      "distanceM": 10
+    },
+    {
+      "from": "east_west_road_y108",
+      "to": "bldg_gym_tdtt",
+      "via": "Cửa sắt hoa văn khung vàng kem & biển 'Cấm đỗ xe'",
+      "kind": "doorway",
+      "distanceM": 30
+    },
+    {
+      "from": "east_west_road_y108",
+      "to": "street_nguyen_van_cu",
+      "via": "Cổng phụ 221 Nguyễn Văn Cừ (ra Circle K / GS25)",
+      "kind": "side_gate",
+      "distanceM": 45
+    },
+    {
+      "from": "east_west_road_y108",
+      "to": "bldg_hall_d",
+      "via": "Lối vào phía Nam Giảng đường D (giáp ngõ giao thương KHTN)",
+      "kind": "walkway",
+      "distanceM": 15
+    },
+    {
+      "from": "west_spine_road",
+      "to": "library_car_plaza",
+      "via": "Đi thẳng trục Tây qua hàng rào khối ĐH KHTN (#9–#10) rồi rẽ phải vào sân Nhà G / Hẻm cây có độc",
+      "kind": "road_and_alley",
+      "distanceM": 55
+    },
+    {
+      "from": "library_car_plaza",
+      "to": "bldg_library_g",
+      "via": "Ram dốc mặt Tây cạnh Cây Bao Báp -> Sảnh Trệt (hoặc cửa phụ 4 bậc mặt Nam)",
+      "kind": "entrance_ramp",
+      "distanceM": 12
+    },
+    {
+      "from": "bldg_library_g_ground",
+      "to": "bldg_library_g_floor1",
+      "via": "2 cầu thang mở đối xứng (qua 2 cổng xoay Trệt) -> Cổng từ kính xanh + Tủ gửi đồ L1",
+      "kind": "security_gate",
+      "distanceM": 10
+    },
+    {
+      "from": "bldg_library_g_ground",
+      "to": "bldg_library_g_floor8_10",
+      "via": "2 thang máy sau sảnh Trệt (đi thẳng Hội trường L8 & Giáo sư L9–10, bỏ qua cổng từ L1!)",
+      "kind": "express_elevator",
+      "distanceM": 10
+    },
+    {
+      "from": "library_car_plaza",
+      "to": "bldg_block_h_south",
+      "via": "Đi Bắc qua bãi đậu ô tô & chòi bảo vệ xanh (hoặc đi thẳng đường Tây tới chữ 'H' vàng)",
+      "kind": "courtyard",
+      "distanceM": 20
+    },
+    {
+      "from": "bldg_block_h_south",
+      "to": "san_m_blue_court",
+      "via": "Băng qua dải cỏ xanh + đá bước dạo ~3m phía Bắc Tòa H",
+      "kind": "walkway",
+      "distanceM": 8
+    },
+    {
+      "from": "san_m_blue_court",
+      "to": "thth_flag_courtyard",
+      "via": "Hẻm mái che hẹp 1,5–2m ở góc Tây Nam giữa Dãy J và Dãy cổ Pháp",
+      "kind": "covered_alley_shortcut",
+      "distanceM": 18
+    },
+    {
+      "from": "thth_flag_courtyard",
+      "to": "bldg_block_j_thth",
+      "via": "5 bậc tam cấp dưới bảng LED đỏ -> sảnh Trống trường gỗ đỏ",
+      "kind": "entrance_steps",
+      "distanceM": 8
+    },
+    {
+      "from": "thth_flag_courtyard",
+      "to": "bldg_block_i",
+      "via": "Lối lên Dãy I (I.101+) & rẽ trái góc Tây Bắc vào Căn tin THTH (dù NESCAFÉ)",
+      "kind": "courtyard",
+      "distanceM": 12
+    }
+  ],
+  "timeOfDayRhythm": [
+    {
+      "slot": "06:15–07:15",
+      "label": "Ca 1 Sáng sớm ('6:30 trên giấy, 7:00 ngoài đời')",
+      "crowd": "Rất đông tại Cổng 2, Trạm quẹt thẻ xe, 3 thang máy Nhà B & Nhà C",
+      "events": "Xe bánh mì Kebab & quầy xôi Căn tin mở sớm; nhạc Aerobic bắt đầu vang ở góc Tây; học sinh THTH vào Sân cờ"
+    },
+    {
+      "slot": "07:30–11:15",
+      "label": "Giờ học sáng & Sinh hoạt CLB",
+      "crowd": "Yên ắng hành lang; Sảnh B rải rác nhóm tự học cắm sạc; Thư viện Nhà G L2–L6 đông dần",
+      "events": "Phòng Đào tạo / CTCT&HSSV (Nhà A L1) làm việc; lớp GDTC học trong Nhà thi đấu & Sân M; học sinh THTH đánh trống chuyển tiết"
+    },
+    {
+      "slot": "11:15–13:00",
+      "label": "Giờ cao điểm trưa (Canteen Rush)",
+      "crowd": "Đông nghẹt tại Căn tin Nhà C (thêm SV ĐH KHTN & SGU sang ăn!), Sảnh B ngồi ăn/nghỉ trưa, thang máy Nhà B–C",
+      "events": "Xếp hàng mua phiếu đổi cơm/Spaghetti/chè; mèo trường ngủ trưa dưới tán cây; SV nằm nghỉ trưa lén gần B.606"
+    },
+    {
+      "slot": "13:30–17:00",
+      "label": "Ca chiều & Mưa rào Sài Gòn",
+      "crowd": "Đông ở Sân M & Sân cờ (CLB bóng rổ, flashmob, STEM) sau 16:00",
+      "events": "Nếu đổ mưa: Bãi xe trung tâm không mái che kích hoạt sự kiện chạy che nón/áo mưa; Cầu vượt B↔C thành nơi trú mưa chill nhất trường"
+    },
+    {
+      "slot": "17:30–21:00",
+      "label": "Buổi tối (Ngoại ngữ, VSTEP & Hoàng hôn)",
+      "crowd": "Khu Bắc (THTH, Sân M) vắng lặng; Nhà B L6 (TT Ngoại ngữ) & Nhà A CN1 vẫn sáng đèn; Nhà C khóa cửa xếp các tầng trên",
+      "events": "Trạm trả sách 24/7 ở Trệt Nhà G vẫn sáng; Cổng 221 NVC hướng ra Circle K/GS25 sáng đèn đêm"
+    }
+  ],
+  "soundscapes": [
+    {
+      "zone": "zone_1_front_gate",
+      "ambient": "Tiếng xe cộ & còi xe buýt đường An Dương Vương, tiếng bước chân trên gạch Sảnh A, giọng nói nhỏ hành chính"
+    },
+    {
+      "zone": "zone_2_central_abc",
+      "ambient": "Tiếng động cơ xe máy tại trạm quẹt thẻ, tiếng rì rầm trò chuyện Sảnh B, tiếng chuông thang máy ting-tong, tiếng chảo/mua phiếu Căn tin"
+    },
+    {
+      "zone": "zone_3_east_nvc_gym",
+      "ambient": "Tiếng đập cầu lông/bóng chuyền vang trong mái tôn Nhà thi đấu, tiếng còi trọng tài, tiếng đường phố Nguyễn Văn Cừ"
+    },
+    {
+      "zone": "zone_4_mid_library_d",
+      "ambient": "Ngoài sân: tiếng gió qua tán Cây Bao Báp & lá khô; Trong Thư viện Nhà G: tiếng bíp cổng từ/máy SELF CHECK, điều hòa êm, tiếng lật trang giấy cực tĩnh"
+    },
+    {
+      "zone": "zone_5_north_sports_hk",
+      "ambient": "Tiếng đập bóng rổ trên mặt sân nhựa Sân M, nhạc Aerobic remix vọng từ góc Tây, tiếng còi & nước từ Hồ bơi Lam Sơn bên kia tường"
+    },
+    {
+      "zone": "zone_6_thth_ij",
+      "ambient": "Tiếng trống trường gỗ đỏ Dãy J vang giòn, tiếng cười nói học sinh cấp 3, tiếng chim sẻ trên mái ngói đỏ cổ Pháp"
+    }
+  ],
+  "referenceVideos": [
+    {
+      "id": "7MIoOTSc2co",
+      "date": "2026-07-18",
+      "duration": "05:18",
+      "title": "POV: Hướng dẫn đi vào Tòa thư viện HCMUE",
+      "url": "https://www.youtube.com/watch?v=7MIoOTSc2co",
+      "covers": "Cổng 1–2, đường Tây, ranh ĐH KHTN #9–#10, Tòa H, Cây Bao Báp, Trệt Nhà G"
+    },
+    {
+      "id": "I8OjBK4cL14",
+      "date": "2026-06-02",
+      "duration": "05:43",
+      "title": "Tổng quan về thư viện Trường Đại học Sư phạm TP. Hồ Chí Minh",
+      "url": "https://www.youtube.com/watch?v=I8OjBK4cL14",
+      "covers": "Trọn bộ Trệt + Lầu 1–6 + Danh bạ 11 tầng Tòa nhà G"
+    },
+    {
+      "id": "2FzfF2Bevj4",
+      "date": "2026-03-16",
+      "duration": "12:41",
+      "title": "Vlog #1: Một ngày đi học tại HCMUE mà chỉ nói Tiếng Trung (K51 2k7)",
+      "url": "https://www.youtube.com/watch?v=2FzfF2Bevj4",
+      "covers": "Cập nhật 2026: Căn tin, Nhà A, Hẻm Cây thí nghiệm có độc, Nhà G, Sân M xanh dương, Nhà C L7 (705/707), Mèo trường"
+    },
+    {
+      "id": "baCaKfIenMY",
+      "date": "2025-04-13",
+      "duration": "12:10",
+      "title": "Khám phá trường ĐH Sư phạm TP.HCM - HCMUE (Tường Học Đường)",
+      "url": "https://www.youtube.com/watch?v=baCaKfIenMY",
+      "covers": "Nhà A, Nhà B, Sảnh B (ổ điện/bình nước/AED/Grab), Bãi xe & Ngõ giao thương, Nhà thi đấu TDTT, Cây Bao Báp 1993, GĐ D/TT Tin học, Căn tin Spaghetti"
+    },
+    {
+      "id": "qePbhxra820",
+      "date": "2023-04-15",
+      "duration": "13:07",
+      "title": "Khám Phá Trường ĐH Sư Phạm TP.HCM (HCMUE) Cơ Sở 1 (Trung Hiếu Võ)",
+      "url": "https://www.youtube.com/watch?v=qePbhxra820",
+      "covers": "Cổng 2, Trạm quẹt thẻ, Bãi xe, toàn bộ Trệt–L3 Nhà A, Sảnh B & L1–L6 Nhà B, Căn tin 4 khu, L1–L10 Nhà C (KOICA, CREFAP)"
+    },
+    {
+      "id": "7tDYuOYQ_Ko",
+      "date": "2020-06-10",
+      "duration": "16:24",
+      "title": "Thăm trường ĐH Sư Phạm TP.HCM (Schannel)",
+      "url": "https://www.youtube.com/watch?v=7tDYuOYQ_Ko",
+      "covers": "Lore & văn hóa sinh viên, Cầu vượt B↔C, Căn tin dùng chung, Nhà thi đấu & giai thoại mất xe 2015, Cây Bao Báp, góc nhạc Aerobic"
+    },
+    {
+      "id": "tCbj6-Al1hM",
+      "date": "2022-07-14",
+      "duration": "04:47",
+      "title": "Giới thiệu Trường Trung học Thực hành ĐHSP TP.HCM - 2022",
+      "url": "https://www.youtube.com/watch?v=tCbj6-Al1hM",
+      "covers": "Dãy J 5T (LED đỏ), Dãy I (I.101), Dãy cổ Pháp 3T, Sân M, Sân cờ 2 bảng rổ, Phòng học/Lab Vật lý/Giáo viên/Truyền thống, Hội trường B"
+    },
+    {
+      "id": "T3AXSK4ngrs",
+      "date": "2022-07-09",
+      "duration": "04:01",
+      "title": "Giới thiệu Trường Trung học Thực hành ĐHSP TP.HCM (20 năm)",
+      "url": "https://www.youtube.com/watch?v=T3AXSK4ngrs",
+      "covers": "Flycam Nhà A (4 dải bậc đỏ), Trống trường gỗ đỏ Dãy J, Căn tin góc Tây Bắc dù NESCAFÉ, Phòng Tin học & WC"
+    },
+    {
+      "id": "tAuQ2RYaYK8",
+      "date": "2022-07-09",
+      "duration": "03:52",
+      "title": "Các hoạt động ngoại khóa Trường Trung học Thực hành ĐHSP TP.HCM",
+      "url": "https://www.youtube.com/watch?v=tAuQ2RYaYK8",
+      "covers": "6 CLB THTH, lễ hội Mì gói, Acoustic Night, STEM, tiểu cảnh I ❤️ HCMUE"
+    },
+    {
+      "id": "m1Z1IOwbeWU",
+      "date": "2020-06-06",
+      "duration": "21:46",
+      "title": "Test GoPro - Một Ngày Học Tại HCMUE (Hữu Phúc)",
+      "url": "https://www.youtube.com/watch?v=m1Z1IOwbeWU",
+      "covers": "Góc nhìn sinh viên học cuối tuần, nghỉ trưa lầu 5"
+    }
+  ],
+  "specialPropsAndNooks": [
+    {
+      "id": "prop_baobab",
+      "name": "Cây Bao Báp (Adansonia digitata L., Angola 1993)",
+      "zone": "zone_4_mid_library_d",
+      "x": 50.5,
+      "y": 124.0,
+      "lore": "1 trong 4 cây Bao Báp ở Sài Gòn (thầy Nguyễn Quý Tuấn – Khoa Sinh trồng năm 1993). Truyền thuyết sinh viên: ôm/sờ vào thân cây sẽ tìm được người yêu!"
+    },
+    {
+      "id": "prop_toxic_plants",
+      "name": "Hẻm kệ 'Cây thí nghiệm CÓ ĐỘC'",
+      "zone": "zone_4_mid_library_d",
+      "x": 42.0,
+      "y": 144.0,
+      "lore": "Con hẻm nắng sát Lab Vật lý KHTN đi sang Nhà G có kệ ươm cây gắn bảng viết tay 'Cây thí nghiệm CÓ ĐỘC' (03/2026)."
+    },
+    {
+      "id": "prop_card_booth",
+      "name": "Trạm quẹt thẻ xe mái giàn dây leo",
+      "zone": "zone_2_central_abc",
+      "x": 13.0,
+      "y": 48.0,
+      "lore": "Nút thắt 2–3 làn thanh chắn vàng–đen dưới mái tôn xanh rủ mành dây leo cúc tần Ấn Độ; nút kẹt xe kinh điển đầu giờ sáng."
+    },
+    {
+      "id": "prop_skybridge_bc",
+      "name": "Cầu vượt trên cao Nhà B ↔ Nhà C",
+      "zone": "zone_2_central_abc",
+      "x": 124.0,
+      "y": 67.0,
+      "lore": "Lối tắt trên cao nối cánh Đông Nhà B sang Nhà C — điểm chụp ảnh và trú mưa cực chill."
+    },
+    {
+      "id": "prop_campus_cat",
+      "name": "Mèo trường HCMUE",
+      "zone": "zone_2_central_abc",
+      "x": 106.0,
+      "y": 54.0,
+      "lore": "Chú mèo sinh sống trong khuôn viên hay nằm ngủ cạnh bồn cây gạch ngoài Nhà B/C (03/2026)."
+    },
+    {
+      "id": "prop_kebab_mascot",
+      "name": "Xe Kebab + Tượng đầu bếp & Luật mua phiếu Căn tin",
+      "zone": "zone_2_central_abc",
+      "x": 122.0,
+      "y": 45.0,
+      "lore": "Muốn ăn Bánh mì Thổ Nhĩ Kỳ / Chè / Spaghetti phải vào quầy mua phiếu trước rồi mới cầm phiếu ra đổi đồ ăn!"
+    },
+    {
+      "id": "prop_no_parking_gym",
+      "name": "Biển 'CẤM ĐỖ XE' ngoài Nhà thi đấu",
+      "zone": "zone_3_east_nvc_gym",
+      "x": 142.0,
+      "y": 112.0,
+      "lore": "Gắn với giai thoại 2015 sinh viên để xe ngoài biển cấm và bị trộm ngay cạnh chiếc Air Blade Thái."
+    },
+    {
+      "id": "prop_aerobic_zone",
+      "name": "Góc nhạc Aerobic remix suốt ngày",
+      "zone": "zone_5_north_sports_hk",
+      "x": 10.0,
+      "y": 158.0,
+      "lore": "Âm thanh đặc trưng khu sau trường giáp khu dân cư/công nhân: nhạc remix Aerobic phát từ sáng tới tối!"
+    },
+    {
+      "id": "prop_thth_drum",
+      "name": "Trống trường gỗ đỏ & Bảng LED chạy chữ (Dãy J)",
+      "zone": "zone_6_thth_ij",
+      "x": 8.5,
+      "y": 254.0,
+      "lore": "Trống gỗ đỏ trên giá ngay sảnh Dãy J; phía trên là bảng LED đỏ chạy tên trường & đồng hồ."
+    },
+    {
+      "id": "prop_thth_canteen",
+      "name": "Căn tin góc Tây Bắc THTH (Dù đỏ NESCAFÉ)",
+      "zone": "zone_6_thth_ij",
+      "x": 11.5,
+      "y": 261.0,
+      "lore": "Quán nhỏ mái ngói kẹp góc giữa Dãy I và Dãy J với dù đỏ–trắng NESCAFÉ và ghế nhựa xanh."
+    },
+    {
+      "id": "prop_b606_sign",
+      "name": "Biển 'Cấm nằm ngủ' phòng B.606 & View Bitexco",
+      "zone": "zone_2_central_abc",
+      "x": 118.0,
+      "y": 82.0,
+      "lore": "Lầu 6 Nhà B có biển dán giấy nhắc sinh viên không tập văn nghệ, tụ tập, nằm ngủ; cuối hành lang ngắm trọn tháp Bitexco."
+    },
+    {
+      "id": "prop_koica_shoerack",
+      "name": "Kệ để giày gỗ ngoài phòng KOICA (C.603)",
+      "zone": "zone_2_central_abc",
+      "x": 132.0,
+      "y": 55.0,
+      "lore": "Lầu 6 Nhà C (Khoa Hàn–Nhật) có kệ giày gỗ nhiều tầng & tủ locker đặt ngay ngoài cửa kính KOICA."
+    }
+  ],
+  "tilemapArchitecture": {
+    "recommendedOverworldScale": "2.0 meters/tile (32px tile) -> ~91 x 138 tiles total, or split into 6 seamless scenes",
+    "recommendedInteriorScale": "1.0 meter/tile (32px tile) for rooms, corridors, canteen, and 11-floor Library tower",
+    "sceneList": [
+      {
+        "id": "scene_01_adv_front_gate_a",
+        "name": "Mặt tiền 280 ADV, Cổng 1 & 2, Nhà A (Trệt & Sảnh A)"
+      },
+      {
+        "id": "scene_02_parking_sanh_b_canteen",
+        "name": "Bãi xe trung tâm/Tây, Sảnh B, Nhà C Trệt (Căn tin) & Sân dù đỏ"
+      },
+      {
+        "id": "scene_03_abc_upper_skybridge",
+        "name": "Tầng trên Nhà A–B–C, Cầu vượt B↔C, Hội trường B (L5), KOICA (C6), CREFAP (C10)"
+      },
+      {
+        "id": "scene_04_nvc_gym_d",
+        "name": "Cổng 221 NVC, Nhà thi đấu TDTT, Giảng đường D & Ngõ giao thương KHTN"
+      },
+      {
+        "id": "scene_05_library_g_tower",
+        "name": "Sân Nhà G, Cây Bao Báp, Hẻm cây có độc & Tháp Thư viện 11 tầng"
+      },
+      {
+        "id": "scene_06_toah_sanm_thth_ij",
+        "name": "Tòa H, Sân M xanh dương, Dãy cổ Pháp 3T, Sân cờ THTH, Dãy J 5T, Dãy I 3T & Căn tin Tây Bắc"
+      }
+    ]
+  }
+}

@@ -253,8 +253,8 @@ func _run_all_checks() -> Dictionary:
 			checked_texel_meshes += 1
 			if aspect_err > max_aspect_err:
 				max_aspect_err = aspect_err
-				worst_mesh_desc = "%s (mesh=%s ratio_u=%.3f ratio_v=%.3f err=%.1f%%)" % [
-					mi.name, mi.mesh.get_class(), ratio_u, ratio_v, aspect_err * 100.0
+				worst_mesh_desc = "%s (mesh=%s tex=%s ratio_u=%.3f ratio_v=%.3f err=%.1f%%)" % [
+					mi.name, mi.mesh.get_class(), tex.resource_path.get_file(), ratio_u, ratio_v, aspect_err * 100.0
 				]
 
 	_add_check(checks, "zero_mixel_texel_aspect", checked_texel_meshes > 0 and max_aspect_err <= max_allowed_err,

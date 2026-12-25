@@ -94,7 +94,7 @@
     {
       "id": "view_01_gate2_morning",
       "label": "Gate 2 & Guard Booth (08:30 Morning)",
-      "focus": [13.81, 0.0, -1.5],
+      "focus": [11.8, 0.0, 0.2],
       "hour": 8.5,
       "lighting": "day",
       "sos_ref": "brisk_002.png"
@@ -102,7 +102,7 @@
     {
       "id": "view_02_block_a_west_morning",
       "label": "Block A West Wing & Glass Canopy (08:30)",
-      "focus": [30.0, 0.0, -11.0],
+      "focus": [27.5, 1.5, -16.2],
       "hour": 8.5,
       "lighting": "day",
       "sos_ref": "brisk_023.png"
@@ -110,7 +110,7 @@
     {
       "id": "view_03_gate1_stairs_morning",
       "label": "Gate 1 & Block A Grand Stairs (08:30)",
-      "focus": [75.12, 0.0, -8.0],
+      "focus": [75.5, 0.0, -6.5],
       "hour": 8.5,
       "lighting": "day",
       "sos_ref": "zenith_001.png"
@@ -118,7 +118,7 @@
     {
       "id": "view_04_west_spine_morning",
       "label": "West Spine Road & Lawn (08:30)",
-      "focus": [10.0, 0.0, -28.0],
+      "focus": [10.5, 0.0, -27.0],
       "hour": 8.5,
       "lighting": "day",
       "sos_ref": "moorlands_010.png"
@@ -126,7 +126,7 @@
     {
       "id": "view_05_block_a_sunset",
       "label": "Block A Grand Portico (17:00 Sunset)",
-      "focus": [75.12, 0.0, -10.0],
+      "focus": [76.5, 4.2, -15.5],
       "hour": 17.0,
       "lighting": "sunset",
       "sos_ref": "brisk_004.png"
@@ -134,7 +134,7 @@
     {
       "id": "view_06_gate2_night",
       "label": "Gate 2 Lamps & Street (19:30 Night)",
-      "focus": [13.81, 0.0, -1.5],
+      "focus": [11.8, 0.0, 0.2],
       "hour": 19.5,
       "lighting": "night",
       "sos_ref": "lucent_017.png"
