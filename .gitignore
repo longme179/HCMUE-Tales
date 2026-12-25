@@ -1,0 +1,32 @@
+# Large local video binaries (kept locally for visual pixel-art reference; see research/hcmue-world-bible-and-routing.md for URLs)
+*.mp4
+*.webm
+*.mkv
+*.mov
+*.avi
+*.part
+*.ytdl
+
+# Large raw YouTube info dumps & auto-generated subtitle clutter (keep clean summaries/manifests instead)
+research/raw/videos/*.info.json
+research/raw/videos/*.srt
+research/raw/videos/*.clean.txt
+research/raw/k51_handbook.txt
+
+# Secrets & local credentials (NEVER commit)
+.env
+.env.*
+*.token
+*credentials*
+*.key
+*.pem
+
+# Python / OS / Editor caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

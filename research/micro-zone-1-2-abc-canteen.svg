@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1140" viewBox="0 0 1600 1140" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1600" height="1140" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1600" height="62" fill="#0F172A"/>
+<text x="24" y="28" fill="#FFFFFF" font-size="18" font-weight="bold">SƠ ĐỒ MICRO KHU 1 &amp; 2 — CỔNG 280 ADV, BÃI XE, NHÀ A, SẢNH B, NHÀ B, NHÀ C &amp; CĂN TIN</text>
+<text x="24" y="49" fill="#94A3B8" font-size="11.5">Chi tiết mặt bằng Trệt + Cấu trúc tầng trên, lõi thang máy, cầu vượt B↔C, quy tắc đánh số phòng &amp; vật thể tương tác cho Tilemap 2D</text>
+<rect x="20" y="78" width="1100" height="960" fill="#FEFCE8" stroke="#15803D" stroke-width="2.5" rx="8"/>
+<rect x="20" y="78" width="1100" height="36" fill="#CBD5E1"/>
+<text x="570" y="100" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="bold">↑ TRỤC ĐƯỜNG NHỰA ĐÔNG–TÂY (Y = 108m) → ĐI ĐÔNG RA CỔNG PHỤ 221 NVC / NHÀ THI ĐẤU | ĐI BẮC LÊN NHÀ G (THƯ VIỆN) &amp; TÒA H ↑</text>
+<rect x="22" y="114" width="108" height="846" fill="#E2E8F0"/>
+<rect x="22" y="114" width="22" height="846" fill="#38BDF8" opacity="0.55"/>
+<text x="33" y="540" text-anchor="middle" fill="#0369A1" font-size="10" font-weight="bold" transform="rotate(-90 33 540)">MÁI TÔN XANH DƯƠNG + TƯỜNG DÂY LEO + HÀNG CÂY HOÀNG NAM (Ô TÔ ĐẬU DỌC)</text>
+<text x="82" y="540" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold" transform="rotate(-90 82 540)">TRỤC ĐƯỜNG NỘI BỘ TÂY (THẲNG TỪ CỔNG 2 LÊN KHU BẮC)</text>
+<rect x="48" y="700" width="78" height="88" fill="#ECFDF5" stroke="#059669" stroke-width="2" rx="6"/>
+<text x="58" y="718" fill="#0F172A" font-size="9.5" font-weight="bold">Công viên nhỏ</text>
+<text x="58" y="734" fill="#334155" font-size="9.5">• Ghế đá VNPT</text>
+<text x="58" y="747.5" fill="#334155" font-size="9.5">• Bàn đá tròn</text>
+<text x="58" y="761.0" fill="#334155" font-size="9.5">• Chòi gỗ nhỏ</text>
+<text x="58" y="774.5" fill="#334155" font-size="9.5">• Cổng xếp inox</text>
+<rect x="175" y="130" width="560" height="290" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5" rx="6"/>
+<text x="185" y="148" fill="#0C4A6E" font-size="13" font-weight="bold">TÒA NHÀ B — 7 TẦNG (2.617 m² — LỚN NHẤT TRƯỜNG)</text>
+<rect x="185" y="160" width="540" height="24" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4,2"/>
+<text x="455" y="176" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="bold">BAN CÔNG NGOÀI TRỜI PHÍA BẮC (Con tiện trắng + Lam chắn nắng xám)</text>
+<rect x="185" y="190" width="200" height="108" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" rx="6"/>
+<text x="195" y="208" fill="#0F172A" font-size="10" font-weight="bold">Cánh Tây Nhà B (L1–L6)</text>
+<text x="195" y="224" fill="#334155" font-size="9.5">• L1–3: Phòng máy lạnh âm trần</text>
+<text x="195" y="237.5" fill="#334155" font-size="9.5">  (B.111, B.206 bàn lục giác 6 chỗ)</text>
+<text x="195" y="251.0" fill="#334155" font-size="9.5">• L4: 6 Khoa XH–GD (Văn, Sử, Địa...)</text>
+<text x="195" y="264.5" fill="#334155" font-size="9.5">• L5: Khoa Sinh → Lý → Photo → Hóa</text>
+<text x="195" y="278.0" fill="#334155" font-size="9.5">• L5: Toán–Tin (503), CNTT (506–07)</text>
+<text x="195" y="291.5" fill="#334155" font-size="9.5">• L6: TT Ngoại ngữ &amp; Tiếng Anh</text>
+<rect x="393" y="190" width="152" height="108" fill="#FFF1F2" stroke="#9F1239" stroke-width="2" rx="6"/>
+<text x="403" y="208" fill="#881337" font-size="10" font-weight="bold">LÕI GIỮA NHÀ B</text>
+<text x="403" y="224" fill="#334155" font-size="9.5">• 3 THANG MÁY (granite</text>
+<text x="403" y="237.5" fill="#334155" font-size="9.5">  xám + sọc đỏ đô + 2 TV)</text>
+<text x="403" y="251.0" fill="#334155" font-size="9.5">• Cầu thang bộ granite</text>
+<text x="403" y="264.5" fill="#334155" font-size="9.5">• Ban công hóng gió</text>
+<text x="403" y="278.0" fill="#334155" font-size="9.5">• Máy Pepsi xanh lá (Trệt)</text>
+<text x="403" y="291.5" fill="#334155" font-size="9.5">• L5 cạnh lõi: HỘI TRƯỜNG B</text>
+<rect x="553" y="190" width="172" height="108" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" rx="6"/>
+<text x="563" y="208" fill="#0F172A" font-size="10" font-weight="bold">Cánh Đông Nhà B</text>
+<text x="563" y="224" fill="#334155" font-size="9.5">• Hành lang giữa trong nhà</text>
+<text x="563" y="237.5" fill="#334155" font-size="9.5">  (gạch kem + ô 2x2 xám)</text>
+<text x="563" y="251.0" fill="#334155" font-size="9.5">• L6: B.606 (biển 'cấm ngủ')</text>
+<text x="563" y="264.5" fill="#334155" font-size="9.5">• Cuối Đông L6: Co-Office</text>
+<text x="563" y="278.0" fill="#334155" font-size="9.5">  (view tháp BITEXCO!)</text>
+<text x="563" y="291.5" fill="#334155" font-size="9.5">• Cầu thang phụ granite đen</text>
+<rect x="185" y="306" width="540" height="104" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" rx="6"/>
+<text x="195" y="324" fill="#9A3412" font-size="10.5" font-weight="bold">TRỆT: SẢNH B — KHU TỰ HỌC MỞ NÂNG NỀN (+45cm, có ram xe lăn inox)</text>
+<text x="195" y="340" fill="#334155" font-size="9.5">• Hàng bàn gỗ/sắt mặt ĐỎ ĐÔ liền ghế dài | Ổ ĐIỆN cắm laptop + BÌNH NƯỚC UỐNG miễn phí xung quanh</text>
+<text x="195" y="353.5" fill="#334155" font-size="9.5">• Tường cây dây leo giả (góc trái) + Tủ AED/Sơ cứu trắng + Màn hình Grab xanh trên cột + Máy bán nước tự động</text>
+<text x="195" y="367.0" fill="#334155" font-size="9.5">• Nơi diễn ra gian hàng CLB, sự kiện sinh viên, bảng thông báo tập trung — đông nhất giờ ra chơi!</text>
+<rect x="735" y="340" width="55" height="44" fill="#FEF08A" stroke="#0F172A" stroke-width="2.5" rx="4"/>
+<text x="762.5" y="359" text-anchor="middle" fill="#0F172A" font-size="9" font-weight="bold">CẦU VƯỢT</text>
+<text x="762.5" y="373" text-anchor="middle" fill="#9A3412" font-size="8.5" font-weight="bold">B ↔ C (L3–5)</text>
+<rect x="790" y="325" width="235" height="335" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5" rx="6"/>
+<path d="M 1025 325 A 85 167.5 0 0 1 1025 660 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+<text x="908" y="346" text-anchor="middle" fill="#1E3A8A" font-size="13" font-weight="bold">TÒA NHÀ C (10 TẦNG + TRỆT)</text>
+<text x="1062" y="425" text-anchor="middle" fill="#0369A1" font-size="9.5" font-weight="bold" transform="rotate(90 1062 425)">VÒM KÍNH BÁN NGUYỆT XANH</text>
+<rect x="965" y="360" width="118" height="128" fill="#FFF1F2" stroke="#BE123C" stroke-width="2" rx="6"/>
+<text x="975" y="378" fill="#881337" font-size="9.5" font-weight="bold">Sảnh Vòm Đông</text>
+<text x="975" y="394" fill="#334155" font-size="9.5">• 3 THANG MÁY</text>
+<text x="975" y="407.5" fill="#334155" font-size="9.5">  (đá cam–xám)</text>
+<text x="975" y="421.0" fill="#334155" font-size="9.5">• 2 cột tròn cam</text>
+<text x="975" y="434.5" fill="#334155" font-size="9.5">• Góc trên-phải:</text>
+<text x="975" y="448.0" fill="#334155" font-size="9.5">  NHÀ VỆ SINH (WC)</text>
+<text x="975" y="461.5" fill="#334155" font-size="9.5">• L1: Bàn tự học</text>
+<text x="975" y="475.0" fill="#334155" font-size="9.5">• Thang đá đen kín</text>
+<rect x="798" y="360" width="160" height="148" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" rx="6"/>
+<text x="808" y="378" fill="#0F172A" font-size="9.5" font-weight="bold">Lầu 1–10 (Hành lang kín)</text>
+<text x="808" y="394" fill="#334155" font-size="9.5">• Đầu mỗi tầng: CỬA XẾP SẮT</text>
+<text x="808" y="407.5" fill="#334155" font-size="9.5">• Đánh số từ thang máy:</text>
+<text x="808" y="421.0" fill="#334155" font-size="9.5">  LẺ TRÁI | CHẴN PHẢI</text>
+<text x="808" y="434.5" fill="#334155" font-size="9.5">• L1: Sau ĐH, GDQP, Công đoàn</text>
+<text x="808" y="448.0" fill="#334155" font-size="9.5">• L3: Phòng máy IT (ô 11–25)</text>
+<text x="808" y="461.5" fill="#334155" font-size="9.5">• L4: Bảng cảm ứng | L5: Hội thảo</text>
+<text x="808" y="475.0" fill="#334155" font-size="9.5">• L6: KOICA (kệ giày gỗ 603!)</text>
+<text x="808" y="488.5" fill="#334155" font-size="9.5">• L7: 701–707 | L8–9: Khóa</text>
+<text x="808" y="502.0" fill="#334155" font-size="9.5">• L10: TT Pháp CREFAP</text>
+<rect x="798" y="516" width="285" height="136" fill="#FFEDD5" stroke="#C2410C" stroke-width="2" rx="6"/>
+<text x="808" y="534" fill="#9A3412" font-size="9.5" font-weight="bold">TRỆT NHÀ C: CĂN TIN SƯ PHẠM (Dùng chung SV KHTN &amp; SGU)</text>
+<text x="808" y="550" fill="#334155" font-size="9.5">1. Góc trái ngoài: XE BÁNH MÌ KEBAB + tượng đầu bếp (phải mua phiếu!)</text>
+<text x="808" y="563.5" fill="#334155" font-size="9.5">2. CỬA HÀNG TIỆN LỢI máy lạnh (tủ gửi đồ 12 ngăn bên ngoài, quầy mì)</text>
+<text x="808" y="577.0" fill="#334155" font-size="9.5">3. QUẦY ĂN NÓNG (Hủ tiếu 25k, Cơm tấm, Spaghetti đặc trưng, Chè, Trà đào)</text>
+<text x="808" y="590.5" fill="#334155" font-size="9.5">4. HÀNH LANG ĂN UỐNG (cột tròn cam đất, bàn gỗ 4 chỗ, ghế nhựa kem)</text>
+<text x="808" y="604.0" fill="#334155" font-size="9.5">   + Cầu thang đá đen lớn uốn quanh cột tròn cam nối lên Lầu 1</text>
+<rect x="845" y="672" width="255" height="130" fill="#FED7AA" stroke="#EA580C" stroke-width="2" rx="6"/>
+<text x="855" y="690" fill="#9A3412" font-size="9.5" font-weight="bold">SÂN NHÀ C &amp; SÂN DÙ ĐỎ NGOÀI TRỜI</text>
+<text x="855" y="706" fill="#334155" font-size="9.5">• Mái tôn đỏ lối vào + cây treo</text>
+<text x="855" y="719.5" fill="#334155" font-size="9.5">• Dãy bàn ăn dưới DÙ ĐỎ khổng lồ</text>
+<text x="855" y="733.0" fill="#334155" font-size="9.5">• Hầm/lối thông thoáng dưới nhà 3–4T</text>
+<text x="855" y="746.5" fill="#334155" font-size="9.5">• Điểm dừng: Mèo trường hay ngủ cạnh bồn gạch</text>
+<text x="855" y="760.0" fill="#334155" font-size="9.5">• Khối đệm nối trực tiếp cánh Đông Nhà A</text>
+<rect x="175" y="442" width="595" height="220" fill="#E2E8F0" stroke="#475569" stroke-width="2" rx="6"/>
+<text x="185" y="460" fill="#1E293B" font-size="11" font-weight="bold">SÂN TRUNG TÂM &amp; BÃI GIỮ XE MÁY LỚN (100% KHÔNG MÁI CHE!)</text>
+<text x="185" y="476" fill="#334155" font-size="9.5">• Lát gạch con sâu xám kẻ vạch xanh dương, rào ống sắt trắng–đỏ chia làn hàng trăm xe máy</text>
+<text x="185" y="489.5" fill="#334155" font-size="9.5">• Đặc sản thời tiết game: Trời mưa Sài Gòn = 100% ƯỚT NÓN BẢO HIỂM vì không có mái che!</text>
+<text x="185" y="503.0" fill="#334155" font-size="9.5">• Hàng CÂY CAU VUA cao thẳng tắp dọc mặt Bắc Nhà A + tán cây xanh mát quanh Sảnh B</text>
+<text x="185" y="516.5" fill="#334155" font-size="9.5">• Sân tổ chức lễ hội, hội chợ CLB, tiếp sức mùa thi; có lối đi bộ xuyên thẳng lên Sảnh B &amp; Căn tin Nhà C</text>
+<rect x="134" y="520" width="145" height="92" fill="#FEF3C7" stroke="#B45309" stroke-width="2" rx="6"/>
+<text x="144" y="538" fill="#92400E" font-size="9.5" font-weight="bold">TRẠM QUẸT THẺ XE</text>
+<text x="144" y="554" fill="#334155" font-size="9.5">• Mái tôn xanh + rủ dây</text>
+<text x="144" y="567.5" fill="#334155" font-size="9.5">  leo cúc tần Ấn Độ</text>
+<text x="144" y="581.0" fill="#334155" font-size="9.5">• 2–3 làn rào vàng–đen</text>
+<text x="144" y="594.5" fill="#334155" font-size="9.5">• Nút kẹt xe giờ cao điểm!</text>
+<rect x="175" y="682" width="650" height="232" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5" rx="6"/>
+<text x="185" y="700" fill="#1E3A8A" font-size="12.5" font-weight="bold">TÒA NHÀ A — 6 TẦNG (2.050 m² — MẶT TIỀN TÂN CỔ ĐIỂN, MÁI MANSARD XÁM ĐEN)</text>
+<rect x="185" y="710" width="630" height="62" fill="#FFEDD5" stroke="#C2410C" stroke-width="2" rx="6"/>
+<text x="195" y="728" fill="#9A3412" font-size="9.5" font-weight="bold">TẦNG TRỆT (Mặt Bắc tường màu đất nung + Mái kính khung sắt uốn đen, đi từ Tây → Đông):</text>
+<text x="195" y="744" fill="#334155" font-size="9.5">  A002 → 5 bậc granite đen + ram xe lăn → VP Đoàn–Hội (P.001) → NXB ĐHSP (P.007) → TT Tin học Thsp (P.004–005) → Trạm Y tế (P.011) → AGRIBANK → Sân tự học mở &amp; 6 bảng tin</text>
+<rect x="185" y="780" width="210" height="124" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" rx="6"/>
+<text x="195" y="798" fill="#0F172A" font-size="9.5" font-weight="bold">Cánh Tây Nhà A (L1–L5)</text>
+<text x="195" y="814" fill="#334155" font-size="9.5">• Góc Tây ngoài: TT Thể thao</text>
+<text x="195" y="827.5" fill="#334155" font-size="9.5">  Giải trí &amp; Sức khỏe + chữ 'A'</text>
+<text x="195" y="841.0" fill="#334155" font-size="9.5">• Hành lang MỞ hướng Bắc</text>
+<text x="195" y="854.5" fill="#334155" font-size="9.5">• Phòng học KHÔNG điều hòa</text>
+<text x="195" y="868.0" fill="#334155" font-size="9.5">  (4 quạt trần, ghế xanh dương)</text>
+<text x="195" y="881.5" fill="#334155" font-size="9.5">• L3: GDĐB, GDMN, GDTH</text>
+<text x="195" y="895.0" fill="#334155" font-size="9.5">• L4: Tâm lý, Nga, Trung, Pháp</text>
+<rect x="405" y="780" width="195" height="124" fill="#FEF9C3" stroke="#A16207" stroke-width="2" rx="6"/>
+<text x="415" y="798" fill="#713F12" font-size="9.5" font-weight="bold">SẢNH A (LẦU 1) &amp; LÕI THANG</text>
+<text x="415" y="814" fill="#334155" font-size="9.5">• Nền gạch kem + NGÔI SAO</text>
+<text x="415" y="827.5" fill="#334155" font-size="9.5">  8 CÁNH khổng lồ chính giữa</text>
+<text x="415" y="841.0" fill="#334155" font-size="9.5">• Cột tròn trắng + Ghế đá VNPT</text>
+<text x="415" y="854.5" fill="#334155" font-size="9.5">• Cầu thang TRÁI (cửa kính cong)</text>
+<text x="415" y="868.0" fill="#334155" font-size="9.5">• 2 THANG MÁY PHẢI (đỏ đô)</text>
+<text x="415" y="881.5" fill="#334155" font-size="9.5">• Bảng '36 Ngành đào tạo' hiên trái</text>
+<text x="415" y="895.0" fill="#334155" font-size="9.5">• L5: Phòng CNTT &amp; Hội trường A</text>
+<rect x="610" y="780" width="205" height="124" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" rx="6"/>
+<text x="620" y="798" fill="#0F172A" font-size="9.5" font-weight="bold">Cánh Đông Nhà A (Hành chính)</text>
+<text x="620" y="814" fill="#334155" font-size="9.5">• L1: TT HTSV (101), TC–HC (104–05)</text>
+<text x="620" y="827.5" fill="#334155" font-size="9.5">• L1: PHÒNG ĐÀO TẠO (106–107)</text>
+<text x="620" y="841.0" fill="#334155" font-size="9.5">• L1: PHÒNG CTCT&amp;HSSV (108–110)</text>
+<text x="620" y="854.5" fill="#334155" font-size="9.5">• L1: HTQT (111), KHCN (112)</text>
+<text x="620" y="868.0" fill="#334155" font-size="9.5">• L2: Khảo thí, KH–TC, Thanh tra</text>
+<text x="620" y="881.5" fill="#334155" font-size="9.5">• Quầy học phí kiểu ngân hàng</text>
+<text x="620" y="895.0" fill="#334155" font-size="9.5">• Góc Đông ADV: TT Ngoại ngữ CN1</text>
+<rect x="442" y="914" width="120" height="36" fill="#E2E8F0" stroke="#94A3B8"/>
+<rect x="455" y="914" width="12" height="36" fill="#DC2626" opacity="0.75"/>
+<rect x="482" y="914" width="12" height="36" fill="#DC2626" opacity="0.75"/>
+<rect x="512" y="914" width="12" height="36" fill="#DC2626" opacity="0.75"/>
+<rect x="539" y="914" width="12" height="36" fill="#DC2626" opacity="0.75"/>
+<text x="502" y="936" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="bold">BẬC TAM CẤP 4 DẢI ĐỎ</text>
+<rect x="575" y="922" width="130" height="17" fill="#BE123C" rx="3"/>
+<text x="639.9" y="934" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">I ❤️ HCMUE + Bonsai</text>
+<rect x="26" y="868" width="122" height="84" fill="#F1F5F9" stroke="#475569" stroke-width="2" rx="6"/>
+<text x="36" y="886" fill="#0F172A" font-size="9.5" font-weight="bold">Cổng 2 / NXB</text>
+<text x="36" y="902" fill="#334155" font-size="9.5">• Nhà sách &amp; photo</text>
+<text x="36" y="915.5" fill="#334155" font-size="9.5">• Chốt bảo vệ trắng</text>
+<text x="36" y="929.0" fill="#334155" font-size="9.5">• Biển THTH mặt phố</text>
+<rect x="20" y="960" width="1100" height="78" fill="#94A3B8" rx="4"/>
+<line x1="20" y1="999" x2="1120" y2="999" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="16,12"/>
+<text x="570" y="1026" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="bold">ĐƯỜNG AN DƯƠNG VƯƠNG — Đối diện: TRƯỜNG ĐẠI HỌC SÀI GÒN (SGU) &amp; BIDV / Agribank</text>
+<rect x="45" y="954" width="217" height="17" fill="#DC2626" rx="3"/>
+<text x="153.3" y="966" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">CỔNG SỐ 2 (Xe máy &amp; SV hằng ngày)</text>
+<rect x="415" y="954" width="316" height="17" fill="#B91C1C" rx="3"/>
+<text x="572.9" y="966" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">CỔNG SỐ 1 (Cổng chính — mở dịp lễ) • Trạm xe buýt</text>
+<rect x="790" y="954" width="111" height="17" fill="#1D4ED8" rx="3"/>
+<text x="845.6" y="966" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">CN1 TT Ngoại ngữ</text>
+<rect x="1140" y="78" width="440" height="960" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" rx="6"/>
+<text x="1150" y="96" fill="#0F172A" font-size="13" font-weight="bold">HƯỚNG DẪN DỰNG TILEMAP 2D — KHU 1 &amp; 2</text>
+<text x="1150" y="112" fill="#334155" font-size="9.5"></text>
+<text x="1150" y="125.5" fill="#334155" font-size="9.5">1. BẢNG MÀU PIXEL ART ĐẶC TRƯNG:</text>
+<text x="1150" y="139.0" fill="#334155" font-size="9.5">   • Nhà A: Tường trắng kem (#F8FAFC), Trệt đất nung</text>
+<text x="1150" y="152.5" fill="#334155" font-size="9.5">     (#D97757), Mái mansard xám đen (#334155), Sảnh A</text>
+<text x="1150" y="166.0" fill="#334155" font-size="9.5">     gạch kem có ngôi sao 8 cánh nâu–đỏ đô</text>
+<text x="1150" y="179.5" fill="#334155" font-size="9.5">   • Nhà B: Trắng sáng (#FFFFFF), lam nhôm xám, bàn</text>
+<text x="1150" y="193.0" fill="#334155" font-size="9.5">     tự học đỏ đô (#9F1239), thang máy sọc đỏ đô</text>
+<text x="1150" y="206.5" fill="#334155" font-size="9.5">   • Nhà C: Vòm kính xanh dương (#38BDF8), gạch hành</text>
+<text x="1150" y="220.0" fill="#334155" font-size="9.5">     lang hồng đất (#E8B4A0), cửa xếp sắt kem</text>
+<text x="1150" y="233.5" fill="#334155" font-size="9.5">   • Sân &amp; Bãi xe: Gạch con sâu xám + hàng cau vua</text>
+<text x="1150" y="247.0" fill="#334155" font-size="9.5"></text>
+<text x="1150" y="260.5" fill="#334155" font-size="9.5">2. LUỒNG DI CHUYỂN &amp; NÚT THẮT CỔ CHAI:</text>
+<text x="1150" y="274.0" fill="#334155" font-size="9.5">   • Vào Cổng 2 → thẳng trục Tây (mái xanh) hoặc rẽ</text>
+<text x="1150" y="287.5" fill="#334155" font-size="9.5">     phải qua Trạm quẹt thẻ 2–3 làn (kẹt giờ cao điểm)</text>
+<text x="1150" y="301.0" fill="#334155" font-size="9.5">   • Từ Bãi xe xuyên vào Trệt Nhà A, lên Sảnh B, hoặc</text>
+<text x="1150" y="314.5" fill="#334155" font-size="9.5">     vào thẳng Căn tin Nhà C / cầu thang đá đen Lầu 1</text>
+<text x="1150" y="328.0" fill="#334155" font-size="9.5">   • Shortcut đắt giá: CẦU VƯỢT B ↔ C (tầng 3–5)</text>
+<text x="1150" y="341.5" fill="#334155" font-size="9.5">   • Nhà C đánh số phòng chuẩn: LẺ TRÁI / CHẴN PHẢI</text>
+<text x="1150" y="355.0" fill="#334155" font-size="9.5"></text>
+<text x="1150" y="368.5" fill="#334155" font-size="9.5">3. DANH SÁCH PROP TƯƠNG TÁC (UNDERTALE STYLE):</text>
+<text x="1150" y="382.0" fill="#334155" font-size="9.5">   [1] Bảng 36 Ngành đào tạo (hiên trái Sảnh A)</text>
+<text x="1150" y="395.5" fill="#334155" font-size="9.5">   [2] Quầy học phí kiểu ngân hàng (hàng 'rồng rắn')</text>
+<text x="1150" y="409.0" fill="#334155" font-size="9.5">   [3] Máy bán nước Pepsi + Tủ AED + Ổ điện &amp; Bình nước</text>
+<text x="1150" y="422.5" fill="#334155" font-size="9.5">       miễn phí tại Sảnh B</text>
+<text x="1150" y="436.0" fill="#334155" font-size="9.5">   [4] Biển 'Cấm tập văn nghệ, nằm ngủ' tại B.606</text>
+<text x="1150" y="449.5" fill="#334155" font-size="9.5">   [5] Cửa kính cuối Lầu 6 Nhà B ngắm tháp Bitexco</text>
+<text x="1150" y="463.0" fill="#334155" font-size="9.5">   [6] Luật Căn tin: Xe Kebab + tượng đầu bếp → bắt</text>
+<text x="1150" y="476.5" fill="#334155" font-size="9.5">       mua phiếu ở Siêu thị → quay lại đổi đồ ăn!</text>
+<text x="1150" y="490.0" fill="#334155" font-size="9.5">   [7] Tủ gửi đồ 12 ngăn ngoài Siêu thị Căn tin</text>
+<text x="1150" y="503.5" fill="#334155" font-size="9.5">   [8] Kệ giày gỗ nhiều tầng ngoài phòng KOICA (C.603)</text>
+<text x="1150" y="517.0" fill="#334155" font-size="9.5">   [9] Mèo trường nằm ngủ cạnh bồn gạch sân Nhà B/C</text>
+<text x="1150" y="530.5" fill="#334155" font-size="9.5">  [10] Debuff mưa Sài Gòn: Bãi xe không mái → ướt nón!</text>
+<text x="1150" y="544.0" fill="#334155" font-size="9.5"></text>
+<text x="1150" y="557.5" fill="#334155" font-size="9.5">4. QUY ĐỔI KÍCH THƯỚC SCENE ĐỀ XUẤT:</text>
+<text x="1150" y="571.0" fill="#334155" font-size="9.5">   • Scene Ngoài trời Khu 1–2 (2m/tile): ~85 × 55 tiles</text>
+<text x="1150" y="584.5" fill="#334155" font-size="9.5">   • Interior Nhà A / B / C (1m/tile): mỗi tầng dài</text>
+<text x="1150" y="598.0" fill="#334155" font-size="9.5">     ~60–95 tiles × sâu ~18–32 tiles (cắt 2 phòng/màn)</text>
+<text x="24" y="1122" fill="#64748B" font-size="10">hcmue-tale Micro Blueprint 1/3 | Xác minh từ qePbhxra820 (2023), baCaKfIenMY (04/2025), 2FzfF2Bevj4 (03/2026), 7MIoOTSc2co (07/2026) &amp; Sổ tay SV K51</text>
+</svg>

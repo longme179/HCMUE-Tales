@@ -1,0 +1,1528 @@
+{
+  "campus": {
+    "name": "Trường Đại học Sư phạm Thành phố Hồ Chí Minh (HCMUE) – Cơ sở 1",
+    "address": "Số 280 An Dương Vương, Phường Chợ Quán (Phường 4 cũ), Quận 5, TP. Hồ Chí Minh",
+    "sideGateAddress": "Số 221 Nguyễn Văn Cừ, Phường Chợ Quán, Quận 5, TP. Hồ Chí Minh",
+    "osmWayId": 140703173,
+    "areaM2": 30595.4,
+    "areaHa": 3.06,
+    "coordinateSystem": {
+      "description": "Local Cartesian meters rotated so An Duong Vuong frontage aligns horizontally along Y=0 (West->East = +X, into campus South->North = +Y).",
+      "originLatLon": [
+        10.7606554,
+        106.6816503
+      ],
+      "rotationDegCCWFromEast": 22.32,
+      "trueNorthAngleDegFromPlusY": 22.32
+    },
+    "bboxM": {
+      "xMin": -4.5,
+      "xMax": 176.7,
+      "yMin": 0.0,
+      "yMax": 274.7,
+      "widthM": 181.3,
+      "depthM": 274.7,
+      "cx": 86.1,
+      "cy": 137.3
+    },
+    "boundaryPolygonM": [
+      [
+        176.74,
+        137.07
+      ],
+      [
+        72.71,
+        138.51
+      ],
+      [
+        72.73,
+        141.76
+      ],
+      [
+        61.21,
+        141.92
+      ],
+      [
+        62.26,
+        258.44
+      ],
+      [
+        72.03,
+        258.3
+      ],
+      [
+        71.98,
+        274.18
+      ],
+      [
+        -2.78,
+        274.7
+      ],
+      [
+        -4.55,
+        146.8
+      ],
+      [
+        -3.46,
+        146.73
+      ],
+      [
+        -3.74,
+        133.78
+      ],
+      [
+        -1.28,
+        133.79
+      ],
+      [
+        -1.4,
+        104.56
+      ],
+      [
+        0.56,
+        104.5
+      ],
+      [
+        0.28,
+        80.05
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        13.81,
+        -0.0
+      ],
+      [
+        75.12,
+        0.0
+      ],
+      [
+        141.23,
+        0.0
+      ],
+      [
+        141.79,
+        43.4
+      ],
+      [
+        165.49,
+        43.01
+      ],
+      [
+        165.57,
+        50.3
+      ],
+      [
+        168.21,
+        50.26
+      ],
+      [
+        168.33,
+        61.47
+      ],
+      [
+        175.51,
+        61.34
+      ],
+      [
+        175.59,
+        68.6
+      ],
+      [
+        142.12,
+        69.13
+      ],
+      [
+        142.56,
+        104.51
+      ],
+      [
+        176.1,
+        104.19
+      ],
+      [
+        176.74,
+        137.07
+      ]
+    ]
+  },
+  "gates": [
+    {
+      "id": "gate_main_pedestrian",
+      "name": "Cổng chính (Lễ tân / Đi bộ) — 280 An Dương Vương",
+      "x": 67.5,
+      "y": 0.0,
+      "street": "Đường An Dương Vương (phía Nam)",
+      "details": "Cổng sắt rèn đen rộng ngay trước sảnh vòm 6 cột Nhà A, hàng cây xanh vỉa hè, đối diện ĐH Sài Gòn."
+    },
+    {
+      "id": "gate_west_vehicle",
+      "name": "Cổng xe máy / Bãi giữ xe Tây — 280 An Dương Vương",
+      "x": 9.5,
+      "y": 0.0,
+      "street": "Đường An Dương Vương (góc Tây Nam)",
+      "details": "Giữa Nhà sách NXB ĐHSP / Techcombank và đầu Tây Nhà A; có bảng 'ĐHSP TP.HCM – Trường THTH' & chốt dù bảo vệ; dẫn thẳng vào Bãi giữ xe Tây và trục đường nội bộ Bắc–Nam."
+    },
+    {
+      "id": "gate_east_nvc",
+      "name": "Cổng phụ — 221 Nguyễn Văn Cừ",
+      "x": 175.0,
+      "y": 109.0,
+      "street": "Đường Nguyễn Văn Cừ (phía Đông)",
+      "details": "Hai trụ gạch nâu vàng có đèn đỉnh, biển xanh '221 NGUYỄN VĂN CỪ', cửa sắt xanh đậm; kẹp giữa Circle K/GS25 (Nam) và Nhà thi đấu TDTT (Bắc); nối thẳng đường nhựa ngang sau Nhà B & C."
+    }
+  ],
+  "outdoorZones": [
+    {
+      "id": "courtyard_front_abc",
+      "name": "Sân Trung tâm (Sân trước Sảnh B / Giữa Nhà A–B–C)",
+      "x": 18,
+      "y": 41,
+      "w": 84,
+      "h": 26,
+      "type": "courtyard",
+      "details": "Sân lát gạch hoa văn đỏ–xám, hàng cọ & cây bóng mát, khu sinh hoạt tập trung, hội chợ CLB, lễ khai giảng và một phần bãi xe."
+    },
+    {
+      "id": "parking_west",
+      "name": "Bãi giữ xe lớn phía Tây",
+      "x": 3,
+      "y": 14,
+      "w": 29,
+      "h": 90,
+      "type": "parking",
+      "details": "Khu gửi xe máy sinh viên & giảng viên chạy dọc phía Tây Nhà A và Nhà B dưới tán cây, nối trực tiếp từ cổng xe máy Tây 280 ADV."
+    },
+    {
+      "id": "canteen_yard_c",
+      "name": "Sân Nhà C & Căn tin Sư phạm (Nhà Ăn)",
+      "x": 124,
+      "y": 18,
+      "w": 36,
+      "h": 25,
+      "type": "canteen",
+      "details": "Góc Đông Nam sau cánh Đông Nhà A & phía Nam Nhà C; vị trí Căn tin Sư phạm (pin Google Maps: X=130.1, Y=21.5) & chỗ ngồi ăn uống/nghỉ trưa."
+    },
+    {
+      "id": "court_m_basketball",
+      "name": "Sân M — Sân bóng rổ / Thể thao đa năng",
+      "x": 8,
+      "y": 181,
+      "w": 35,
+      "h": 52,
+      "type": "sports_court",
+      "details": "Sân thể thao ngoài trời sơn xanh đậm/xám có kẻ vạch bóng rổ, được bao bọc bởi 4 dãy nhà cụm Bắc (Tây/Đông/Nam/Bắc)."
+    },
+    {
+      "id": "courtyard_thth_flag",
+      "name": "Sân cờ nội khu THTH – Khu I",
+      "x": 10,
+      "y": 249,
+      "w": 48,
+      "h": 13,
+      "type": "courtyard",
+      "details": "Khoảng sân xanh khép kín giữa Dãy J, Khu I mái ngói đỏ và dãy ngang phía Nam."
+    }
+  ],
+  "internalPaths": [
+    {
+      "osmWayId": 612147465,
+      "name": "Trục đường nội bộ Tây (Cổng xe máy -> Ngã tư giữa)",
+      "type": "spine_road",
+      "polylineM": [
+        [
+          2.68,
+          109.1
+        ],
+        [
+          3.08,
+          29.72
+        ],
+        [
+          13.83,
+          12.45
+        ],
+        [
+          13.81,
+          -0.0
+        ],
+        [
+          13.77,
+          -13.01
+        ],
+        [
+          13.71,
+          -16.24
+        ]
+      ]
+    },
+    {
+      "osmWayId": 612135603,
+      "name": "Đường sân mặt tiền Nhà A",
+      "type": "front_drive",
+      "polylineM": [
+        [
+          13.83,
+          12.45
+        ],
+        [
+          75.32,
+          4.27
+        ],
+        [
+          75.12,
+          0.0
+        ],
+        [
+          74.34,
+          -16.46
+        ]
+      ]
+    },
+    {
+      "osmWayId": 140703188,
+      "name": "Trục đường nhựa ngang Đông–Tây (từ đường Tây ra Cổng 221 NVC)",
+      "type": "east_west_road",
+      "polylineM": [
+        [
+          181.88,
+          106.46
+        ],
+        [
+          174.96,
+          106.58
+        ],
+        [
+          75.18,
+          107.82
+        ],
+        [
+          2.68,
+          109.1
+        ]
+      ]
+    },
+    {
+      "osmWayId": 612135601,
+      "name": "Nhánh nối Bắc Nhà B -> Nhà G (Thư viện) & Giảng đường D",
+      "type": "branch_road",
+      "polylineM": [
+        [
+          75.26,
+          147.17
+        ],
+        [
+          75.31,
+          127.85
+        ],
+        [
+          75.18,
+          107.82
+        ]
+      ]
+    },
+    {
+      "osmWayId": 140703193,
+      "name": "Trục đường nội bộ phía Bắc (dọc ranh Tây lên Sân M & Khu I/J)",
+      "type": "north_spine",
+      "polylineM": [
+        [
+          9.21,
+          272.57
+        ],
+        [
+          9.1,
+          248.82
+        ],
+        [
+          8.96,
+          232.98
+        ],
+        [
+          8.52,
+          180.09
+        ],
+        [
+          5.08,
+          179.92
+        ],
+        [
+          2.68,
+          109.1
+        ]
+      ]
+    },
+    {
+      "osmWayId": 140703192,
+      "name": "Lối vòng quanh Sân M",
+      "type": "courtyard_path",
+      "polylineM": [
+        [
+          8.96,
+          232.98
+        ],
+        [
+          43.15,
+          232.67
+        ],
+        [
+          42.33,
+          179.07
+        ],
+        [
+          8.52,
+          180.09
+        ]
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "bldg_gate_west_bookshop",
+      "osmWayId": 1043358634,
+      "code": "NXB / Cổng Tây",
+      "name": "Nhà sách NXB ĐHSP & Trạm bảo vệ cổng Tây",
+      "zone": "zone_1_front_gate",
+      "category": "service",
+      "floors": "1-2 tầng",
+      "confidence": "verified",
+      "architecture": "Mặt tiền biển xanh 'Nhà sách và Giới thiệu sản phẩm', ngay cạnh cổng xe máy Tây & Techcombank.",
+      "highlights": [
+        "Nhà sách & Giới thiệu sản phẩm (NXB ĐHSP)",
+        "Trạm bảo vệ / chốt xe cổng Tây 280 ADV"
+      ],
+      "areaM2": 128.5,
+      "bbox": {
+        "xMin": 0.4,
+        "xMax": 11.0,
+        "yMin": 0.1,
+        "yMax": 12.4,
+        "widthM": 10.6,
+        "depthM": 12.3,
+        "cx": 5.7,
+        "cy": 6.3
+      },
+      "polygonM": [
+        [
+          0.43,
+          12.39
+        ],
+        [
+          10.88,
+          12.44
+        ],
+        [
+          11.01,
+          0.14
+        ],
+        [
+          0.56,
+          0.09
+        ],
+        [
+          0.43,
+          12.39
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_a",
+      "osmWayId": 330262019,
+      "code": "NHÀ A",
+      "name": "Tòa nhà A (Khu Hiệu bộ, Hành chính & Các Khoa KHGD/Ngoại ngữ)",
+      "zone": "zone_1_front_gate",
+      "category": "academic_admin",
+      "floors": "6 tầng (Trệt + Lầu 1–5)",
+      "confidence": "verified",
+      "architecture": "Tân cổ điển màu trắng xám, mái mansard xanh đen, sảnh vòm kính trung tâm 6 cột lớn với hàng chữ vàng tên trường; tầng trệt mái vòm đất nung phía sân trong.",
+      "highlights": [
+        "Trệt: VP Đoàn–Hội (P.001), TT Tin học (P.004–005), NXB (P.007), Trạm Y tế (P.011)",
+        "Lầu 1: TT HTSV (P.101), TC-HC (P.104–105), Phòng Đào tạo (P.106–107), CTCT&HSSV (P.108–110), HTQT (P.111), KHCN (P.112), NXB (P.114)",
+        "Lầu 2: PTKNSP (P.201), Khảo thí (P.202/206), KH-TC (P.205), Thanh tra (P.209), NXB (P.212)",
+        "Lầu 3: Khoa GD Đặc biệt (P.301–302), GD Mầm non (P.306–307), GD Tiểu học (P.308–310)",
+        "Lầu 4: Khoa Tâm lý (P.401–403), Tiếng Nga (P.405/407), Tiếng Trung (P.408/410–411), Tiếng Pháp (P.409/412)",
+        "Lầu 5: VP ETEP (P.502), Phòng CNTT (P.503); Hội trường A; đầu Đông mặt tiền: CN1 TT Ngoại ngữ"
+      ],
+      "areaM2": 2050.0,
+      "bbox": {
+        "xMin": 17.4,
+        "xMax": 135.6,
+        "yMin": 16.3,
+        "yMax": 40.6,
+        "widthM": 118.2,
+        "depthM": 24.3,
+        "cx": 76.5,
+        "cy": 28.5
+      },
+      "polygonM": [
+        [
+          17.48,
+          19.39
+        ],
+        [
+          17.38,
+          33.17
+        ],
+        [
+          55.23,
+          33.25
+        ],
+        [
+          55.17,
+          40.51
+        ],
+        [
+          97.49,
+          40.6
+        ],
+        [
+          97.55,
+          33.02
+        ],
+        [
+          110.98,
+          33.14
+        ],
+        [
+          123.4,
+          33.0
+        ],
+        [
+          135.49,
+          33.12
+        ],
+        [
+          135.59,
+          18.69
+        ],
+        [
+          118.02,
+          18.65
+        ],
+        [
+          116.2,
+          17.04
+        ],
+        [
+          113.58,
+          16.3
+        ],
+        [
+          110.81,
+          17.2
+        ],
+        [
+          108.63,
+          18.76
+        ],
+        [
+          95.46,
+          18.94
+        ],
+        [
+          95.44,
+          17.48
+        ],
+        [
+          58.85,
+          17.96
+        ],
+        [
+          58.87,
+          19.22
+        ],
+        [
+          41.45,
+          19.45
+        ],
+        [
+          39.86,
+          17.93
+        ],
+        [
+          37.41,
+          17.36
+        ],
+        [
+          35.17,
+          18.08
+        ],
+        [
+          33.34,
+          19.42
+        ],
+        [
+          17.48,
+          19.39
+        ]
+      ]
+    },
+    {
+      "id": "bldg_link_a_c",
+      "osmWayId": 1085632350,
+      "code": "Nối A–C",
+      "name": "Khối đệm / Lối nối Nhà A – Nhà C (kế Căn tin)",
+      "zone": "zone_2_central_abc",
+      "category": "connector",
+      "floors": "Thấp tầng / cầu nối",
+      "confidence": "verified_geometry",
+      "architecture": "Khối kết nối giữa cánh Đông Nhà A và cạnh Nam Nhà C, mở ra Sân Nhà C & Căn tin Sư phạm.",
+      "highlights": [
+        "Lối thông hành giữa Nhà A, Nhà C và khu Căn tin Sư phạm"
+      ],
+      "areaM2": 141.4,
+      "bbox": {
+        "xMin": 111.0,
+        "xMax": 123.5,
+        "yMin": 33.0,
+        "yMax": 44.6,
+        "widthM": 12.5,
+        "depthM": 11.6,
+        "cx": 117.2,
+        "cy": 38.8
+      },
+      "polygonM": [
+        [
+          111.06,
+          44.59
+        ],
+        [
+          110.98,
+          33.14
+        ],
+        [
+          123.4,
+          33.0
+        ],
+        [
+          123.47,
+          44.32
+        ],
+        [
+          111.06,
+          44.59
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_c",
+      "osmWayId": 330262017,
+      "code": "NHÀ C",
+      "name": "Tòa nhà C (Giảng đường, Sau Đại học, QT-TB, Khoa Hàn & Nhật)",
+      "zone": "zone_2_central_abc",
+      "category": "academic_admin",
+      "floors": "7–10 tầng (Trệt + Lầu 1–6+, mặt dựng kính bo cong cao tầng)",
+      "confidence": "verified",
+      "architecture": "Mặt Đông bo cong kính xanh lam rất đặc trưng, mái ngói đỏ gạch bậc thang, hàng cột tầng trệt, nối cầu hành lang trên cao sang Nhà B.",
+      "highlights": [
+        "Trệt: Phòng Quản trị – Thiết bị (P.004–006, quản lý giảng đường, căn tin, bãi xe)",
+        "Lầu 1: Phòng Sau Đại học (P.102–104), Khoa GD Quốc phòng (P.106/108), VP Công đoàn",
+        "Lầu 2–5: Hệ thống phòng học lý thuyết & phòng chức năng (C.xyy)",
+        "Lầu 6: Khoa Tiếng Hàn Quốc (P.604/606), Khoa Tiếng Nhật (P.607/609)",
+        "Phía Nam tòa nhà (Sân Nhà C): Căn tin Sư phạm (Nhà Ăn)"
+      ],
+      "areaM2": 1273.9,
+      "bbox": {
+        "xMin": 101.7,
+        "xMax": 161.3,
+        "yMin": 43.7,
+        "yMax": 67.3,
+        "widthM": 59.6,
+        "depthM": 23.6,
+        "cx": 131.5,
+        "cy": 55.5
+      },
+      "polygonM": [
+        [
+          103.84,
+          67.26
+        ],
+        [
+          108.41,
+          67.21
+        ],
+        [
+          118.96,
+          67.09
+        ],
+        [
+          151.58,
+          66.72
+        ],
+        [
+          155.87,
+          65.46
+        ],
+        [
+          159.2,
+          62.46
+        ],
+        [
+          161.13,
+          58.39
+        ],
+        [
+          161.35,
+          54.56
+        ],
+        [
+          160.32,
+          50.69
+        ],
+        [
+          158.59,
+          47.57
+        ],
+        [
+          156.0,
+          45.07
+        ],
+        [
+          153.0,
+          43.69
+        ],
+        [
+          123.47,
+          44.32
+        ],
+        [
+          111.06,
+          44.59
+        ],
+        [
+          103.75,
+          44.75
+        ],
+        [
+          103.82,
+          49.43
+        ],
+        [
+          102.43,
+          52.42
+        ],
+        [
+          101.73,
+          56.09
+        ],
+        [
+          102.44,
+          59.34
+        ],
+        [
+          103.81,
+          61.49
+        ],
+        [
+          103.84,
+          67.26
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_b",
+      "osmWayId": 1085632346,
+      "code": "NHÀ B (Sảnh B)",
+      "name": "Tòa nhà B (Tòa nhà trung tâm lớn nhất — Sảnh B, 10 Khoa, Hội trường B)",
+      "zone": "zone_2_central_abc",
+      "category": "academic_main",
+      "floors": "7 tầng (Trệt/Sảnh B + Lầu 1–6)",
+      "confidence": "verified",
+      "architecture": "Tòa nhà rộng nhất trường (2.617 m²), mái bằng trắng sáng, hành lang trắng nhiều tầng, cầu nối trên cao nối trực tiếp sang Nhà C, mặt Tây có lam cửa sổ lớn của Hội trường B.",
+      "highlights": [
+        "Trệt: Sảnh B (trái tim sinh hoạt, sự kiện CLB, bảng thông báo, thang máy)",
+        "Lầu 1–3: Giảng đường, phòng học lý thuyết, phòng máy thực hành",
+        "Lầu 4: Khoa KHGD (P.401–402), Ngữ văn (P.403), P.404, Địa lý (P.407/410), Lịch sử (P.408–409), GD Chính trị (P.411)",
+        "Lầu 5: Khoa Sinh (P.501–502), Toán–Tin (P.503), Vật lý (P.504/509), Hóa (P.505/508), CNTT (P.506–507) & Hội trường B",
+        "Lầu 6: Trung tâm Ngoại ngữ (P.601/602/608), Khoa Tiếng Anh (P.603/607), phòng thi VSTEP"
+      ],
+      "areaM2": 2616.9,
+      "bbox": {
+        "xMin": 33.6,
+        "xMax": 129.6,
+        "yMin": 67.1,
+        "yMax": 99.0,
+        "widthM": 95.9,
+        "depthM": 32.0,
+        "cx": 81.6,
+        "cy": 83.1
+      },
+      "polygonM": [
+        [
+          33.65,
+          98.74
+        ],
+        [
+          129.37,
+          99.04
+        ],
+        [
+          129.55,
+          76.43
+        ],
+        [
+          118.89,
+          76.4
+        ],
+        [
+          118.96,
+          67.09
+        ],
+        [
+          108.41,
+          67.21
+        ],
+        [
+          108.34,
+          75.94
+        ],
+        [
+          92.15,
+          75.89
+        ],
+        [
+          92.2,
+          70.34
+        ],
+        [
+          33.89,
+          70.15
+        ],
+        [
+          33.65,
+          98.74
+        ]
+      ]
+    },
+    {
+      "id": "bldg_gym_tdtt",
+      "osmWayId": 1042586773,
+      "code": "NHÀ THI ĐẤU TDTT",
+      "name": "Nhà thi đấu Thể dục Thể thao & VP Khoa GD Thể chất",
+      "zone": "zone_3_east_nvc_gym",
+      "category": "sports",
+      "floors": "2 tầng (khối mái vòm tôn xanh đậm)",
+      "confidence": "verified",
+      "architecture": "Mái tôn xanh đậm đặc trưng nằm góc Đông Bắc sát cổng phụ 221 Nguyễn Văn Cừ (mặt đường có cụm Trung tâm BDVH / VP ghi danh TT Tin học 221 NVC).",
+      "highlights": [
+        "Sân thi đấu đa năng trong nhà (cầu lông, bóng chuyền, hội thao, học GDTC)",
+        "Tầng 1: Văn phòng Khoa Giáo dục Thể chất",
+        "Sát cổng phụ 221 Nguyễn Văn Cừ & Circle K / GS25"
+      ],
+      "areaM2": 649.2,
+      "bbox": {
+        "xMin": 125.5,
+        "xMax": 157.5,
+        "yMin": 113.6,
+        "yMax": 134.8,
+        "widthM": 31.9,
+        "depthM": 21.2,
+        "cx": 141.5,
+        "cy": 124.2
+      },
+      "polygonM": [
+        [
+          125.88,
+          134.8
+        ],
+        [
+          157.46,
+          134.11
+        ],
+        [
+          157.12,
+          113.57
+        ],
+        [
+          125.53,
+          114.25
+        ],
+        [
+          125.88,
+          134.8
+        ]
+      ]
+    },
+    {
+      "id": "bldg_hall_d",
+      "osmWayId": 1042586774,
+      "code": "GIẢNG ĐƯỜNG D",
+      "name": "Giảng đường D / Dãy D (Bắc Nhà B)",
+      "zone": "zone_4_mid_library_d",
+      "category": "academic_main",
+      "floors": "Nhiều tầng (cần xác minh Micro)",
+      "confidence": "verified_macro_diagram",
+      "architecture": "Khối nhà chữ nhật dài (43m × 12m) nằm dọc trục Đông–Tây phía Bắc đường nội bộ ngang, giữa Thư viện (Nhà G) và Nhà thi đấu TDTT, lưng giáp ranh ĐH KHTN.",
+      "highlights": [
+        "Giảng đường / phòng học tập trung phía Bắc Nhà B",
+        "Giáp ranh khuôn viên ĐH Khoa học Tự nhiên (căn tin KHTN ở ngay bên kia tường)"
+      ],
+      "areaM2": 498.7,
+      "bbox": {
+        "xMin": 78.1,
+        "xMax": 121.2,
+        "yMin": 123.1,
+        "yMax": 135.1,
+        "widthM": 43.2,
+        "depthM": 12.0,
+        "cx": 99.6,
+        "cy": 129.1
+      },
+      "polygonM": [
+        [
+          78.1,
+          135.05
+        ],
+        [
+          121.22,
+          134.67
+        ],
+        [
+          121.18,
+          123.1
+        ],
+        [
+          78.06,
+          123.49
+        ],
+        [
+          78.1,
+          135.05
+        ]
+      ]
+    },
+    {
+      "id": "bldg_library_g",
+      "osmWayId": 1085632347,
+      "code": "NHÀ G (THƯ VIỆN)",
+      "name": "Tòa nhà Thư viện – Nhà làm việc Giáo sư (Nhà G)",
+      "zone": "zone_4_mid_library_d",
+      "category": "library",
+      "floors": "7 tầng (Lầu 1–7)",
+      "confidence": "verified_macro_diagram",
+      "architecture": "Tòa nhà 7 tầng nằm góc Tây Bắc phía sau Nhà B (dọc đường nội bộ trung tâm dẫn lên khu Bắc).",
+      "highlights": [
+        "Lầu 1: Quầy hướng dẫn, gửi túi xách, trưng bày/triển lãm sách",
+        "Lầu 2–3: Phòng đọc & kho sách Tiếng Việt",
+        "Lầu 4: Sách ngoại văn, luận văn, luận án, từ điển, tạp chí KH",
+        "Lầu 5: Không gian văn hóa các nước & khu tự học",
+        "Lầu 6: Phòng học nhóm sinh viên",
+        "Lầu 7: Ban Giám đốc, phòng họp & bộ phận nghiệp vụ/CNTT"
+      ],
+      "areaM2": 345.1,
+      "bbox": {
+        "xMin": 55.1,
+        "xMax": 72.3,
+        "yMin": 111.6,
+        "yMax": 141.0,
+        "widthM": 17.2,
+        "depthM": 29.4,
+        "cx": 63.7,
+        "cy": 126.3
+      },
+      "polygonM": [
+        [
+          69.78,
+          140.59
+        ],
+        [
+          69.1,
+          120.17
+        ],
+        [
+          72.34,
+          120.05
+        ],
+        [
+          72.05,
+          111.56
+        ],
+        [
+          55.11,
+          112.22
+        ],
+        [
+          55.41,
+          120.85
+        ],
+        [
+          59.29,
+          120.7
+        ],
+        [
+          59.97,
+          140.97
+        ],
+        [
+          69.78,
+          140.59
+        ]
+      ]
+    },
+    {
+      "id": "bldg_lecture_hall_2",
+      "osmWayId": 1085632348,
+      "code": "GĐ 2 / Cụm Tây Bắc",
+      "name": "Giảng đường 2 (OSM: Lecture hall 2) / Khối chuyển tiếp khu Bắc",
+      "zone": "zone_4_mid_library_d",
+      "category": "academic_main",
+      "floors": "2–4 tầng (cần xác minh Micro)",
+      "confidence": "verified_osm_pending_micro",
+      "architecture": "Khối nhà 20m × 35,5m (665 m²) nằm ngay ngã tư đường nội bộ Bắc–Nam và đường ngang 221 NVC, ngay phía Bắc Bãi giữ xe Tây.",
+      "highlights": [
+        "OSM gắn nhãn 'Lecture hall 2'",
+        "Cửa ngõ chuyển tiếp từ khu Đại học (A–B–C) sang trục phía Bắc (H–I–J–K–M)"
+      ],
+      "areaM2": 665.1,
+      "bbox": {
+        "xMin": 6.0,
+        "xMax": 26.0,
+        "yMin": 115.4,
+        "yMax": 151.0,
+        "widthM": 20.0,
+        "depthM": 35.6,
+        "cx": 16.0,
+        "cy": 133.2
+      },
+      "polygonM": [
+        [
+          25.97,
+          150.38
+        ],
+        [
+          25.0,
+          115.44
+        ],
+        [
+          5.98,
+          116.06
+        ],
+        [
+          6.95,
+          150.99
+        ],
+        [
+          25.97,
+          150.38
+        ]
+      ]
+    },
+    {
+      "id": "bldg_mid_annex",
+      "osmWayId": 1184231460,
+      "code": "Khối phụ trợ",
+      "name": "Khối phụ trợ giữa GĐ 2 và Nhà G",
+      "zone": "zone_4_mid_library_d",
+      "category": "service",
+      "floors": "1–2 tầng (cần xác minh Micro)",
+      "confidence": "inferred_pending_micro",
+      "architecture": "Khối nhỏ 8m × 20m (156 m²) nằm kẹp giữa Giảng đường 2 và Nhà G (Thư viện).",
+      "highlights": [
+        "Cần đối chiếu thực địa/video ở pha Micro (nhà xe/kho/WC/phòng kỹ thuật)"
+      ],
+      "areaM2": 156.2,
+      "bbox": {
+        "xMin": 30.0,
+        "xMax": 38.0,
+        "yMin": 131.1,
+        "yMax": 150.8,
+        "widthM": 8.0,
+        "depthM": 19.6,
+        "cx": 34.0,
+        "cy": 140.9
+      },
+      "polygonM": [
+        [
+          30.02,
+          150.77
+        ],
+        [
+          37.99,
+          150.71
+        ],
+        [
+          37.96,
+          131.13
+        ],
+        [
+          29.98,
+          131.18
+        ],
+        [
+          30.02,
+          150.77
+        ]
+      ]
+    },
+    {
+      "id": "bldg_north_southwing",
+      "osmWayId": 1085632339,
+      "code": "Cụm Dãy H / K (Nam)",
+      "name": "Khối ngang Nam cụm phía Bắc (thuộc cụm Dãy H / K)",
+      "zone": "zone_5_north_sports_hk",
+      "category": "academic_north",
+      "floors": "2–3 tầng (cần xác minh Micro)",
+      "confidence": "inferred_pending_micro",
+      "architecture": "Khối ngang 42,5m × 16,7m (651 m²) ngăn cách khu Giảng đường 2 với Sân thể thao đa năng (Sân M).",
+      "highlights": [
+        "Thuộc cụm các dãy G–H–I–J–K–M phía Bắc",
+        "Nhà H tầng 1 có Tổ Giáo dục Nữ công (P.103–105); Dãy K có Phòng thí nghiệm (sơ đồ THTH 2025–2026)"
+      ],
+      "areaM2": 651.4,
+      "bbox": {
+        "xMin": 12.1,
+        "xMax": 54.6,
+        "yMin": 161.4,
+        "yMax": 178.1,
+        "widthM": 42.5,
+        "depthM": 16.8,
+        "cx": 33.3,
+        "cy": 169.8
+      },
+      "polygonM": [
+        [
+          12.49,
+          178.13
+        ],
+        [
+          54.61,
+          176.83
+        ],
+        [
+          54.21,
+          161.38
+        ],
+        [
+          12.08,
+          162.68
+        ],
+        [
+          12.49,
+          178.13
+        ]
+      ]
+    },
+    {
+      "id": "bldg_north_westwing",
+      "osmWayId": 1085632343,
+      "code": "Cánh Tây Sân M (H/K)",
+      "name": "Dãy cánh Tây ôm Sân M (giáp ranh Hồ bơi & Sân Lam Sơn)",
+      "zone": "zone_5_north_sports_hk",
+      "category": "academic_north",
+      "floors": "2–3 tầng (cần xác minh Micro)",
+      "confidence": "inferred_pending_micro",
+      "architecture": "Dãy dài 10m × 49m (448 m²) chạy dọc biên Tây giáp Hồ bơi Lam Sơn & Nhà thi đấu Lam Sơn.",
+      "highlights": [
+        "Ôm mặt Tây của Sân M (Sân bóng rổ / thể thao đa năng)",
+        "Thuộc cụm phòng học/thí nghiệm Dãy H–K"
+      ],
+      "areaM2": 448.5,
+      "bbox": {
+        "xMin": -3.8,
+        "xMax": 6.0,
+        "yMin": 184.7,
+        "yMax": 233.9,
+        "widthM": 9.8,
+        "depthM": 49.2,
+        "cx": 1.1,
+        "cy": 209.3
+      },
+      "polygonM": [
+        [
+          5.97,
+          233.75
+        ],
+        [
+          5.37,
+          184.72
+        ],
+        [
+          -3.78,
+          184.87
+        ],
+        [
+          -3.17,
+          233.9
+        ],
+        [
+          5.97,
+          233.75
+        ]
+      ]
+    },
+    {
+      "id": "bldg_north_eastwing",
+      "osmWayId": 1085632342,
+      "code": "Cánh Đông Sân M (H/K)",
+      "name": "Dãy cánh Đông ôm Sân M (giáp ranh ĐH KHTN Block F)",
+      "zone": "zone_5_north_sports_hk",
+      "category": "academic_north",
+      "floors": "2–3 tầng (cần xác minh Micro)",
+      "confidence": "inferred_pending_micro",
+      "architecture": "Dãy dài 15m × 50m (582 m²) chạy dọc biên Đông giáp Block F ĐH Khoa học Tự nhiên.",
+      "highlights": [
+        "Ôm mặt Đông của Sân M (Sân bóng rổ)",
+        "Thuộc cụm phòng học/thí nghiệm Dãy H–K"
+      ],
+      "areaM2": 581.9,
+      "bbox": {
+        "xMin": 44.5,
+        "xMax": 59.5,
+        "yMin": 182.3,
+        "yMax": 232.7,
+        "widthM": 14.9,
+        "depthM": 50.4,
+        "cx": 52.0,
+        "cy": 207.5
+      },
+      "polygonM": [
+        [
+          48.05,
+          232.71
+        ],
+        [
+          47.29,
+          208.17
+        ],
+        [
+          44.6,
+          208.27
+        ],
+        [
+          44.51,
+          205.3
+        ],
+        [
+          47.04,
+          205.21
+        ],
+        [
+          46.35,
+          182.75
+        ],
+        [
+          57.91,
+          182.34
+        ],
+        [
+          59.45,
+          232.31
+        ],
+        [
+          48.05,
+          232.71
+        ]
+      ]
+    },
+    {
+      "id": "bldg_north_midbar",
+      "osmWayId": 1042586778,
+      "code": "Dãy ngang THTH (H/J)",
+      "name": "Khối ngang giữa Sân M và Sân cờ Khu I–J",
+      "zone": "zone_6_thth_ij",
+      "category": "highschool",
+      "floors": "2–3 tầng",
+      "confidence": "inferred_pending_micro",
+      "architecture": "Khối ngang 45m × 13m (512 m²) đóng khung mặt Bắc của Sân M và mở sang sân cờ nội khu Trường THTH – Khu I.",
+      "highlights": [
+        "Cầu nối không gian giữa Sân M và cụm lớp học Trường Trung học Thực hành"
+      ],
+      "areaM2": 512.1,
+      "bbox": {
+        "xMin": 11.6,
+        "xMax": 56.4,
+        "yMin": 235.6,
+        "yMax": 248.2,
+        "widthM": 44.8,
+        "depthM": 12.6,
+        "cx": 34.0,
+        "cy": 241.9
+      },
+      "polygonM": [
+        [
+          11.83,
+          248.21
+        ],
+        [
+          56.4,
+          247.08
+        ],
+        [
+          56.16,
+          235.6
+        ],
+        [
+          11.6,
+          236.72
+        ],
+        [
+          11.83,
+          248.21
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_j_thth",
+      "osmWayId": 1085632340,
+      "code": "NHÀ J (THTH)",
+      "name": "Nhà J — Trường Trung học Thực hành ĐHSP",
+      "zone": "zone_6_thth_ij",
+      "category": "highschool",
+      "floors": "2–3 tầng (mái xám/ngói)",
+      "confidence": "verified",
+      "architecture": "Khối dọc 11,4m × 38,3m (421 m²) ở góc Tây Bắc cùng, tiếp nối trực tiếp với Khu I.",
+      "highlights": [
+        "Văn phòng, Ban Giám hiệu, phòng giám thị & lớp học khối 10–12 Trường Trung học Thực hành ĐHSP"
+      ],
+      "areaM2": 421.4,
+      "bbox": {
+        "xMin": -3.2,
+        "xMax": 8.3,
+        "yMin": 234.8,
+        "yMax": 273.1,
+        "widthM": 11.4,
+        "depthM": 38.3,
+        "cx": 2.6,
+        "cy": 253.9
+      },
+      "polygonM": [
+        [
+          8.29,
+          272.9
+        ],
+        [
+          7.9,
+          234.77
+        ],
+        [
+          -3.16,
+          234.94
+        ],
+        [
+          -2.75,
+          273.07
+        ],
+        [
+          8.29,
+          272.9
+        ]
+      ]
+    },
+    {
+      "id": "bldg_block_i",
+      "osmWayId": 1085632341,
+      "code": "KHU I (DÃY I)",
+      "name": "Khu I / Dãy I (Mái ngói đỏ lịch sử — Cực Bắc khuôn viên)",
+      "zone": "zone_6_thth_ij",
+      "category": "highschool",
+      "floors": "2–3 tầng (mái ngói đỏ cổ điển)",
+      "confidence": "verified",
+      "architecture": "Khối kiến trúc mái ngói đỏ đất nung cổ điển dài 51m × 11,6m (550 m²), tạo thành chữ L với Nhà J ôm lấy khoảng sân xanh trong cùng, lưng sát tường THPT Chuyên Lê Hồng Phong.",
+      "highlights": [
+        "Google Maps pin 'Khu I ĐH Sư Phạm Tp.HCM' rơi chính xác lên khối này",
+        "Gồm các phòng học/phòng máy (VD: I102 Khoa CNTT từng tổ chức thi) và không gian sinh hoạt THTH",
+        "Điểm tận cùng phía Bắc khuôn viên, ngay sát Hẻm 320 Trần Bình Trọng & THPT Chuyên Lê Hồng Phong"
+      ],
+      "areaM2": 550.2,
+      "bbox": {
+        "xMin": 10.4,
+        "xMax": 61.4,
+        "yMin": 262.8,
+        "yMax": 274.4,
+        "widthM": 51.0,
+        "depthM": 11.6,
+        "cx": 35.9,
+        "cy": 268.6
+      },
+      "polygonM": [
+        [
+          10.37,
+          263.42
+        ],
+        [
+          61.32,
+          262.81
+        ],
+        [
+          61.4,
+          273.82
+        ],
+        [
+          14.96,
+          274.37
+        ],
+        [
+          14.94,
+          271.99
+        ],
+        [
+          10.42,
+          272.05
+        ],
+        [
+          10.37,
+          263.42
+        ]
+      ]
+    }
+  ],
+  "neighbors": [
+    {
+      "side": "Nam (đối diện 280 ADV)",
+      "name": "Trường Đại học Sài Gòn (SGU), Agribank, Hẻm 271 An Dương Vương"
+    },
+    {
+      "side": "Đông Bắc (lõm trong chữ L)",
+      "name": "Trường Đại học Khoa học Tự nhiên – ĐHQG TP.HCM (HCMUS, 227 Nguyễn Văn Cừ)"
+    },
+    {
+      "side": "Đông (mặt tiền NVC)",
+      "name": "Đường Nguyễn Văn Cừ, Circle K, GS25 (219–221 NVC), đối diện Bộ Công an & Texas Chicken"
+    },
+    {
+      "side": "Tây Nam",
+      "name": "Techcombank Q5, FamilyMart, tiệm photo, Trường TH Thực hành Sài Gòn, The Everrich Infinity"
+    },
+    {
+      "side": "Tây Bắc",
+      "name": "Hồ bơi Lam Sơn, Sân bóng đá & Nhà thi đấu Lam Sơn"
+    },
+    {
+      "side": "Bắc (sau Khu I)",
+      "name": "Trường THPT Chuyên Lê Hồng Phong & Hẻm 320 Trần Bình Trọng"
+    }
+  ],
+  "gameDesign": {
+    "recommendedTileScales": {
+      "realistic_1_to_1": {
+        "metersPerTile": 1.0,
+        "pixelPerTile": 32,
+        "fullCampusTiles": "182 x 275 tiles (nên cắt thành 6-8 map/scene rời)"
+      },
+      "undertale_compressed_2x": {
+        "metersPerTile": 2.0,
+        "pixelPerTile": 32,
+        "fullCampusTiles": "91 x 138 tiles (vừa đẹp cho overworld liên thông hoặc 6 scene lớn)"
+      },
+      "rpg_stylized_3x": {
+        "metersPerTile": 3.0,
+        "pixelPerTile": 32,
+        "fullCampusTiles": "61 x 92 tiles (nhịp đi bộ nhanh, không bị loãng hành lang)"
+      }
+    },
+    "macroZones": [
+      {
+        "id": "zone_1_front_gate",
+        "name": "Khu 1: Mặt tiền 280 ADV & Nhà A",
+        "theme": "Trang nghiêm, cổ điển, nơi làm thủ tục/quest hành chính & Đoàn–Hội"
+      },
+      {
+        "id": "zone_2_central_abc",
+        "name": "Khu 2: Sân Trung tâm, Sảnh B, Nhà C & Căn tin",
+        "theme": "Nhộn nhịp nhất trường — hub trung tâm, CLB, canteen, cầu nối trên cao B↔C"
+      },
+      {
+        "id": "zone_3_east_nvc_gym",
+        "name": "Khu 3: Trục Đông, Cổng 221 NVC & Nhà thi đấu TDTT",
+        "theme": "Thể thao, náo nhiệt giờ tan học, cửa thông sang trục ăn vặt Nguyễn Văn Cừ"
+      },
+      {
+        "id": "zone_4_mid_library_d",
+        "name": "Khu 4: Thư viện Nhà G (7 tầng), Giảng đường D & GĐ 2",
+        "theme": "Yên tĩnh, học thuật, dungeon nhiều tầng (7 tầng thư viện) & vùng chuyển tiếp"
+      },
+      {
+        "id": "zone_5_north_sports_hk",
+        "name": "Khu 5: Trục Bắc, Sân M (Bóng rổ) & Cụm Dãy H–K",
+        "theme": "Nắng gió thể thao, hành lang dài giáp Hồ bơi Lam Sơn, phòng nữ công & phòng thí nghiệm"
+      },
+      {
+        "id": "zone_6_thth_ij",
+        "name": "Khu 6: Trường Trung học Thực hành (Nhà J) & Khu I mái ngói đỏ",
+        "theme": "Cổ kính, yên ả, góc sâu cùng cực Bắc giáp THPT Chuyên Lê Hồng Phong"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "street_an_duong_vuong",
+        "to": "zone_1_front_gate",
+        "via": "gate_main_pedestrian",
+        "kind": "gate"
+      },
+      {
+        "from": "street_an_duong_vuong",
+        "to": "parking_west",
+        "via": "gate_west_vehicle",
+        "kind": "gate"
+      },
+      {
+        "from": "zone_1_front_gate",
+        "to": "zone_2_central_abc",
+        "via": "Sảnh vòm xuyên Nhà A / Lối hông Tây & Đông",
+        "kind": "walkway"
+      },
+      {
+        "from": "bldg_block_a",
+        "to": "bldg_block_c",
+        "via": "bldg_link_a_c",
+        "kind": "corridor"
+      },
+      {
+        "from": "bldg_block_b",
+        "to": "bldg_block_c",
+        "via": "Cầu hành lang trên cao B↔C (xác minh từ ảnh vệ tinh)",
+        "kind": "skybridge"
+      },
+      {
+        "from": "zone_2_central_abc",
+        "to": "canteen_yard_c",
+        "via": "Sân Nhà C (phía Nam Nhà C, sau cánh Đông Nhà A)",
+        "kind": "courtyard"
+      },
+      {
+        "from": "parking_west",
+        "to": "zone_2_central_abc",
+        "via": "Lối vào Sảnh B & Sân Trung tâm",
+        "kind": "walkway"
+      },
+      {
+        "from": "zone_2_central_abc",
+        "to": "zone_4_mid_library_d",
+        "via": "Trục đường nhựa ngang Y=108m & nhánh X=75m",
+        "kind": "road"
+      },
+      {
+        "from": "zone_4_mid_library_d",
+        "to": "zone_3_east_nvc_gym",
+        "via": "Trục đường nhựa ngang đi Đông ra 221 NVC",
+        "kind": "road"
+      },
+      {
+        "from": "zone_3_east_nvc_gym",
+        "to": "street_nguyen_van_cu",
+        "via": "gate_east_nvc",
+        "kind": "gate"
+      },
+      {
+        "from": "parking_west",
+        "to": "zone_5_north_sports_hk",
+        "via": "Trục đường nội bộ Tây đi thẳng Bắc qua GĐ 2",
+        "kind": "road"
+      },
+      {
+        "from": "zone_4_mid_library_d",
+        "to": "zone_5_north_sports_hk",
+        "via": "Hành lang/lối giữa GĐ 2 – Nhà G lên cụm H/K",
+        "kind": "walkway"
+      },
+      {
+        "from": "zone_5_north_sports_hk",
+        "to": "zone_6_thth_ij",
+        "via": "Xuyên Sân M (Sân bóng rổ) & trục đường Tây lên Nhà J / Khu I",
+        "kind": "walkway"
+      }
+    ]
+  }
+}
