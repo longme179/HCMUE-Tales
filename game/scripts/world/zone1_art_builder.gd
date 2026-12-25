@@ -395,19 +395,87 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 	var ba_roof_meshes: Array = []
 	var ba_labels: Array = []
 
-	# ---- FLOOR 0 (GROUND FLOOR / TRỆT: Y = 0.0..4.15m) ----
-	var ba_gf := PixelMaterialFactory.make_floor_slice_metric(
+	var ba_gf := PixelMaterialFactory.make_open_colonnade_floor_metric(
 		block_a, Vector3(76.5, 0.0, -29.6), Vector3(118.2, 4.15, 22.0),
-		"res://assets/sprites/buildings_v2/wall_block_a_terracotta_v2",
-		"res://assets/sprites/tiles_v2/tile_courtyard_plaza_v2",
+		"res://assets/sprites/buildings_v2/pillar_block_a_cream_v2",
+		"res://assets/sprites/tiles_v2/tile_sanh_a_grey_v2",
 		"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2",
-		true, Color.WHITE, Color(0.92, 0.88, 0.82), Color(0.90, 0.88, 0.84), 0.45
+		0.68, 7.0, true, Color.WHITE, Color.WHITE, Color(0.90, 0.88, 0.84)
 	)
 	ba_f0_meshes.append_array(ba_gf["walls"])
 	ba_f0_meshes.append_array(ba_gf["floors"])
 	ba_f0_caps.append_array(ba_gf["caps"])
 
-	# Curved Black-Steel & Cyan-Glass Canopy projecting 2.8m over Ground Colonnade (belongs to Floor 0!)
+	var compass_medallion := PixelMaterialFactory.make_ground_patch_metric(
+		block_a, Vector3(76.5, 0.11, -29.6), Vector2(256.0 / PixelMaterialFactory.PX_PER_M_X, 182.0 / PixelMaterialFactory.PX_PER_M_YZ),
+		"res://assets/sprites/tiles_v2/tile_lobby_compass_v2"
+	)
+	ba_f0_meshes.append(compass_medallion)
+
+	var west_core := PixelMaterialFactory.make_floor_slice_metric(
+		block_a, Vector3(41.0, 0.0, -29.6), Vector3(36.0, 4.05, 10.0),
+		"res://assets/sprites/buildings_v2/wall_block_a_mint_classroom_v2",
+		"", "", true, Color.WHITE, Color.WHITE, Color.WHITE, 0.35
+	)
+	ba_f0_meshes.append_array(west_core["walls"])
+
+	var east_core := PixelMaterialFactory.make_floor_slice_metric(
+		block_a, Vector3(112.0, 0.0, -29.6), Vector3(36.0, 4.05, 10.0),
+		"res://assets/sprites/buildings_v2/wall_block_a_mint_classroom_v2",
+		"", "", true, Color.WHITE, Color.WHITE, Color.WHITE, 0.35
+	)
+	ba_f0_meshes.append_array(east_core["walls"])
+
+	var conv_store := PixelMaterialFactory.make_wall_quad_metric(
+		block_a, Vector3(28.5, 0.0, -24.54), 6.67, 4.12,
+		"res://assets/sprites/buildings_v2/wall_block_a_storefront_conv_v2",
+		false, 4.25, 0.25, Color.WHITE, false, true
+	)
+	ba_f0_meshes.append(conv_store)
+
+	var it_center := PixelMaterialFactory.make_wall_quad_metric(
+		block_a, Vector3(41.5, 0.0, -24.54), 6.67, 4.12,
+		"res://assets/sprites/buildings_v2/wall_block_a_it_center_v2",
+		false, 4.25, 0.25, Color.WHITE, false, true
+	)
+	ba_f0_meshes.append(it_center)
+
+	var agribank := PixelMaterialFactory.make_wall_quad_metric(
+		block_a, Vector3(101.0, 0.0, -24.54), 6.67, 4.12,
+		"res://assets/sprites/buildings_v2/wall_block_a_agribank_v2",
+		false, 4.25, 0.25, Color.WHITE, false, true
+	)
+	ba_f0_meshes.append(agribank)
+
+	for lx in [65.2, 87.8]:
+		var lobby_glass := PixelMaterialFactory.make_wall_quad_metric(
+			block_a, Vector3(lx, 0.0, -24.54), 6.67, 4.12,
+			"res://assets/sprites/buildings_v2/wall_block_a_lobby_glass_v2",
+			false, 4.25, 0.25, Color.WHITE, false, true
+		)
+		ba_f0_meshes.append(lobby_glass)
+
+	for bx in [24.0, 35.5, 53.0, 68.5, 84.5, 96.5, 114.0]:
+		var bench := PixelMaterialFactory.make_upright_sprite_metric(
+			block_a, Vector3(bx, 0.085, -23.6), "res://assets/sprites/props_v2/prop_chrome_bench_v2", 0.0, false
+		)
+		ba_f0_meshes.append(bench)
+
+	for tx_e in [118.0, 123.5, 129.0]:
+		var lounge_tbl := PixelMaterialFactory.make_upright_sprite_metric(
+			block_a, Vector3(tx_e, 0.085, -22.2), "res://assets/sprites/props_v2/prop_sanh_b_table_v2", 0.0, false
+		)
+		ba_f0_meshes.append(lounge_tbl)
+
+	var dir_board := PixelMaterialFactory.make_upright_sprite_metric(
+		block_a, Vector3(71.8, 0.085, -24.2), "res://assets/sprites/props_v2/prop_directory_board_v2", 0.0, false
+	)
+	ba_f0_meshes.append(dir_board)
+
+	for cl_x in [28.0, 44.0, 60.0, 76.5, 94.0, 110.0, 126.0]:
+		_add_night_lamp(z1, Vector3(cl_x, 3.6, -22.0), Color(1.0, 0.92, 0.74), 1.65, 11.0)
+		_add_night_lamp(z1, Vector3(cl_x, 3.6, -37.2), Color(1.0, 0.92, 0.74), 1.55, 10.5)
+
 	for c_span in [[17.4, 61.5], [91.5, 135.6]]:
 		var cx0: float = c_span[0]
 		var cx1: float = c_span[1]
@@ -416,7 +484,33 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 			"res://assets/sprites/buildings_v2/canopy_glass_curved_v2", Color.WHITE, true
 		)
 		canopy.rotation_degrees = Vector3(10.0, 0.0, 0.0)
-		ba_f0_meshes.append(canopy)
+		ba_f1_meshes.append(canopy)
+
+	for ledge_span in [[17.4, 61.8], [91.2, 135.6]]:
+		var lx0: float = ledge_span[0]
+		var lx1: float = ledge_span[1]
+		var lw := lx1 - lx0
+		var lcx := (lx0 + lx1) * 0.5
+		var l1_cornice := PixelMaterialFactory.make_floor_slice_metric(
+			block_a, Vector3(lcx, 7.62, -18.22), Vector3(lw, 0.24, 0.34),
+			"res://assets/sprites/buildings_v2/pillar_block_a_cream_v2", "",
+			"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2", false
+		)
+		ba_f1_meshes.append_array(l1_cornice["walls"])
+		ba_f1_meshes.append_array(l1_cornice["caps"])
+		var roof_cornice := PixelMaterialFactory.make_floor_slice_metric(
+			block_a, Vector3(lcx, 21.48, -18.18), Vector3(lw, 0.32, 0.42),
+			"res://assets/sprites/buildings_v2/pillar_block_a_cream_v2", "",
+			"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2", false
+		)
+		ba_f2_meshes.append_array(roof_cornice["walls"])
+		ba_f2_meshes.append_array(roof_cornice["caps"])
+
+	for ac_x in [24.5, 31.5, 45.0, 56.0, 98.0, 109.0, 124.0]:
+		var ac := PixelMaterialFactory.make_upright_sprite_metric(
+			block_a, Vector3(ac_x, 4.4, -18.42), "res://assets/sprites/props_v2/prop_ac_unit_v2", 0.0, false
+		)
+		ba_f1_meshes.append(ac)
 
 	var sports_sign := PixelMaterialFactory.make_upright_sprite_metric(
 		block_a, Vector3(20.5, 2.6, -18.45), "res://assets/sprites/props_v2/prop_sign_sports_v2", 0.0, false
@@ -539,7 +633,6 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 		phi_mat.set_shader_parameter("uv_offset", Vector2(0.0, 0.0))
 	ba_f2_meshes.append(portico_hi)
 
-	# 6 Colossal Smooth White 3D Classical Columns (split cleanly: Floor 1 lower shafts w/ clean stone cut caps + Floors 2-4 upper shafts!)
 	for col_x in [65.5, 69.9, 74.3, 78.7, 83.1, 87.5]:
 		var col_lo := PixelMaterialFactory.make_column_metric(
 			block_a, Vector3(col_x, 4.15, -16.8), 0.58, 3.55,
@@ -551,6 +644,12 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 			"res://assets/sprites/buildings_v2/wall_block_a_column_v2", false
 		)
 		ba_f2_meshes.append(col_hi)
+
+	for pen_x in [67.7, 72.1, 76.5, 80.9, 85.3]:
+		var pennant := PixelMaterialFactory.make_upright_sprite_metric(
+			block_a, Vector3(pen_x, 6.75, -16.75), "res://assets/sprites/props_v2/prop_festive_pennants_v2", 0.025, false
+		)
+		ba_f1_meshes.append(pennant)
 
 	# Projecting Portico Entablature Beam & Tall Central Mansard Dome Crown (Roof group! Trimmed cleanly to Z = -18.30m -> ZERO roof/wall overlap!)
 	var ent := PixelMaterialFactory.make_floor_slice_metric(
@@ -665,6 +764,10 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 			z1, Vector3(7.4, 0.035, lpy), "res://assets/sprites/props_v2/prop_lamp_post_v2", 0.0, true, false, 2.2
 		)
 		_add_night_lamp(z1, Vector3(7.4, 3.6, lpy + 0.5), Color(1.0, 0.80, 0.44), 1.9, 10.5)
+	PixelMaterialFactory.make_upright_sprite_metric(
+		z1, Vector3(17.2, 0.035, -7.8), "res://assets/sprites/props_v2/prop_lamp_post_v2", 0.0, true, false, 2.2
+	)
+	_add_night_lamp(z1, Vector3(17.2, 3.6, -7.4), Color(1.0, 0.82, 0.46), 1.95, 11.5)
 	_add_interactable(z1, Vector3(4.9, 0.0, -19.0), "SPEAKER_NARRATOR", "narrator", "", ["OBJ_BENCH_VNPT_1", "OBJ_BENCH_VNPT_2"], 1.8)
 
 	PixelMaterialFactory.make_upright_sprite_metric(
@@ -672,3 +775,24 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 	)
 	_add_interactable(z1, Vector3(13.0, 0.0, -46.6), "SPEAKER_NARRATOR", "narrator", "", ["OBJ_CARD_BOOTH_1", "OBJ_CARD_BOOTH_2"], 2.2)
 	_add_night_lamp(z1, Vector3(13.0, 3.1, -47.2), Color(0.84, 0.96, 1.0), 2.0, 10.5)
+
+	for bay_z in [-22.0, -33.2]:
+		PixelMaterialFactory.make_ground_patch_metric(
+			z1, Vector3(13.8, 0.032, bay_z), Vector2(2.6, 5.2),
+			"res://assets/sprites/tiles_v2/tile_parking_bay_v2"
+		)
+
+	PixelVfxSprite3D.spawn(z1, "falling_leaves", Vector3(14.5, 0.2, -2.5), 1.0, false, 0.0)
+	PixelVfxSprite3D.spawn(z1, "falling_leaves", Vector3(32.0, 0.2, -5.5), 1.0, false, 1.4)
+	PixelVfxSprite3D.spawn(z1, "falling_leaves", Vector3(11.5, 0.2, -25.0), 1.0, false, 2.8)
+	PixelVfxSprite3D.spawn(z1, "falling_leaves", Vector3(74.0, 0.2, -5.0), 1.0, false, 0.7)
+
+	PixelVfxSprite3D.spawn(z1, "butterfly", Vector3(28.0, 0.35, -4.5), 0.75, false, 0.0)
+	PixelVfxSprite3D.spawn(z1, "butterfly", Vector3(4.5, 0.35, -24.0), 0.75, false, 1.2)
+	PixelVfxSprite3D.spawn(z1, "butterfly", Vector3(92.0, 0.35, -4.8), 0.75, false, 2.1)
+
+	for mote_pos in [
+		Vector3(10.81, 2.5, 0.2), Vector3(16.81, 2.5, 0.2),
+		Vector3(21.5, 2.6, -8.6), Vector3(7.4, 2.6, -25.8), Vector3(71.12, 2.8, 0.2),
+	]:
+		PixelVfxSprite3D.spawn(z1, "lamp_motes", mote_pos, 0.85, true, mote_pos.x * 0.13)

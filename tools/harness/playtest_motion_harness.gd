@@ -30,13 +30,13 @@ var _results: Dictionary = {
 }
 
 var _occ_tests := [
-	{"id": "occ_01_courtyard_corner_clean", "label": "User Screenshot Corner (Zero Z-Fighting!)", "pos": Vector3(17.5, 0.0, -13.5), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
+	{"id": "occ_01_courtyard_corner_clean", "label": "Courtyard Corner + Calm Road (FULL)", "pos": Vector3(17.5, 0.0, -13.5), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 	{"id": "occ_02_block_a_side_100pct", "label": "Sidewalk Outer Edge 2.2m (FULL op=1.00)", "pos": Vector3(14.92, 0.0, -28.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 	{"id": "occ_03_block_a_side_50pct", "label": "Sidewalk Mid 1.1m (FADE op=0.50 + Shadow)", "pos": Vector3(16.02, 0.0, -28.0), "bldg": "bldg_block_a", "expect": "FADE_0", "op_min": 0.45, "op_max": 0.55, "expect_shadow_proxies": true},
-	{"id": "occ_04_block_a_side_0pct", "label": "Wall Touch 0.0m (OCC_0 op=0.00 + Shadow)", "pos": Vector3(17.12, 0.0, -28.0), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
-	{"id": "occ_05_block_a_truly_behind", "label": "Behind Block A (OCC_0 op=0.00 + Real Shadow)", "pos": Vector3(24.0, 0.0, -45.0), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
-	{"id": "occ_06_block_a_lau1_stairs", "label": "Block A Floor 1 Portico (OCC_1 + Shadow)", "pos": Vector3(76.5, 4.18, -18.0), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
-	{"id": "occ_07_bookshop_behind", "label": "Behind Gate 2 Bookshop (OCC_0 + Silhouette)", "pos": Vector3(5.0, 0.0, -14.2), "bldg": "bldg_gate2_bookshop", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_04_block_a_west_colonnade", "label": "Inside Block A West Colonnade (OCC_0 + Store)", "pos": Vector3(28.5, 0.0, -21.5), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_05_block_a_compass_lobby", "label": "Inside Block A Compass Medallion Lobby (OCC_0)", "pos": Vector3(76.5, 0.0, -29.6), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_06_block_a_lau1_stairs", "label": "Block A Floor 1 Portico + Pennants (OCC_1)", "pos": Vector3(76.5, 4.18, -18.0), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_07_block_b_open_sanh_b", "label": "Inside Block B Open Pilotis Sanh B (OCC_0)", "pos": Vector3(62.0, 0.0, -82.0), "bldg": "bldg_block_b", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
 	{"id": "occ_08_z54_card_booth", "label": "Card Booth Z=-51m (FULL op=1.00, Zero Seam)", "pos": Vector3(13.65, 0.0, -51.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 ]
 var _occ_idx: int = 0

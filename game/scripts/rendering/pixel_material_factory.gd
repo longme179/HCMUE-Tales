@@ -334,6 +334,69 @@ static func make_floor_slice_metric(
 	return {"root": root, "walls": walls, "floors": floors, "caps": caps}
 
 
+static func make_open_colonnade_floor_metric(
+	parent: Node3D,
+	center_base_pos: Vector3,
+	size_xyz: Vector3,
+	pillar_tex: String,
+	floor_tex: String,
+	cap_tex: String,
+	pillar_size_m: float = 0.68,
+	bay_spacing_x_m: float = 7.0,
+	include_side_pillars: bool = true,
+	pillar_tint: Color = Color.WHITE,
+	floor_tint: Color = Color.WHITE,
+	cap_tint: Color = Color.WHITE
+) -> Dictionary:
+	var root := Node3D.new()
+	root.position = center_base_pos
+	parent.add_child(root)
+
+	var pillars: Array = []
+	var floors: Array = []
+	var caps: Array = []
+
+	if floor_tex != "":
+		var fl_y := 0.08 if center_base_pos.y < 0.1 else 0.03
+		floors.append(make_ground_patch_metric(
+			root, Vector3(0.0, fl_y, 0.0), Vector2(size_xyz.x - 0.12, size_xyz.z - 0.12),
+			floor_tex, floor_tint, false
+		))
+
+	if cap_tex != "":
+		caps.append(make_ground_patch_metric(
+			root, Vector3(0.0, size_xyz.y, 0.0), Vector2(size_xyz.x, size_xyz.z),
+			cap_tex, cap_tint, true
+		))
+
+	var half_x := size_xyz.x * 0.5 - pillar_size_m * 0.5 - 0.18
+	var half_z := size_xyz.z * 0.5 - pillar_size_m * 0.5 - 0.18
+	var count_x := maxi(2, int(round((half_x * 2.0) / maxf(2.5, bay_spacing_x_m))) + 1)
+	var step_x := (half_x * 2.0) / float(count_x - 1)
+
+	for ix in range(count_x):
+		var px := -half_x + float(ix) * step_x
+		for pz in [-half_z, half_z]:
+			var p_slice := make_floor_slice_metric(
+				root, Vector3(px, 0.0, pz), Vector3(pillar_size_m, size_xyz.y, pillar_size_m),
+				pillar_tex, "", "", true, pillar_tint, Color.WHITE, Color.WHITE, 0.35
+			)
+			pillars.append_array(p_slice["walls"])
+
+	if include_side_pillars and half_z > 4.0:
+		var mid_z_count := maxi(1, int(round((half_z * 2.0) / maxf(4.5, bay_spacing_x_m))) - 1)
+		for iz in range(1, mid_z_count + 1):
+			var pz := -half_z + (half_z * 2.0) * (float(iz) / float(mid_z_count + 1))
+			for px in [-half_x, half_x]:
+				var sp_slice := make_floor_slice_metric(
+					root, Vector3(px, 0.0, pz), Vector3(pillar_size_m, size_xyz.y, pillar_size_m),
+					pillar_tex, "", "", true, pillar_tint, Color.WHITE, Color.WHITE, 0.35
+				)
+				pillars.append_array(sp_slice["walls"])
+
+	return {"root": root, "walls": pillars, "floors": floors, "caps": caps}
+
+
 static func make_puddle(parent: Node3D, pos: Vector3, size_xz: Vector2, is_puddle: bool = true) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var plane := PlaneMesh.new()

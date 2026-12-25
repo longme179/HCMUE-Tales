@@ -157,11 +157,13 @@ func _physics_process(delta: float) -> void:
 		_anim_frame = 0
 		_anim_timer = 0.0
 
-	# Sea of Stars hop / curb mantle
 	if is_on_floor():
 		if Input.is_action_just_pressed("hop"):
 			velocity.y = HOP_VELOCITY
 			AudioManager.play_sfx("ui_move", 0.08)
+			var parent_3d := get_parent() as Node3D
+			if parent_3d:
+				PixelVfxSprite3D.spawn(parent_3d, "step_dust", global_position + Vector3(0.0, 0.02, 0.08), 0.42, false, 0.0)
 	else:
 		velocity.y -= GRAVITY * delta
 

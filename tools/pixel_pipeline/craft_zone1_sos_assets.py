@@ -173,6 +173,12 @@ class PixelCanvas:
             self.emissive[y0:y1, x0:x1] = (emissive[0], emissive[1], emissive[2], 255)
             self.has_emissive = True
 
+    def disc(self, cx: int, cy: int, r: int, col: tuple[int, int, int, int], h: float | None = None):
+        for y in range(max(0, cy - r), min(self.h, cy + r + 1)):
+            for x in range(max(0, cx - r), min(self.w, cx + r + 1)):
+                if (x - cx) * (x - cx) + (y - cy) * (y - cy) <= r * r:
+                    self.px(x, y, col, h=h)
+
     def fill_ramp_from_field(self, field: np.ndarray, ramp: list[tuple[int, int, int, int]],
                              h_scale: float = 0.4, h_base: float = 0.5, mask: np.ndarray | None = None):
         idx = np.clip((field * len(ramp)).astype(np.int32), 0, len(ramp) - 1)
@@ -307,66 +313,72 @@ class PixelCanvas:
             Image.fromarray(self.emissive, "RGBA").save(f"{base}_emissive.png")
 
 
-# ======================== 1. CALM PAINTERLY GROUND TILES (128x128 SEAMLESS) ========================
-def build_ground_tiles():
-    # A. 280 An Duong Vuong Sunlit Weathered Asphalt (ZERO 1px salt-and-pepper shimmer, ZERO horizontal bands! Rich 2x2-3x2 painterly aggregate!)
-    c = PixelCanvas(128, 128, default_rough=0.86)
-    n = fbm_2d(128, 128, base_cell=10, seed=101, seamless=True)
+def _build_adv_asphalt_tile():
+    c = PixelCanvas(128, 128, default_rough=0.84)
+    n = fbm_2d(128, 128, base_cell=12, seed=101, seamless=True)
     med = value_noise_2d(128, 128, 4, 4, seed=104, seamless=True)
-    clst = value_noise_2d(128, 128, 2, 2, seed=102, seamless=True)
-    field = np.clip(n * 0.24 + med * 0.26 + clst * 0.50, 0.0, 0.999)
-    c.fill_ramp_from_field(field, [P["as4"], P["as3"], P["as2"], P["as1"], P["as0"]], h_scale=0.38, h_base=0.44)
+    fine = value_noise_2d(128, 128, 2, 2, seed=102, seamless=True)
+    calm_asph = [hex_rgba("#5C5B74"), hex_rgba("#6E6C85"), hex_rgba("#827F97"), hex_rgba("#9792A8"), hex_rgba("#AEA8BA")]
+    yy, xx = np.mgrid[0:128, 0:128]
+    streak = 0.08 * np.sin((yy * 0.58 + xx * 0.12)) + 0.06 * np.cos((xx * 0.28 - yy * 0.18))
+    field = np.clip(n * 0.28 + med * 0.24 + fine * 0.48 + streak, 0.0, 0.999)
+    c.fill_ramp_from_field(field, calm_asph, h_scale=0.40, h_base=0.44)
     rng = np.random.default_rng(105)
-    # Organic meandering diagonal asphalt cracks (2px clustered, zero horizontal scanlines!)
-    for sx_k, sy_k in [(14, 18), (74, 52)]:
+    for sx_k, sy_k in [(14, 18), (74, 52), (42, 92)]:
         cx_k, cy_k = sx_k, sy_k
         for _ in range(44):
-            c.rect(cx_k % 128, cy_k % 128, 2, 1, P["as4"], h=0.30, ao=0.72)
-            c.rect((cx_k + 1) % 128, (cy_k + 1) % 128, 2, 1, P["as0"], h=0.72)
+            c.rect(cx_k % 128, cy_k % 128, 2, 1, calm_asph[0], h=0.30, ao=0.76)
+            c.rect((cx_k + 1) % 128, (cy_k + 1) % 128, 2, 1, calm_asph[4], h=0.72)
             cx_k += int(rng.choice([1, 2]))
             cy_k += int(rng.choice([0, 1, 1]))
-    # Painterly 2x2 / 3x2 sunlit stone aggregate clusters & fallen dry leaves w/ soft bevels (shimmer-free!)
-    for _ in range(420):
-        rx, ry = int(rng.integers(0, 125)), int(rng.integers(0, 125))
-        r = rng.random()
-        if r > 0.76:
-            c.rect(rx, ry, 2, 2, P["bk1"], h=0.82)
-            c.rect((rx + 2) % 128, ry, 2, 1, P["lf2"], h=0.76)
-        elif r > 0.38:
-            c.rect(rx, ry, 2, 2, P["as0"], h=0.78)
-            c.rect(rx, (ry + 2) % 128, 2, 1, P["as3"], h=0.42)
-        else:
-            c.rect(rx, ry, 2, 2, P["as4"], h=0.32, ao=0.78)
-    c.save_pack("tiles_v2/tile_adv_asphalt_v2", normal_strength=1.42, seamless=True)
-
-    # B. Campus Internal Driveway Stone-Tarmac (ZERO horizontal y%16 stripes! Rich Sea of Stars 2x2-4x3 clustered pavers!)
-    c = PixelCanvas(128, 128, default_rough=0.84)
-    n = fbm_2d(128, 128, base_cell=10, seed=201, seamless=True)
-    med = value_noise_2d(128, 128, 4, 4, seed=204, seamless=True)
-    clst = value_noise_2d(128, 128, 2, 2, seed=202, seamless=True)
-    ramp_drive = [hex_rgba("#4E4C62"), hex_rgba("#666377"), hex_rgba("#827D87"), hex_rgba("#9D9592"), hex_rgba("#B6AA9D")]
-    c.fill_ramp_from_field(np.clip(n * 0.20 + med * 0.24 + clst * 0.56, 0.0, 0.999), ramp_drive, h_scale=0.42, h_base=0.42)
-    rng = np.random.default_rng(209)
-    # Organic weathered paving patches (calm mid-tone 4x3 stone/tarmac clusters + soft leaves!)
-    for _ in range(155):
+    for _ in range(340):
         rx, ry = int(rng.integers(0, 122)), int(rng.integers(0, 122))
-        pw, ph = int(rng.integers(3, 6)), int(rng.integers(2, 5))
-        col = ramp_drive[3] if rng.random() > 0.48 else ramp_drive[1]
-        c.rect(rx, ry, pw, ph, col, h=0.70 if col == ramp_drive[3] else 0.40)
-        c.rect(rx, ry, pw, 1, ramp_drive[4], h=0.78)
-        c.rect(rx, (ry + ph) % 128, pw, 1, ramp_drive[0], h=0.36)
-    for _ in range(320):
+        pw, ph = int(rng.integers(2, 5)), int(rng.integers(2, 3))
+        base_idx = min(3, max(1, int(field[ry, rx] * 4)))
+        hi = rng.random() > 0.5
+        c.rect(rx, ry, pw, ph, calm_asph[min(4, base_idx + 1)] if hi else calm_asph[max(0, base_idx - 1)], h=0.70 if hi else 0.40)
+        c.rect(rx, ry, pw, 1, calm_asph[min(4, base_idx + 1)], h=0.78)
+    for _ in range(72):
         rx, ry = int(rng.integers(0, 125)), int(rng.integers(0, 125))
-        r = rng.random()
-        if r > 0.84:
-            lc = P["gd2"] if rng.random() > 0.5 else P["lf2"]
-            c.rect(rx, ry, 2, 2, lc, h=0.80)
-        elif r > 0.42:
-            c.rect(rx, ry, 2, 2, ramp_drive[3], h=0.72)
-            c.rect(rx, (ry + 2) % 128, 2, 1, ramp_drive[2], h=0.48)
-        else:
-            c.rect(rx, ry, 2, 2, ramp_drive[1], h=0.40, ao=0.84)
-    c.save_pack("tiles_v2/tile_campus_drive_v2", normal_strength=1.32, seamless=True)
+        c.rect(rx, ry, 2, 2, P["bk1"] if rng.random() > 0.45 else P["lf2"], h=0.78)
+    c.save_pack("tiles_v2/tile_adv_asphalt_v2", normal_strength=1.45, seamless=True)
+
+
+def _build_campus_drive_tile():
+    c = PixelCanvas(128, 128, default_rough=0.82)
+    n = fbm_2d(128, 128, base_cell=12, seed=201, seamless=True)
+    med = value_noise_2d(128, 128, 4, 4, seed=204, seamless=True)
+    fine = value_noise_2d(128, 128, 2, 2, seed=202, seamless=True)
+    ramp_drive = [hex_rgba("#67627A"), hex_rgba("#7B758B"), hex_rgba("#90899D"), hex_rgba("#A69EAD"), hex_rgba("#BCB3BF")]
+    slab_var = np.random.default_rng(209).uniform(-0.18, 0.18, (16, 16))
+    for y in range(128):
+        row_i, py = divmod(y, 10)
+        x_off = (row_i % 2) * 8
+        for x in range(128):
+            sx_shift = (x + x_off) % 128
+            col_i, px_i = divmod(sx_shift, 16)
+            v = np.clip(
+                n[y, x] * 0.24 + med[y, x] * 0.22 + fine[y, x] * 0.54 + slab_var[row_i % 16, col_i % 16],
+                0.0,
+                0.999,
+            )
+            if py == 9 or px_i == 15:
+                c.px(x, y, ramp_drive[0], h=0.34, ao=0.78)
+            elif py == 0 or (py == 1 and px_i < 14 and (x % 2 == 0)):
+                c.px(x, y, ramp_drive[min(4, int(v * 3) + 2)], h=0.86)
+            else:
+                c.px(x, y, ramp_drive[min(4, int(v * 5))], h=0.58 + v * 0.24)
+    rng = np.random.default_rng(215)
+    for _ in range(72):
+        rx, ry = int(rng.integers(0, 125)), int(rng.integers(0, 125))
+        c.rect(rx, ry, 2, 2, P["gd1"] if rng.random() > 0.5 else P["lf2"], h=0.82)
+    c.save_pack("tiles_v2/tile_campus_drive_v2", normal_strength=1.50, seamless=True)
+
+
+# ======================== 1. CALM PAINTERLY GROUND TILES (128x128 SEAMLESS) ========================
+def build_ground_tiles():
+    _build_adv_asphalt_tile()
+    _build_campus_drive_tile()
 
     # B2. HCMUE Sunlit Patterned Courtyard Plaza Flagstones (128x128 seamless — warm ochre stone + rich terracotta diamond inlay!)
     c = PixelCanvas(128, 128, default_rough=0.80)
@@ -930,11 +942,25 @@ def build_architecture():
         c.rect(wx, 66, 38, 3, P["cr0"], h=0.95)
     c.save_pack("buildings_v2/wall_greybox_v2", normal_strength=1.2, seamless=True)
 
-    c = PixelCanvas(128, 128, default_rough=0.84)
-    n = fbm_2d(128, 128, base_cell=16, seed=795, seamless=True)
-    c.fill_ramp_from_field(n, [P["sl3"], P["sl2"], P["sl1"], P["sl0"]], h_scale=0.14, h_base=0.70)
-    c.rect(0, 0, 128, 5, P["cr2"], h=1.05)
-    c.save_pack("buildings_v2/roof_greybox_v2", normal_strength=1.0, seamless=True)
+    c = PixelCanvas(128, 128, default_rough=0.82)
+    n = fbm_2d(128, 128, base_cell=12, seed=795, seamless=True)
+    fine = value_noise_2d(128, 128, 3, 3, seed=796, seamless=True)
+    roof_ramp = [P["sl3"], P["sl2"], P["sl1"], P["sl0"]]
+    for y in range(128):
+        for x in range(128):
+            v = np.clip(n[y, x] * 0.45 + fine[y, x] * 0.55, 0.0, 0.999)
+            rib = x % 8
+            if rib == 0:
+                c.px(x, y, roof_ramp[0], h=0.56, ao=0.80)
+            elif rib == 1:
+                c.px(x, y, roof_ramp[3], h=0.92)
+            elif y % 32 == 0:
+                c.px(x, y, roof_ramp[0], h=0.52, ao=0.78)
+            else:
+                c.px(x, y, roof_ramp[min(3, int(v * 4))], h=0.70 + v * 0.16)
+    c.rect(0, 0, 128, 5, P["cr1"], h=1.08)
+    c.rect(0, 5, 128, 2, P["cr3"], h=0.86)
+    c.save_pack("buildings_v2/roof_greybox_v2", normal_strength=1.25, seamless=True)
 
 
 # ======================== 3. HAND-CLUSTERED FOLIAGE & ZONE 1 PROPS ========================
@@ -1542,10 +1568,316 @@ def build_character_sheet(
     c.save_pack(out_rel, normal_strength=1.6)
 
 
+def _build_sanh_a_grey_tile():
+    c = PixelCanvas(128, 128, default_rough=0.68)
+    n = fbm_2d(128, 128, base_cell=16, seed=901, seamless=True)
+    fine = value_noise_2d(128, 128, 4, 4, seed=902, seamless=True)
+    grey_tiles = [hex_rgba("#8A8E98"), hex_rgba("#9CA0AA"), hex_rgba("#AEB2BC"), hex_rgba("#C2C6CE")]
+    for y in range(128):
+        ty, py = divmod(y, 16)
+        for x in range(128):
+            tx, px_i = divmod(x, 16)
+            if py == 0 or px_i == 0:
+                c.px(x, y, hex_rgba("#6E727E"), h=0.42, ao=0.82)
+            elif py == 1 or px_i == 1:
+                c.px(x, y, grey_tiles[3], h=0.84, rough=0.58)
+            else:
+                v = np.clip(n[y, x] * 0.45 + fine[y, x] * 0.35 + ((tx * 7 + ty * 11) % 4) * 0.06, 0.0, 0.999)
+                c.px(x, y, grey_tiles[min(3, int(v * 4))], h=0.72, rough=0.62)
+    c.save_pack("tiles_v2/tile_sanh_a_grey_v2", normal_strength=1.05, seamless=True)
+
+
+def _build_lobby_compass_tile():
+    w, h = 256, 182
+    c = PixelCanvas(w, h, default_rough=0.52)
+    marble_cr = [hex_rgba("#C8B9A0"), hex_rgba("#D8CAB2"), hex_rgba("#E8DCC4"), hex_rgba("#F4EBD8")]
+    marble_mr = [hex_rgba("#5C2D28"), hex_rgba("#763B32"), hex_rgba("#904A3E"), hex_rgba("#A85B4C")]
+    n = fbm_2d(h, w, base_cell=16, seed=905, seamless=False)
+    cx, cy = w * 0.5, h * 0.5
+    aspect_y = w / float(h)
+    for y in range(h):
+        for x in range(w):
+            dx = x - cx
+            dy = (y - cy) * aspect_y
+            dist = math.hypot(dx, dy)
+            ang = math.atan2(dy, dx)
+            nv = n[y, x]
+            if (x % 32 == 0 or y % 22 == 0) and dist > 112:
+                c.px(x, y, hex_rgba("#9B8C76"), h=0.48, ao=0.84)
+            elif 106 <= dist <= 112 or 84 <= dist <= 88 or 24 <= dist <= 28:
+                c.px(x, y, marble_mr[1 if nv < 0.5 else 2], h=0.76, rough=0.46)
+            elif 28 < dist < 84:
+                sector = int(((ang + math.pi) / (2.0 * math.pi)) * 16.0) % 2
+                star_r = 56.0 + 26.0 * abs(math.cos(ang * 4.0))
+                col = marble_mr[2 if sector == 0 else 0] if dist <= star_r else marble_cr[3 if nv > 0.45 else 2]
+                c.px(x, y, col, h=0.78, rough=0.44)
+            elif dist < 24:
+                c.px(x, y, P["gd1"] if dist < 10 else marble_cr[3], h=0.84, rough=0.40)
+            else:
+                idx = min(3, int(np.clip(nv * 0.7 + ((x // 32 + y // 22) % 2) * 0.25, 0.0, 0.999) * 4))
+                c.px(x, y, marble_cr[idx], h=0.72, rough=0.50)
+    c.save_pack("tiles_v2/tile_lobby_compass_v2", normal_strength=0.95, seamless=False)
+
+
+def _build_parking_bay_tile():
+    c = PixelCanvas(128, 64, default_rough=0.84)
+    for y in range(4, 60):
+        for x in (4, 5, 6, 46, 47, 88, 89, 124, 125):
+            if (x + y) % 9 != 0:
+                c.px(x, y, P["cr1"], h=0.78)
+    for x in range(4, 126):
+        if x % 11 != 0:
+            c.px(x, 4, P["cr0"], h=0.80)
+            c.px(x, 5, P["cr1"], h=0.78)
+    c.save_pack("tiles_v2/tile_parking_bay_v2", normal_strength=0.8, seamless=False)
+
+
+def _build_block_a_cream_pillar():
+    c = PixelCanvas(64, 112, default_rough=0.78)
+    pl = fbm_2d(112, 64, base_cell=10, seed=910, seamless=True)
+    for y in range(112):
+        for x in range(64):
+            nv = pl[y, x]
+            if y >= 102:
+                c.px(x, y, P["sl3"] if nv < 0.55 else P["sl2"], h=0.92, rough=0.62)
+            elif y == 101:
+                c.px(x, y, P["sl1"], h=0.96)
+            elif y < 6:
+                c.px(x, y, P["cr3"], h=0.80, ao=0.82)
+            else:
+                col = P["cr0"] if x < 6 else (P["cr3"] if x >= 58 else (P["cr1"] if nv > 0.42 else P["cr2"]))
+                c.px(x, y, col, h=0.86)
+    c.save_pack("buildings_v2/pillar_block_a_cream_v2", normal_strength=1.25, seamless=True)
+
+
+def _draw_locker_bank(c: PixelCanvas, x0: int, y0: int):
+    c.rect(x0, y0, 88, 80, P["sl2"], h=1.04)
+    for r in range(4):
+        for col_i in range(4):
+            lx = x0 + 4 + col_i * 21
+            ly = y0 + 4 + r * 19
+            c.rect(lx, ly, 19, 17, P["sl1"], h=1.08)
+            c.rect(lx, ly, 19, 1, P["wt1"], h=1.12)
+            c.rect(lx + 18, ly, 1, 17, P["sl3"], h=0.96)
+            c.rect(lx + 4, ly + 4, 11, 2, P["sl3"], h=1.00)
+            c.rect(lx + 14, ly + 9, 2, 4, P["sl4"], h=1.10)
+
+
+def _build_convenience_store_wall():
+    c = PixelCanvas(256, 112, default_rough=0.78)
+    pl = fbm_2d(112, 256, base_cell=12, seed=915, seamless=False)
+    c.fill_ramp_from_field(pl, [P["cr3"], P["cr2"], P["cr1"], P["cr0"]], h_scale=0.14, h_base=0.78)
+    c.rect(0, 102, 256, 10, P["sl3"], h=0.84)
+    c.rect(8, 12, 138, 18, P["bl2"], h=1.08)
+    c.rect(10, 14, 134, 3, P["gd0"], h=1.12)
+    for tx in range(18, 136, 7):
+        c.rect(tx, 19, 4, 6, P["wt0"], h=1.14, emissive=(220, 225, 240))
+    c.rect(12, 32, 130, 68, P["sl3"], h=0.55)
+    c.rect(16, 36, 122, 62, P["gl1"], h=0.34, rough=0.22, emissive=(245, 218, 152))
+    for sy in (46, 62, 78):
+        c.rect(20, sy, 114, 3, P["sl2"], h=0.40)
+        for sx in range(24, 130, 10):
+            sc = [P["rd1"], P["gd0"], P["bl1"], P["lf1"], P["tc1"]][(sx + sy) % 5]
+            c.rect(sx, sy - 8, 6, 8, sc, h=0.42, emissive=(160, 145, 115))
+    for mx in (54, 98):
+        c.rect(mx, 36, 3, 62, P["sl3"], h=0.62)
+    _draw_locker_bank(c, 158, 22)
+    c.save_pack("buildings_v2/wall_block_a_storefront_conv_v2", normal_strength=1.55, seamless=False)
+
+
+def _build_it_center_wall():
+    c = PixelCanvas(256, 112, default_rough=0.76)
+    pl = fbm_2d(112, 256, base_cell=12, seed=920, seamless=False)
+    c.fill_ramp_from_field(pl, [P["cr3"], P["cr2"], P["cr1"], P["cr0"]], h_scale=0.14, h_base=0.78)
+    c.rect(0, 102, 256, 10, P["sl3"], h=0.84)
+    c.rect(10, 10, 236, 22, P["bl2"], h=1.12)
+    c.rect(12, 12, 232, 2, P["bl0"], h=1.15)
+    c.disc(28, 21, 7, P["gd0"], h=1.16)
+    c.disc(28, 21, 4, P["bl2"], h=1.18)
+    for tx in range(44, 236, 6):
+        if tx % 24 != 0:
+            c.rect(tx, 17, 4, 7, P["wt0"], h=1.16, emissive=(215, 228, 248))
+    c.rect(14, 34, 228, 68, P["sl3"], h=0.58)
+    c.rect(18, 38, 220, 62, P["gl2"], h=0.34, rough=0.20, emissive=(168, 212, 235))
+    for mx in (72, 128, 184):
+        c.rect(mx, 38, 3, 62, P["sl1"], h=0.66)
+    c.rect(18, 64, 220, 3, P["sl1"], h=0.66)
+    c.rect(122, 70, 2, 14, P["wt0"], h=0.80)
+    c.rect(134, 70, 2, 14, P["wt0"], h=0.80)
+    c.save_pack("buildings_v2/wall_block_a_it_center_v2", normal_strength=1.55, seamless=False)
+
+
+def _draw_mint_office_window(c: PixelCanvas, wx: int, wy: int, ww: int, wh: int):
+    mint_col = hex_rgba("#6E9484")
+    mint_dk = hex_rgba("#4A6B5E")
+    c.rect(wx, wy, ww, wh, mint_dk, h=0.68)
+    c.rect(wx + 4, wy + 4, ww - 8, wh - 8, P["gl3"], h=0.36, rough=0.22)
+    for by in range(wy + 10, wy + wh - 6, 7):
+        c.rect(wx + 4, by, ww - 8, 2, mint_col, h=0.74)
+
+
+def _build_agribank_wall():
+    c = PixelCanvas(256, 112, default_rough=0.78)
+    pl = fbm_2d(112, 256, base_cell=12, seed=925, seamless=False)
+    c.fill_ramp_from_field(pl, [P["cr3"], P["cr2"], P["cr1"], P["cr0"]], h_scale=0.14, h_base=0.78)
+    c.rect(0, 102, 256, 10, P["sl3"], h=0.84)
+    c.rect(10, 12, 134, 20, P["rd2"], h=1.12)
+    c.rect(12, 14, 130, 2, P["rd0"], h=1.15)
+    for tx in range(26, 130, 8):
+        c.rect(tx, 18, 5, 7, P["wt0"], h=1.16, emissive=(245, 230, 210))
+    c.rect(14, 34, 126, 68, P["sl4"], h=0.52)
+    c.rect(18, 38, 118, 62, P["gl3"], h=0.30, rough=0.18, emissive=(235, 198, 124))
+    c.rect(76, 38, 2, 62, P["sl2"], h=0.60)
+    c.rect(70, 68, 2, 14, P["wt0"], h=0.78)
+    c.rect(82, 68, 2, 14, P["wt0"], h=0.78)
+    _draw_mint_office_window(c, 160, 28, 42, 44)
+    mint_col = hex_rgba("#6E9484")
+    c.rect(212, 26, 32, 76, mint_col, h=0.82)
+    c.rect(216, 32, 24, 28, P["gl3"], h=0.45)
+    c.rect(218, 16, 20, 7, P["bl2"], h=0.96)
+    c.save_pack("buildings_v2/wall_block_a_agribank_v2", normal_strength=1.55, seamless=False)
+
+
+def _build_lobby_glass_wall():
+    c = PixelCanvas(256, 112, default_rough=0.74)
+    pl = fbm_2d(112, 256, base_cell=12, seed=930, seamless=False)
+    c.fill_ramp_from_field(pl, [P["cr3"], P["cr2"], P["cr1"], P["cr0"]], h_scale=0.14, h_base=0.80)
+    for dx0 in (24, 144):
+        c.rect(dx0, 14, 88, 96, P["sl1"], h=0.88)
+        c.rect(dx0 + 4, 18, 80, 22, P["gl1"], h=0.36, rough=0.18, emissive=(235, 220, 182))
+        c.rect(dx0 + 4, 44, 38, 64, P["gl2"], h=0.32, rough=0.18, emissive=(235, 208, 152))
+        c.rect(dx0 + 46, 44, 38, 64, P["gl2"], h=0.32, rough=0.18, emissive=(235, 208, 152))
+        c.rect(dx0 + 36, 70, 3, 14, P["wt0"], h=0.92)
+        c.rect(dx0 + 49, 70, 3, 14, P["wt0"], h=0.92)
+        c.rect(dx0 + 6, 106, 76, 6, P["rd2"], h=0.72)
+    c.save_pack("buildings_v2/wall_block_a_lobby_glass_v2", normal_strength=1.5, seamless=False)
+
+
+def _build_mint_classroom_wall():
+    c = PixelCanvas(128, 112, default_rough=0.80)
+    pl = fbm_2d(112, 128, base_cell=12, seed=935, seamless=True)
+    c.fill_ramp_from_field(pl, [P["cr3"], P["cr2"], P["cr1"], P["cr0"]], h_scale=0.16, h_base=0.78)
+    c.rect(0, 102, 128, 10, P["sl3"], h=0.86)
+    mint_col = hex_rgba("#6E9484")
+    c.rect(14, 24, 34, 78, mint_col, h=0.84)
+    c.rect(18, 30, 26, 30, P["gl3"], h=0.40, emissive=(185, 165, 110))
+    c.rect(20, 14, 22, 7, P["bl2"], h=0.96)
+    _draw_mint_office_window(c, 62, 26, 52, 46)
+    c.rect(66, 30, 44, 38, P["gl3"], h=0.34, emissive=(195, 175, 118))
+    for by in range(36, 66, 8):
+        c.rect(66, by, 44, 2, mint_col, h=0.72)
+    c.save_pack("buildings_v2/wall_block_a_mint_classroom_v2", normal_strength=1.45, seamless=True)
+
+
+def _build_tower_g_glass_wall():
+    c = PixelCanvas(128, 112, default_rough=0.22)
+    for y in range(112):
+        for x in range(128):
+            diag = (x * 0.8 + y * 1.1) % 64
+            col = P["gl1"] if 12 <= diag <= 20 else (P["gl2"] if y > 48 else P["gl3"])
+            c.px(x, y, col, h=0.36, rough=0.18, wet=0.82, emissive=(195, 172, 120) if y > 48 else (0, 0, 0))
+    for mx in (0, 42, 84, 124):
+        c.rect(mx, 0, 4, 112, P["sl4"], h=0.88, rough=0.50)
+    for my in (0, 32, 108):
+        c.rect(0, my, 128, 4, P["sl4"], h=0.88, rough=0.50)
+    c.rect(8, 38, 28, 22, P["bl2"], h=0.96)
+    c.rect(12, 44, 20, 3, P["wt0"], h=0.98)
+    c.rect(12, 50, 16, 3, P["gd0"], h=0.98)
+    c.save_pack("buildings_v2/wall_tower_g_glass_v2", normal_strength=1.4, seamless=True)
+
+
+def _build_sanh_b_table_prop():
+    c = PixelCanvas(80, 44, default_rough=0.72)
+    c.rect(8, 8, 64, 7, P["rd2"], h=0.96)
+    c.rect(8, 8, 64, 2, P["rd0"], h=1.02)
+    c.rect(4, 16, 72, 12, P["wt1"], h=1.14)
+    c.rect(4, 16, 72, 2, P["wt0"], h=1.20)
+    c.rect(4, 26, 72, 2, P["sl2"], h=0.98)
+    c.rect(8, 30, 64, 7, P["rd2"], h=1.06)
+    c.rect(8, 30, 64, 2, P["rd0"], h=1.10)
+    for lx in (14, 62):
+        c.rect(lx, 28, 3, 14, P["sl3"], h=0.90)
+    c.add_hue_outline(P["sl5"])
+    c.save_pack("props_v2/prop_sanh_b_table_v2", normal_strength=1.4)
+
+
+def _build_chrome_bench_prop():
+    c = PixelCanvas(64, 36, default_rough=0.35)
+    for sx in (6, 24, 42):
+        c.rect(sx, 8, 16, 12, P["sl1"], h=1.08, rough=0.30)
+        c.rect(sx + 1, 9, 14, 3, P["wt0"], h=1.14, rough=0.22)
+        c.rect(sx, 20, 16, 6, P["sl0"], h=1.12, rough=0.28)
+    c.rect(4, 24, 56, 3, P["sl3"], h=0.96)
+    for lx in (8, 52):
+        c.rect(lx, 26, 4, 8, P["sl4"], h=0.88)
+    c.add_hue_outline(P["sl5"])
+    c.save_pack("props_v2/prop_chrome_bench_v2", normal_strength=1.4)
+
+
+def _build_directory_board_prop():
+    c = PixelCanvas(56, 64, default_rough=0.72)
+    c.rect(6, 4, 44, 46, P["bl1"], h=1.10)
+    c.rect(9, 7, 38, 8, P["bl2"], h=1.14)
+    c.rect(9, 17, 38, 30, P["wt0"], h=1.08)
+    for ry in range(21, 44, 5):
+        c.rect(12, ry, 30, 2, P["bl3"], h=1.06)
+    for lx in (12, 40):
+        c.rect(lx, 50, 4, 12, P["sl3"], h=0.96)
+    c.add_hue_outline(P["sl5"])
+    c.save_pack("props_v2/prop_directory_board_v2", normal_strength=1.4)
+
+
+def _build_festive_pennants_prop():
+    c = PixelCanvas(160, 32, default_rough=0.82)
+    p_cols = [P["rd0"], P["gd0"], P["tl0"], P["bl0"], P["pk0"]]
+    for x in range(2, 158):
+        sag = int(math.sin((x / 160.0) * math.pi) * 9.0)
+        c.px(x, 4 + sag, P["sl3"], h=1.05)
+    for idx, fx in enumerate(range(8, 152, 12)):
+        sag = int(math.sin(((fx + 4) / 160.0) * math.pi) * 9.0)
+        col = p_cols[idx % len(p_cols)]
+        for dy in range(11):
+            w_f = max(1, 9 - dy)
+            c.rect(fx + dy // 2, 5 + sag + dy, w_f, 1, col, h=1.08)
+    c.add_hue_outline(P["sl5"])
+    c.save_pack("props_v2/prop_festive_pennants_v2", normal_strength=1.2)
+
+
+def _build_ac_unit_prop():
+    c = PixelCanvas(32, 24, default_rough=0.72)
+    c.rect(2, 2, 28, 20, P["cr1"], h=1.08)
+    c.rect(2, 2, 28, 2, P["wt0"], h=1.14)
+    c.rect(2, 20, 28, 2, P["cr3"], h=0.94)
+    c.disc(11, 12, 6, P["sl4"], h=0.86)
+    c.disc(11, 12, 4, P["sl2"], h=0.90)
+    c.rect(21, 6, 6, 10, P["sl2"], h=0.98)
+    c.add_hue_outline(P["sl5"])
+    c.save_pack("props_v2/prop_ac_unit_v2", normal_strength=1.5)
+
+
+def build_phase2_open_colonnade_assets():
+    _build_sanh_a_grey_tile()
+    _build_lobby_compass_tile()
+    _build_parking_bay_tile()
+    _build_block_a_cream_pillar()
+    _build_convenience_store_wall()
+    _build_it_center_wall()
+    _build_agribank_wall()
+    _build_lobby_glass_wall()
+    _build_mint_classroom_wall()
+    _build_tower_g_glass_wall()
+    _build_sanh_b_table_prop()
+    _build_chrome_bench_prop()
+    _build_directory_board_prop()
+    _build_festive_pennants_prop()
+    _build_ac_unit_prop()
+
+
 def main():
     build_ground_tiles()
     build_architecture()
     build_foliage_and_props()
+    build_phase2_open_colonnade_assets()
 
     # Build 5 true Sea of Stars 1.70m (24x46 px) young-adult characters!
     build_character_sheet(

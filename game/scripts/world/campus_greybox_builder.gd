@@ -180,15 +180,78 @@ static func build_full_campus_greybox(parent: Node3D, occlusion: BuildingOcclusi
 		var fcaps: Dictionary = {}
 		var rmeshes: Array = []
 
-		# Slice into Floor 0 (Ground Floor: floor slab + ground walls + collider) and Upper Floors (1..N-1 + Roof)
 		var gf_h := minf(4.0, fl_h)
-		var gf := PixelMaterialFactory.make_floor_slice_metric(
-			bnode, Vector3.ZERO, Vector3(w_m, gf_h, d_m),
-			"res://assets/sprites/buildings_v2/wall_greybox_v2",
-			"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2",
-			"res://assets/sprites/buildings_v2/roof_greybox_v2" if num_floors == 1 else "res://assets/sprites/tiles_v2/tile_greybox_campus_v2",
-			true, f_tint, Color(0.92, 0.90, 0.86), r_tint if num_floors == 1 else Color(0.85, 0.85, 0.88), 0.45
-		)
+		var gf: Dictionary
+		if bid == "bldg_block_b":
+			gf = PixelMaterialFactory.make_open_colonnade_floor_metric(
+				bnode, Vector3.ZERO, Vector3(w_m, gf_h, d_m),
+				"res://assets/sprites/buildings_v2/pillar_block_a_cream_v2",
+				"res://assets/sprites/tiles_v2/tile_sanh_a_grey_v2",
+				"res://assets/sprites/tiles_v2/tile_greybox_campus_v2",
+				0.72, 6.8, true, Color(0.98, 0.98, 0.99), Color.WHITE, Color(0.85, 0.85, 0.88)
+			)
+			var b_core := PixelMaterialFactory.make_floor_slice_metric(
+				bnode, Vector3(0.0, 0.0, -2.5), Vector3(14.0, gf_h - 0.08, 10.0),
+				"res://assets/sprites/buildings_v2/wall_greybox_v2", "", "", true, f_tint
+			)
+			gf["walls"].append_array(b_core["walls"])
+			for rx in [-39.0, -29.0, -19.0, -9.0, 9.0, 19.0, 29.0, 39.0]:
+				for rz in [-9.0, 0.0, 8.5]:
+					if absf(rx) < 10.0 and rz < 3.5:
+						continue
+					var int_p := PixelMaterialFactory.make_floor_slice_metric(
+						bnode, Vector3(rx, 0.0, rz), Vector3(0.72, gf_h, 0.72),
+						"res://assets/sprites/buildings_v2/pillar_block_a_cream_v2", "", "", true,
+						Color(0.98, 0.98, 0.99), Color.WHITE, Color.WHITE, 0.35
+					)
+					gf["walls"].append_array(int_p["walls"])
+			for rx in [-34.0, -24.0, -14.0, 14.0, 24.0, 34.0]:
+				for rz in [-5.5, 4.5]:
+					var tbl := PixelMaterialFactory.make_upright_sprite_metric(
+						bnode, Vector3(rx, 0.085, rz), "res://assets/sprites/props_v2/prop_sanh_b_table_v2", 0.0, false
+					)
+					gf["walls"].append(tbl)
+		elif bid == "bldg_block_c":
+			gf = PixelMaterialFactory.make_open_colonnade_floor_metric(
+				bnode, Vector3.ZERO, Vector3(w_m, gf_h, d_m),
+				"res://assets/sprites/buildings_v2/pillar_block_a_cream_v2",
+				"res://assets/sprites/tiles_v2/tile_sanh_a_grey_v2",
+				"res://assets/sprites/tiles_v2/tile_greybox_campus_v2",
+				0.70, 7.2, true, f_tint, Color(0.92, 0.95, 0.93), Color(0.85, 0.85, 0.88)
+			)
+			var c_core := PixelMaterialFactory.make_floor_slice_metric(
+				bnode, Vector3.ZERO, Vector3(maxf(6.0, w_m - 8.0), gf_h - 0.08, maxf(6.0, d_m - 8.0)),
+				"res://assets/sprites/buildings_v2/wall_block_a_storefront_conv_v2", "", "", true, Color.WHITE
+			)
+			gf["walls"].append_array(c_core["walls"])
+		elif bid == "bldg_link_a_c":
+			gf = PixelMaterialFactory.make_open_colonnade_floor_metric(
+				bnode, Vector3.ZERO, Vector3(w_m, gf_h, d_m),
+				"res://assets/sprites/buildings_v2/pillar_block_a_cream_v2",
+				"", "res://assets/sprites/tiles_v2/tile_greybox_campus_v2",
+				0.64, 10.0, false, f_tint
+			)
+		elif bid == "bldg_library_g":
+			gf = PixelMaterialFactory.make_open_colonnade_floor_metric(
+				bnode, Vector3.ZERO, Vector3(w_m, gf_h, d_m),
+				"res://assets/sprites/buildings_v2/pillar_block_a_cream_v2",
+				"res://assets/sprites/tiles_v2/tile_sanh_a_grey_v2",
+				"res://assets/sprites/tiles_v2/tile_greybox_campus_v2",
+				0.72, 7.0, true, Color(0.42, 0.45, 0.52), Color.WHITE, Color(0.85, 0.85, 0.88)
+			)
+			var g_core := PixelMaterialFactory.make_floor_slice_metric(
+				bnode, Vector3(0.0, 0.0, -1.6), Vector3(maxf(8.0, w_m - 6.0), gf_h - 0.08, maxf(8.0, d_m - 6.8)),
+				"res://assets/sprites/buildings_v2/wall_tower_g_glass_v2", "", "", true, Color.WHITE
+			)
+			gf["walls"].append_array(g_core["walls"])
+		else:
+			gf = PixelMaterialFactory.make_floor_slice_metric(
+				bnode, Vector3.ZERO, Vector3(w_m, gf_h, d_m),
+				"res://assets/sprites/buildings_v2/wall_greybox_v2",
+				"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2",
+				"res://assets/sprites/buildings_v2/roof_greybox_v2" if num_floors == 1 else "res://assets/sprites/tiles_v2/tile_greybox_campus_v2",
+				true, f_tint, Color(0.92, 0.90, 0.86), r_tint if num_floors == 1 else Color(0.85, 0.85, 0.88), 0.45
+			)
 		elevs.append(0.0)
 		fmeshes[0] = gf["walls"] + gf["floors"]
 		fcaps[0] = gf["caps"]

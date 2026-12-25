@@ -13,6 +13,8 @@ const DEFAULT_MORNING_HOUR := 8.5
 
 var _player: PlayerController3D
 var _occlusion: BuildingOcclusionController
+var _npc_nodes: Array[Dictionary] = []
+var _npc_time: float = 0.0
 
 
 func _ready() -> void:
@@ -68,6 +70,13 @@ func _resize_integer_layout() -> void:
 
 
 func _process(delta: float) -> void:
+	_npc_time += delta
+	for entry in _npc_nodes:
+		var mi: MeshInstance3D = entry["mesh"]
+		if is_instance_valid(mi):
+			var base_y: float = entry["base_y"]
+			var phase: float = entry["phase"]
+			mi.position.y = base_y + sin(_npc_time * 2.4 + phase) * 0.018
 	if _player:
 		if _occlusion:
 			_occlusion.update_occlusion(_player.global_position, delta, false)
@@ -181,6 +190,7 @@ func _spawn_npc(pos: Vector3, char_base: String, facing: int, height_m: float, s
 	mat.set_shader_parameter("uv_offset", Vector2(0.0, float(facing) * 0.25))
 	mi.material_override = mat
 	world_root.add_child(mi)
+	_npc_nodes.append({"mesh": mi, "base_y": mi.position.y, "phase": pos.x * 0.37 + pos.z * 0.21})
 
 	var inter := Interactable3D.new()
 	inter.position = pos

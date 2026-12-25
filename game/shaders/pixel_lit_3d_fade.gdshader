@@ -73,7 +73,7 @@ void fragment() {
 		ao *= mix(1.0 - ground_ao_strength, 1.0, g_mask);
 	}
 
-	vec3 sky_bounce = mix(vec3(0.0074, 0.0108, 0.0260), vec3(0.0009, 0.0015, 0.0048), night_factor);
+	vec3 sky_bounce = mix(vec3(0.0092, 0.0132, 0.0305), vec3(0.0009, 0.0015, 0.0048), night_factor);
 	vec3 em = sky_bounce * (0.42 + 0.58 * col.rgb);
 
 	if (use_emissive_map) {
