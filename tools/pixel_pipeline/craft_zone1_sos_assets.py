@@ -309,56 +309,64 @@ class PixelCanvas:
 
 # ======================== 1. CALM PAINTERLY GROUND TILES (128x128 SEAMLESS) ========================
 def build_ground_tiles():
-    # A. 280 An Duong Vuong Sunlit Weathered Asphalt (rich painterly aggregate clusters, seams & leaf grit!)
+    # A. 280 An Duong Vuong Sunlit Weathered Asphalt (ZERO 1px salt-and-pepper shimmer, ZERO horizontal bands! Rich 2x2-3x2 painterly aggregate!)
     c = PixelCanvas(128, 128, default_rough=0.86)
-    n = fbm_2d(128, 128, base_cell=12, seed=101, seamless=True)
+    n = fbm_2d(128, 128, base_cell=10, seed=101, seamless=True)
     med = value_noise_2d(128, 128, 4, 4, seed=104, seamless=True)
-    fine = value_noise_2d(128, 128, 2, 2, seed=102, seamless=True)
-    grit = np.random.default_rng(103).uniform(-0.10, 0.10, (128, 128)).astype(np.float32)
-    field = np.clip(n * 0.36 + med * 0.30 + fine * 0.34 + grit, 0.0, 0.999)
-    c.fill_ramp_from_field(field, [P["as4"], P["as3"], P["as2"], P["as1"], P["as0"]], h_scale=0.26, h_base=0.52)
+    clst = value_noise_2d(128, 128, 2, 2, seed=102, seamless=True)
+    field = np.clip(n * 0.24 + med * 0.26 + clst * 0.50, 0.0, 0.999)
+    c.fill_ramp_from_field(field, [P["as4"], P["as3"], P["as2"], P["as1"], P["as0"]], h_scale=0.38, h_base=0.44)
     rng = np.random.default_rng(105)
-    for y in range(128):
-        if 18 <= (y % 64) <= 28:
-            for x in range(128):
-                if fine[y, x] > 0.48:
-                    c.px(x, y, P["as0"] if med[y, x] > 0.50 else P["as1"], h=0.68, rough=0.76)
-    cx_k, cy_k = 18, 24
-    for _ in range(56):
-        c.px(cx_k % 128, cy_k % 128, P["as4"], h=0.30, ao=0.74)
-        c.px((cx_k + 1) % 128, (cy_k + 1) % 128, P["as0"], h=0.70)
-        cx_k += int(rng.choice([1, 1, 2]))
-        cy_k += int(rng.choice([-1, 0, 1]))
-    for _ in range(180):
-        rx, ry = int(rng.integers(0, 128)), int(rng.integers(0, 128))
-        if rng.random() > 0.65:
-            c.px(rx, ry, P["bk0"], h=0.78)
-            c.px((rx + 1) % 128, ry, P["lf2"], h=0.76)
+    # Organic meandering diagonal asphalt cracks (2px clustered, zero horizontal scanlines!)
+    for sx_k, sy_k in [(14, 18), (74, 52)]:
+        cx_k, cy_k = sx_k, sy_k
+        for _ in range(44):
+            c.rect(cx_k % 128, cy_k % 128, 2, 1, P["as4"], h=0.30, ao=0.72)
+            c.rect((cx_k + 1) % 128, (cy_k + 1) % 128, 2, 1, P["as0"], h=0.72)
+            cx_k += int(rng.choice([1, 2]))
+            cy_k += int(rng.choice([0, 1, 1]))
+    # Painterly 2x2 / 3x2 sunlit stone aggregate clusters & fallen dry leaves w/ soft bevels (shimmer-free!)
+    for _ in range(420):
+        rx, ry = int(rng.integers(0, 125)), int(rng.integers(0, 125))
+        r = rng.random()
+        if r > 0.76:
+            c.rect(rx, ry, 2, 2, P["bk1"], h=0.82)
+            c.rect((rx + 2) % 128, ry, 2, 1, P["lf2"], h=0.76)
+        elif r > 0.38:
+            c.rect(rx, ry, 2, 2, P["as0"], h=0.78)
+            c.rect(rx, (ry + 2) % 128, 2, 1, P["as3"], h=0.42)
         else:
-            c.px(rx, ry, P["as4"], h=0.40)
-            c.px((rx + 1) % 128, ry, P["sw2"], h=0.72)
-    c.save_pack("tiles_v2/tile_adv_asphalt_v2", normal_strength=1.2, seamless=True)
+            c.rect(rx, ry, 2, 2, P["as4"], h=0.32, ao=0.78)
+    c.save_pack("tiles_v2/tile_adv_asphalt_v2", normal_strength=1.42, seamless=True)
 
-    # B. Campus Internal Driveway Stone-Tarmac (warm weathered stone-brown-slate w/ rich organic clusters!)
+    # B. Campus Internal Driveway Stone-Tarmac (ZERO horizontal y%16 stripes! Rich Sea of Stars 2x2-4x3 clustered pavers!)
     c = PixelCanvas(128, 128, default_rough=0.84)
     n = fbm_2d(128, 128, base_cell=10, seed=201, seamless=True)
     med = value_noise_2d(128, 128, 4, 4, seed=204, seamless=True)
-    fine = value_noise_2d(128, 128, 2, 2, seed=202, seamless=True)
-    grit = np.random.default_rng(203).uniform(-0.11, 0.11, (128, 128)).astype(np.float32)
-    ramp_drive = [hex_rgba("#5A586B"), hex_rgba("#6E6B7A"), hex_rgba("#827D86"), hex_rgba("#979092"), hex_rgba("#ABA19B")]
-    c.fill_ramp_from_field(np.clip(n * 0.35 + med * 0.31 + fine * 0.34 + grit, 0.0, 0.999), ramp_drive, h_scale=0.28, h_base=0.52)
+    clst = value_noise_2d(128, 128, 2, 2, seed=202, seamless=True)
+    ramp_drive = [hex_rgba("#4E4C62"), hex_rgba("#666377"), hex_rgba("#827D87"), hex_rgba("#9D9592"), hex_rgba("#B6AA9D")]
+    c.fill_ramp_from_field(np.clip(n * 0.20 + med * 0.24 + clst * 0.56, 0.0, 0.999), ramp_drive, h_scale=0.42, h_base=0.42)
     rng = np.random.default_rng(209)
-    for y in range(0, 128, 16):
-        for x in range(128):
-            if fine[y, x] > 0.25:
-                c.px(x, y, hex_rgba("#4E4E60"), h=0.38, ao=0.76)
-                c.px(x, (y + 1) % 128, hex_rgba("#B4A9A0"), h=0.78)
-    for _ in range(175):
-        rx, ry = int(rng.integers(0, 128)), int(rng.integers(0, 128))
-        lc = P["gd1"] if rng.random() > 0.48 else P["lf2"]
-        c.px(rx, ry, lc, h=0.80)
-        c.px((rx + 1) % 128, ry, P["bk1"], h=0.74)
-    c.save_pack("tiles_v2/tile_campus_drive_v2", normal_strength=1.3, seamless=True)
+    # Organic weathered paving patches (calm mid-tone 4x3 stone/tarmac clusters + soft leaves!)
+    for _ in range(155):
+        rx, ry = int(rng.integers(0, 122)), int(rng.integers(0, 122))
+        pw, ph = int(rng.integers(3, 6)), int(rng.integers(2, 5))
+        col = ramp_drive[3] if rng.random() > 0.48 else ramp_drive[1]
+        c.rect(rx, ry, pw, ph, col, h=0.70 if col == ramp_drive[3] else 0.40)
+        c.rect(rx, ry, pw, 1, ramp_drive[4], h=0.78)
+        c.rect(rx, (ry + ph) % 128, pw, 1, ramp_drive[0], h=0.36)
+    for _ in range(320):
+        rx, ry = int(rng.integers(0, 125)), int(rng.integers(0, 125))
+        r = rng.random()
+        if r > 0.84:
+            lc = P["gd2"] if rng.random() > 0.5 else P["lf2"]
+            c.rect(rx, ry, 2, 2, lc, h=0.80)
+        elif r > 0.42:
+            c.rect(rx, ry, 2, 2, ramp_drive[3], h=0.72)
+            c.rect(rx, (ry + 2) % 128, 2, 1, ramp_drive[2], h=0.48)
+        else:
+            c.rect(rx, ry, 2, 2, ramp_drive[1], h=0.40, ao=0.84)
+    c.save_pack("tiles_v2/tile_campus_drive_v2", normal_strength=1.32, seamless=True)
 
     # B2. HCMUE Sunlit Patterned Courtyard Plaza Flagstones (128x128 seamless — warm ochre stone + rich terracotta diamond inlay!)
     c = PixelCanvas(128, 128, default_rough=0.80)
@@ -388,31 +396,28 @@ def build_ground_tiles():
         c.px((rx + 1) % 128, ry, P["lf3"], h=0.80)
     c.save_pack("tiles_v2/tile_courtyard_plaza_v2", normal_strength=1.45, seamless=True)
 
-    # C. 280 ADV Sidewalk 40x40cm Terrazzo Tiles (120x88 -> exact 8x8 real 40x40cm tiles at 15x11px each!)
+    # C. 280 ADV Sidewalk 40x40cm Terrazzo Tiles (120x88 -> rich 2x2 terrazzo stone clusters + soft chamfered joints!)
     c = PixelCanvas(120, 88, default_rough=0.80)
     n = fbm_2d(88, 120, base_cell=12, seed=301, seamless=True)
     fine = value_noise_2d(88, 120, 2, 2, seed=302, seamless=True)
-    tile_var = np.random.default_rng(305).uniform(-0.18, 0.18, (8, 8))
+    tile_var = np.random.default_rng(305).uniform(-0.22, 0.22, (8, 8))
     sw_ramp = [P["sw3"], P["sw2"], P["sw1"], P["sw0"]]
     for y in range(88):
         ty, py = divmod(y, 11)
         for x in range(120):
             tx, px_i = divmod(x, 15)
-            if py == 0 or px_i == 0:
-                c.px(x, y, P["sw4"] if (py == 0 and px_i == 0) else P["sw3"], h=0.38, ao=0.82)
-            elif py == 1 or px_i == 1:
-                v = np.clip(n[y, x] * 0.45 + fine[y, x] * 0.35 + tile_var[ty, tx] + 0.28, 0.0, 0.999)
-                c.px(x, y, sw_ramp[min(3, int(v * 4))], h=0.82)
-            elif py == 10 or px_i == 14:
-                c.px(x, y, P["sw2"], h=0.62)
+            if (py == 0 and x % 4 != 0) or (px_i == 0 and y % 3 != 0):
+                c.px(x, y, P["sw3"], h=0.46, ao=0.84)
+            elif py == 1 and px_i > 0 and px_i < 14 and (x % 2 == 0):
+                c.px(x, y, P["sw0"], h=0.88)
             else:
-                v = np.clip(n[y, x] * 0.40 + fine[y, x] * 0.38 + tile_var[ty, tx] + 0.14, 0.0, 0.999)
-                c.px(x, y, sw_ramp[min(3, int(v * 4))], h=0.72)
+                v = np.clip(n[y, x] * 0.34 + fine[y, x] * 0.48 + tile_var[ty, tx] + 0.14, 0.0, 0.999)
+                c.px(x, y, sw_ramp[min(3, int(v * 4))], h=0.74)
     rng = np.random.default_rng(309)
-    for _ in range(36):
-        lx, ly = int(rng.integers(2, 118)), int(rng.integers(2, 86))
-        c.px(lx, ly, P["lf2"] if rng.random() > 0.45 else P["bk1"], h=0.82)
-        c.px(lx + 1, ly, P["lf3"] if rng.random() > 0.45 else P["bk2"], h=0.78)
+    for _ in range(96):
+        lx, ly = int(rng.integers(2, 116)), int(rng.integers(2, 84))
+        col = P["lf2"] if rng.random() > 0.65 else (P["sw0"] if rng.random() > 0.45 else P["sw3"])
+        c.rect(lx, ly, 2, 2, col, h=0.80)
     c.save_pack("tiles_v2/tile_adv_sidewalk_v2", normal_strength=1.25, seamless=True)
 
     # D. Lush Sea of Stars Tropical Lawn Grass (128x128 seamless hand-clustered blade tufts!)
@@ -553,17 +558,15 @@ def build_architecture():
     c.rect(108, 22, 2, 74, P["tc3"], h=0.82)
     c.save_pack("buildings_v2/wall_block_a_terracotta_v2", normal_strength=1.8, seamless=True)
 
-    # B. Block A Upper Neoclassical White Story Bay (128x96 = 3.33m x 3.54m exact! Chunky weathered stucco & ashlar relief!)
+    # B. Block A Upper Neoclassical White Story Bay (128x96 -> rich 2x2 stucco/stone clusters, ZERO 1px noise!)
     c = PixelCanvas(128, 96, default_rough=0.84)
-    pl = fbm_2d(96, 128, base_cell=8, seed=710, seamless=True)
+    pl = fbm_2d(96, 128, base_cell=10, seed=710, seamless=True)
     pl_fine = value_noise_2d(96, 128, 2, 2, seed=711, seamless=True)
-    st_grit = np.random.default_rng(712).uniform(-0.10, 0.10, (96, 128)).astype(np.float32)
-    c.fill_ramp_from_field(np.clip(pl * 0.38 + pl_fine * 0.42 + st_grit + 0.15, 0.0, 0.999), [P["cr3"], P["cr2"], P["cr1"], P["cr0"]], h_scale=0.22, h_base=0.80)
-    # Subtle ashlar courses across upper classical stucco
-    for ay in range(12, 96, 12):
-        for ax in range(128):
-            if pl_fine[ay, ax] > 0.35:
-                c.px(ax, ay, P["cr3"], h=0.72, ao=0.88)
+    c.fill_ramp_from_field(np.clip(pl * 0.28 + pl_fine * 0.64 + 0.04, 0.0, 0.999), [P["cr4"], P["cr3"], P["cr2"], P["cr1"], P["cr0"]], h_scale=0.34, h_base=0.72)
+    rng_ba = np.random.default_rng(712)
+    for _ in range(120):
+        rx, ry = int(rng_ba.integers(0, 125)), int(rng_ba.integers(0, 93))
+        c.rect(rx, ry, 3, 2, P["cr0"] if rng_ba.random() > 0.48 else P["cr3"], h=0.84)
     # Band 1: Horizontal floor cornice molding + shadow underneath (y=0..12)
     c.rect(0, 0, 128, 3, P["cr0"], h=1.18)
     c.rect(0, 3, 128, 4, P["cr2"], h=1.05)
@@ -626,20 +629,19 @@ def build_architecture():
     c.rect(36, 36, 56, 24, P["gl2"], h=0.45, emissive=(215, 168, 96))
     c.save_pack("buildings_v2/wall_block_a_glass_stair_v2", normal_strength=1.4, seamless=True)
 
-    # D. Block A Central Portico Backing Wall w/ Chunky Ashlar Courses & Deep Arched Glass Portals (922x476 -> EXACT 1:1 0-mixel for 24.0m x 17.55m!)
+    # D. Block A Central Portico Backing Wall w/ Chunky Ashlar Courses & Deep Arched Glass Portals (922x476 -> shimmer-free 2x2 stone clusters!)
     W_P, H_P = 922, 476
     c = PixelCanvas(W_P, H_P, default_rough=0.82)
     pl = fbm_2d(H_P, W_P, base_cell=10, seed=720, seamless=False)
     fine = value_noise_2d(H_P, W_P, 2, 2, seed=721, seamless=False)
-    st_grit = np.random.default_rng(722).uniform(-0.12, 0.12, (H_P, W_P)).astype(np.float32)
     for y in range(H_P):
-        row = y // 14
-        by = y % 14
+        row = y // 16
+        by = y % 16
         for x in range(W_P):
-            bx = (x + (row % 2) * 16) % 32
-            v = np.clip(pl[y, x] * 0.36 + fine[y, x] * 0.42 + st_grit[y, x] + ((row * 13 + x // 32 * 7) % 5) * 0.05, 0.0, 0.999)
+            bx = (x + (row % 2) * 18) % 36
+            v = np.clip(pl[y, x] * 0.26 + fine[y, x] * 0.62 + ((row * 13 + x // 36 * 7) % 5) * 0.05, 0.0, 0.999)
             if by == 0 or bx == 0:
-                c.px(x, y, P["cr4"], h=0.58, ao=0.72)
+                c.px(x, y, P["cr4"], h=0.58, ao=0.74)
             elif by == 1 or bx == 1:
                 c.px(x, y, P["cr0"], h=0.95)
             else:
@@ -674,7 +676,13 @@ def build_architecture():
                     c.px(x, y, P["cr4"] if x < cx_a else P["cr0"], h=1.04)
                 else:
                     diag = (x - ax) * 0.75 + (y - ay) * 1.15
-                    gcol = P["gl1"] if (38 <= diag % 110 <= 56) else (P["gl4"] if y < ay + rad + 28 else P["gl3"])
+                    gv = fine[y, x]
+                    if 38 <= diag % 110 <= 56:
+                        gcol = P["gl0"] if gv > 0.58 else P["gl1"]
+                    elif y < ay + rad + 28:
+                        gcol = P["gl4"] if gv < 0.52 else P["gl3"]
+                    else:
+                        gcol = P["gl2"] if gv > 0.64 else (P["gl3"] if gv > 0.30 else P["gl4"])
                     em = (240, 182, 88) if (y > ay + rad + 22) else (195, 142, 74)
                     c.px(x, y, gcol, h=0.24, rough=0.20, wet=0.78, emissive=em)
         for mx in range(ax + 34, ax + aw - 18, 34):
@@ -684,30 +692,29 @@ def build_architecture():
             c.rect(ax + 9, my, aw - 18, 4, P["sl4"], h=0.58)
     c.save_pack("buildings_v2/wall_block_a_portico_v2", normal_strength=1.8, seamless=False)
 
-    # E. Neoclassical Deeply-Fluted Stone Column Texture (64x128 — chunky vertical fluting + drum joints + stone grain!)
+    # E. Neoclassical Deeply-Fluted Stone Column Texture (64x128 — shimmer-free vertical fluting + 2x2 travertine clusters!)
     c = PixelCanvas(64, 128, default_rough=0.78)
-    pl = fbm_2d(128, 64, base_cell=4, seed=725, seamless=True)
-    col_grit = np.random.default_rng(726).uniform(-0.12, 0.12, (128, 64)).astype(np.float32)
+    pl = fbm_2d(128, 64, base_cell=6, seed=725, seamless=True)
+    pl2 = value_noise_2d(128, 64, 2, 2, seed=726, seamless=True)
     for y in range(128):
-        drum_seam = (y % 16 == 0)
+        drum_seam = (y % 18 == 0)
         for x in range(64):
-            flute = math.sin(x / 64.0 * math.pi * 16.0)
+            flute = math.sin(x / 64.0 * math.pi * 12.0)
             if drum_seam:
-                c.px(x, y, P["cr4"], h=0.52, ao=0.72)
-            elif (y % 16) == 1:
+                c.px(x, y, P["cr4"], h=0.54, ao=0.74)
+            elif (y % 18) == 1:
                 c.px(x, y, P["cr0"], h=0.98)
             else:
-                v = np.clip(0.48 + flute * 0.38 + (pl[y, x] - 0.5) * 0.28 + col_grit[y, x], 0.0, 0.999)
+                v = np.clip(0.50 + flute * 0.32 + (pl[y, x] - 0.5) * 0.18 + (pl2[y, x] - 0.5) * 0.34, 0.0, 0.999)
                 col = [P["cr4"], P["cr3"], P["cr2"], P["cr1"], P["cr0"]][min(4, int(v * 5))]
-                c.px(x, y, col, h=0.72 + flute * 0.30)
-    c.rect(0, 0, 64, 7, P["cr0"], h=1.25)
-    c.rect(0, 7, 64, 4, P["cr3"], h=1.02)
-    c.rect(0, 118, 64, 10, P["cr3"], h=1.12)
+                c.px(x, y, col, h=0.72 + flute * 0.28)
+    # Seamless classical fluted shaft (zero repeated mid-shaft collar seam when split across floors!)
     c.save_pack("buildings_v2/wall_block_a_column_v2", normal_strength=1.8, seamless=True)
 
-    # F. Beaux-Arts Dark Slate Mansard Roof w/ Standing Ribs & White Dormers (128x128)
+    # F. Beaux-Arts Dark Slate Mansard Roof w/ Standing Ribs, 2x2 Shingle Variation & White Dormers (128x128)
     c = PixelCanvas(128, 128, default_rough=0.76)
-    n = fbm_2d(128, 128, base_cell=12, seed=730, seamless=True)
+    n = fbm_2d(128, 128, base_cell=10, seed=730, seamless=True)
+    sh_f = value_noise_2d(128, 128, 2, 2, seed=731, seamless=True)
     for y in range(128):
         shingle_row = (y % 10 == 0)
         for x in range(128):
@@ -721,7 +728,7 @@ def build_architecture():
             elif shingle_row:
                 c.px(x, y, P["sl4"], h=0.62)
             else:
-                v = np.clip(n[y, x] * 0.75 + 0.12, 0.0, 0.999)
+                v = np.clip(n[y, x] * 0.45 + sh_f[y, x] * 0.48 + 0.05, 0.0, 0.999)
                 c.px(x, y, [P["sl4"], P["sl3"], P["sl2"], P["sl1"]][min(3, int(v * 4))], h=0.76)
     # Sunlit pale coping line along top edge
     c.rect(0, 0, 128, 4, P["cr2"], h=1.18)
@@ -762,17 +769,16 @@ def build_architecture():
         c.rect(0, gy + 4, 128, 1, P["sl1"], h=1.08)
     c.save_pack("buildings_v2/canopy_glass_curved_v2", normal_strength=1.5, seamless=True)
 
-    # H. Block A Grand Central Stairs w/ EXACTLY 4 Painterly Terracotta-Crimson Runners (652x238 -> EXACT 0-mixel 17.0m x 8.75m!)
+    # H. Block A Grand Central Stairs w/ EXACTLY 4 Painterly Terracotta-Crimson Runners (652x238 -> shimmer-free 2x2 stone clusters!)
     c = PixelCanvas(652, 238, default_rough=0.78)
-    n = fbm_2d(238, 652, base_cell=10, seed=740, seamless=False)
+    n = fbm_2d(238, 652, base_cell=12, seed=740, seamless=False)
     fine = value_noise_2d(238, 652, 2, 2, seed=741, seamless=False)
-    grit = np.random.default_rng(742).uniform(-0.14, 0.14, (238, 652)).astype(np.float32)
     stripes = [(62, 134), (206, 278), (374, 446), (518, 590)]
     for y in range(238):
         in_landing = (112 <= y < 126)
-        step_idx = y // 11
-        step_row = (y % 11) if not in_landing else (y - 112)
-        is_riser = (not in_landing) and (step_row >= 8)
+        step_idx = y // 12
+        step_row = (y % 12) if not in_landing else (y - 112)
+        is_riser = (not in_landing) and (step_row >= 9)
         is_nosing = (not in_landing) and (step_row == 0)
         for x in range(652):
             in_red = False
@@ -783,28 +789,28 @@ def build_architecture():
                     if x < s0 + 4 or x >= s1 - 4:
                         in_trim = True
                     break
-            nv = np.clip(n[y, x] * 0.40 + fine[y, x] * 0.42 + grit[y, x] + 0.08, 0.0, 0.999)
-            stone_joint = (not in_red) and (((x + (step_idx % 2) * 14) % 28) == 0)
+            nv = np.clip(n[y, x] * 0.28 + fine[y, x] * 0.64 + 0.04, 0.0, 0.999)
+            stone_joint = (not in_red) and (((x + (step_idx % 2) * 16) % 32) in (0, 1))
             if in_trim:
                 col = P["gd3"] if is_riser else (P["gd0"] if is_nosing else (P["gd1"] if nv > 0.45 else P["gd2"]))
             elif in_red:
-                weave = ((x + y * 2) % 4 == 0)
+                weave = (((x // 2) + (y // 2)) % 4 == 0)
                 if is_riser:
-                    col = P["tc4"] if weave else P["tc3"]
+                    col = P["tc3"] if not weave else P["tc4"]
                 elif is_nosing:
                     col = P["rd0"] if nv > 0.35 else P["rd1"]
                 else:
-                    col = P["rd0"] if (nv > 0.72) else (P["rd1"] if (nv > 0.38 or weave) else P["rd2"])
+                    col = P["rd0"] if (nv > 0.68 or weave) else (P["rd1"] if nv > 0.34 else P["rd2"])
             else:
                 if stone_joint:
                     col = P["cr4"] if is_riser else P["sw3"]
                 elif is_riser:
-                    col = P["cr4"] if nv < 0.35 else (P["cr3"] if nv < 0.70 else P["sw3"])
+                    col = P["cr3"] if nv > 0.40 else P["cr4"]
                 elif is_nosing:
-                    col = P["cr0"] if nv > 0.30 else P["sw0"]
+                    col = P["cr0"]
                 else:
                     col = [P["sw3"], P["sw2"], P["sw1"], P["sw0"], P["cr0"]][min(4, int(nv * 5))]
-            c.px(x, y, col, h=0.52 if is_riser else (1.04 if is_nosing else 0.88), ao=0.78 if is_riser else 1.0)
+            c.px(x, y, col, h=0.56 if is_riser else (1.02 if is_nosing else 0.88), ao=0.82 if is_riser else 1.0)
     # Wide flanking stone balustrades w/ carved ashlar joints + brushed stainless handrails
     for bx in (0, 634):
         c.rect(bx, 0, 18, 238, P["cr1"], h=1.22)

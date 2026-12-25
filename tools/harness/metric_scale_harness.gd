@@ -123,11 +123,17 @@ func _run_all_checks() -> Dictionary:
 
 		var exp_size := float(cam_spec.get("ortho_size_m", 9.375))
 		var tol_size := float(cam_spec.get("ortho_size_tol_m", 0.05))
-		_add_check(checks, "camera_ortho_size", absf(cam.size - exp_size) <= tol_size,
-			snappedf(cam.size, 0.001), exp_size,
-			"Ortho size locks 38.4 px/m X so 1.70m student = 46px (Sea of Stars adult scale)")
+		# Account for +1px subpixel border padding (642x362 SubViewport -> active 360px ortho size)
+		var vp_h := native_h
+		var cam_vp := cam.get_viewport()
+		if cam_vp and cam_vp.get_visible_rect().size.y > 0.0:
+			vp_h = cam_vp.get_visible_rect().size.y
+		var active_ortho_size := cam.size * (native_h / vp_h)
+		_add_check(checks, "camera_ortho_size", absf(active_ortho_size - exp_size) <= tol_size,
+			snappedf(active_ortho_size, 0.001), exp_size,
+			"Active 360px ortho size locks 38.4 px/m X so 1.70m student = 46px (raw padded=%.4f on %.0fpx)" % [cam.size, vp_h])
 
-		px_per_m_x = native_h / maxf(0.001, cam.size)
+		px_per_m_x = vp_h / maxf(0.001, cam.size)
 		px_per_m_yz = px_per_m_x * cos(deg_to_rad(absf(pitch)))
 
 	# ---- 2. PLAYER 1:1 HEIGHT (1.70m -> 46px) & TRAVEL SPEED (1.40 / 3.40 m/s) ----

@@ -44,10 +44,10 @@ func _configure_environment() -> void:
 	if _sun:
 		_sun.shadow_enabled = true
 		_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-		_sun.directional_shadow_max_distance = 110.0
-		_sun.shadow_bias = 0.03
-		_sun.shadow_normal_bias = 0.85
-		_sun.shadow_blur = 0.75
+		_sun.directional_shadow_max_distance = 82.0
+		_sun.shadow_bias = 0.06
+		_sun.shadow_normal_bias = 1.25
+		_sun.shadow_blur = 0.65
 	if _env and _env.environment:
 		var e := _env.environment
 		e.background_mode = Environment.BG_COLOR

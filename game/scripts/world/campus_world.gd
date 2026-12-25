@@ -14,16 +14,22 @@ extends Node
 @onready var ui_blit: TextureRect = $UIBlitRect
 
 var _player: PlayerController3D
+var _occlusion: BuildingOcclusionController
 
 
 func _ready() -> void:
 	RenderingServer.global_shader_parameter_set("pixel_debug_mode", 0)
 	_setup_screen_blits()
 
+	_occlusion = BuildingOcclusionController.new()
+	_occlusion.name = "BuildingOcclusionController"
+	add_child(_occlusion)
+
 	# Build 1:1 full 3.06 ha campus greybox (Zones 2-6) + 100% Sea of Stars Zone 1 Starting Map!
-	CampusGreyboxBuilder.build_full_campus_greybox(world_root)
-	Zone1ArtBuilder.build_zone1(world_root)
+	CampusGreyboxBuilder.build_full_campus_greybox(world_root, _occlusion)
+	Zone1ArtBuilder.build_zone1(world_root, _occlusion)
 	_spawn_player_and_npcs()
+	_occlusion.update_occlusion(_player.global_position)
 
 	# Ensure default crisp Saigon morning lighting (08:30) applies to all newly added night lamps
 	GameState.set_time_hour(8.5)
@@ -53,12 +59,18 @@ func _resize_integer_layout() -> void:
 	var target_sz := Vector2(640 * scale_i, 360 * scale_i)
 	var top_left := ((win - target_sz) * 0.5).floor()
 	for rect in [world_blit, ui_blit]:
+		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		rect.stretch_mode = TextureRect.STRETCH_SCALE
 		rect.position = top_left
 		rect.size = target_sz
+	if camera_rig and camera_rig.has_method("set_blit_scale"):
+		camera_rig.set_blit_scale(scale_i)
 
 
 func _process(_delta: float) -> void:
 	if _player:
+		if _occlusion:
+			_occlusion.update_occlusion(_player.global_position)
 		hud.update_metric_overlay(_player, _zone_label_for_pos(_player.global_position))
 
 

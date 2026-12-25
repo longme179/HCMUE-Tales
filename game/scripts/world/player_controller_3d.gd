@@ -28,6 +28,8 @@ var _anim_frame: int = 0
 var _step_sfx_cd: float = 0.0
 var _sprite_mat: ShaderMaterial
 var _sprite_node: MeshInstance3D
+var _silhouette_mat: ShaderMaterial
+var _silhouette_node: MeshInstance3D
 var _interact_area: Area3D
 var _prev_xz: Vector2 = Vector2.ZERO
 
@@ -61,6 +63,22 @@ func _ready() -> void:
 	_sprite_mat = PixelMaterialFactory.make_material(char_base, Vector2(0.25, 0.25), 0.0, 1.5, false, 4.25, true, 0.0, Color.WHITE)
 	_sprite_node.material_override = _sprite_mat
 	add_child(_sprite_node)
+
+	# Clean behind-wall pixel silhouette overlay (ONLY visible when occluded behind a Floor-0 wall/tree!)
+	var sil_shader := load("res://shaders/player_occluded_silhouette.gdshader") as Shader
+	if sil_shader:
+		_silhouette_node = MeshInstance3D.new()
+		_silhouette_node.mesh = q
+		_silhouette_node.position = _sprite_node.position
+		_silhouette_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_silhouette_mat = ShaderMaterial.new()
+		_silhouette_mat.shader = sil_shader
+		var player_albedo := PixelMaterialFactory.load_tex_nearest(char_base + "_albedo.png")
+		if player_albedo:
+			_silhouette_mat.set_shader_parameter("albedo_tex", player_albedo)
+		_silhouette_mat.set_shader_parameter("uv_scale", Vector2(0.25, 0.25))
+		_silhouette_node.material_override = _silhouette_mat
+		add_child(_silhouette_node)
 
 	# Forward interaction detector (1.35m reach — natural real-world arm/conversation distance)
 	_interact_area = Area3D.new()
@@ -192,5 +210,8 @@ func _find_nearest_interactable() -> Interactable3D:
 
 
 func _update_sprite_uv() -> void:
+	var uv_off := Vector2(float(_anim_frame) * 0.25, float(_facing) * 0.25)
 	if _sprite_mat:
-		_sprite_mat.set_shader_parameter("uv_offset", Vector2(float(_anim_frame) * 0.25, float(_facing) * 0.25))
+		_sprite_mat.set_shader_parameter("uv_offset", uv_off)
+	if _silhouette_mat:
+		_silhouette_mat.set_shader_parameter("uv_offset", uv_off)

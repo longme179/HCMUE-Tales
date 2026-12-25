@@ -24,7 +24,7 @@ glow_hdr_threshold = 1.38
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blit"]
 shader = ExtResource("5")
 shader_parameter/subpixel_offset = Vector2(0, 0)
-shader_parameter/source_size = Vector2(642, 362)
+shader_parameter/viewport_size = Vector2(642, 362)
 shader_parameter/grade_tint = Vector3(1, 1, 1)
 shader_parameter/godray_strength = 0.05
 
@@ -90,6 +90,7 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_blit")
 offset_right = 640.0
 offset_bottom = 360.0
+expand_mode = 1
 stretch_mode = 0
 
 [node name="UIBlitRect" type="TextureRect" parent="."]
@@ -97,4 +98,5 @@ texture_filter = 1
 material = SubResource("CanvasItemMaterial_ui")
 offset_right = 640.0
 offset_bottom = 360.0
+expand_mode = 1
 stretch_mode = 0

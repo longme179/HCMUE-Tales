@@ -232,7 +232,8 @@ static func make_column_metric(
 	height_m: float,
 	tex_base_path: String,
 	cutaway: bool = true,
-	cutaway_min_y: float = 4.25
+	cutaway_min_y: float = 4.25,
+	clean_cut_cap: bool = false
 ) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var cyl := CylinderMesh.new()
@@ -241,13 +242,96 @@ static func make_column_metric(
 	cyl.height = height_m
 	cyl.radial_segments = 12
 	cyl.rings = 1
+	if clean_cut_cap:
+		cyl.cap_top = false
 	mi.mesh = cyl
 	mi.position = base_pos + Vector3(0.0, height_m * 0.5, 0.0)
 	var tex_sz := get_albedo_size(tex_base_path)
 	var uv_s := Vector2((2.0 * PI * radius_m * PX_PER_M_X) / tex_sz.x, (height_m * PX_PER_M_YZ) / tex_sz.y)
 	mi.material_override = make_material(tex_base_path, uv_s, 0.0, 1.0, cutaway, cutaway_min_y, false, 0.35, Color.WHITE)
 	parent.add_child(mi)
+	if clean_cut_cap:
+		var cap := MeshInstance3D.new()
+		var cc := CylinderMesh.new()
+		cc.top_radius = radius_m * 0.94
+		cc.bottom_radius = radius_m * 0.94
+		cc.height = 0.03
+		cc.radial_segments = 12
+		cap.mesh = cc
+		cap.position = Vector3(0.0, height_m * 0.5 - 0.015, 0.0)
+		cap.material_override = make_material(
+			"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2", Vector2(0.5, 0.5),
+			0.0, 1.0, false, 4.25, false, 0.0, Color(0.96, 0.93, 0.86)
+		)
+		mi.add_child(cap)
 	return mi
+
+
+## Exact 0-Mixel 3D Floor Slice returning separated { "walls": [...], "floor": [...], "cap": [...] }
+## so BuildingOcclusionController can cleanly hide upper floors & ceiling caps while keeping
+## ONLY the player's current floor slab + perimeter walls 100% visible!
+static func make_floor_slice_metric(
+	parent: Node3D,
+	center_base_pos: Vector3,
+	size_xyz: Vector3,
+	wall_tex: String,
+	floor_tex: String,
+	cap_tex: String,
+	add_collider: bool = false,
+	wall_tint: Color = Color.WHITE,
+	floor_tint: Color = Color.WHITE,
+	cap_tint: Color = Color.WHITE,
+	ground_ao_h: float = 0.0,
+	back_side_wall_tex: String = ""
+) -> Dictionary:
+	var root: Node3D = StaticBody3D.new() if add_collider else Node3D.new()
+	root.position = center_base_pos
+	parent.add_child(root)
+
+	var walls: Array = []
+	var floors: Array = []
+	var caps: Array = []
+	var side_tex := back_side_wall_tex if back_side_wall_tex != "" else wall_tex
+
+	# Front (+Z) & Back (-Z) walls
+	walls.append(make_wall_quad_metric(root, Vector3(0.0, 0.0, size_xyz.z * 0.5), size_xyz.x, size_xyz.y, wall_tex, false, 4.25, ground_ao_h, wall_tint, true))
+	var back := make_wall_quad_metric(root, Vector3(0.0, 0.0, -size_xyz.z * 0.5), size_xyz.x, size_xyz.y, side_tex, false, 4.25, ground_ao_h, wall_tint, true)
+	back.rotation_degrees = Vector3(0.0, 180.0, 0.0)
+	walls.append(back)
+
+	# Side (+X, -X) walls
+	var ftex_sz := get_albedo_size(side_tex)
+	var side_uv := Vector2((size_xyz.z * PX_PER_M_X) / ftex_sz.x, (size_xyz.y * PX_PER_M_YZ) / ftex_sz.y)
+	var side_mat := make_material(side_tex, side_uv, 0.0, 1.8, false, 4.25, false, ground_ao_h, wall_tint)
+	var qs := QuadMesh.new()
+	qs.size = Vector2(size_xyz.z, size_xyz.y)
+	for sdir in [-1.0, 1.0]:
+		var sw := MeshInstance3D.new()
+		sw.mesh = qs
+		sw.position = Vector3(sdir * size_xyz.x * 0.5, size_xyz.y * 0.5, 0.0)
+		sw.rotation_degrees = Vector3(0.0, 90.0 * sdir, 0.0)
+		sw.material_override = side_mat
+		root.add_child(sw)
+		walls.append(sw)
+
+	# Interior floor slab at base of this floor (+0.08m above ground for Floor 0 to avoid ground Z-fighting!)
+	if floor_tex != "":
+		var fl_y := 0.08 if center_base_pos.y < 0.1 else 0.03
+		floors.append(make_ground_patch_metric(root, Vector3(0.0, fl_y, 0.0), Vector2(size_xyz.x - 0.1, size_xyz.z - 0.1), floor_tex, floor_tint, false))
+
+	# Top ceiling/roof cap of this floor
+	if cap_tex != "":
+		caps.append(make_ground_patch_metric(root, Vector3(0.0, size_xyz.y, 0.0), Vector2(size_xyz.x, size_xyz.z), cap_tex, cap_tint, true))
+
+	if add_collider and root is StaticBody3D:
+		var cs := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = size_xyz
+		cs.shape = box
+		cs.position = Vector3(0.0, size_xyz.y * 0.5, 0.0)
+		root.add_child(cs)
+
+	return {"root": root, "walls": walls, "floors": floors, "caps": caps}
 
 
 static func make_puddle(parent: Node3D, pos: Vector3, size_xz: Vector2, is_puddle: bool = true) -> MeshInstance3D:
@@ -255,7 +339,7 @@ static func make_puddle(parent: Node3D, pos: Vector3, size_xz: Vector2, is_puddl
 	var plane := PlaneMesh.new()
 	plane.size = size_xz
 	mi.mesh = plane
-	mi.position = pos + Vector3(0.0, 0.015, 0.0)
+	mi.position = pos
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mat := ShaderMaterial.new()
 	mat.shader = get_puddle_shader()
