@@ -1,15 +1,4 @@
 {
-  "falling_leaves": {
-    "name": "falling_leaves",
-    "path": "res://assets/sprites/vfx/vfx_falling_leaves_albedo.png",
-    "cols": 6,
-    "rows": 4,
-    "frame_count": 24,
-    "frame_w": 240,
-    "frame_h": 140,
-    "fps": 10.0,
-    "loop": true
-  },
   "butterfly": {
     "name": "butterfly",
     "path": "res://assets/sprites/vfx/vfx_butterfly_albedo.png",

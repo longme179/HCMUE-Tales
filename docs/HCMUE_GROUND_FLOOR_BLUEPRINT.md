@@ -1,17 +1,19 @@
-# HCMUE Ground-Floor Open-Colonnade Blueprint (Video-Verified)
+# HCMUE Block A Multi-Floor & Ground-Floor Blueprint (Video-Verified)
 
-Compiled from 64 real campus-tour frames across `WqfUUnlGxAI`, `qePbhxra820`, `7MIoOTSc2co`, `I8OjBK4cL14`, and `baCaKfIenMY` (2020–2026). Used as the architectural source of truth for Phase 2 open ground-floor reconstruction.
+Compiled from 260+ real campus frames across `tvWKl2nhc9E` (official intro), `01KTpHu2I0Q`, `YUBE0_fpiCM`, `WqfUUnlGxAI`, `qePbhxra820`, `7MIoOTSc2co`, `I8OjBK4cL14`, and `baCaKfIenMY` (2020–2026). Used as the architectural source of truth for Block A multi-floor and campus ground-floor reconstruction.
 
-## 1. Block A Ground Floor (Zone 1 — Primary Focus)
-- **Structure:** Open walkable covered colonnade / pilotis along the outer bays, supported by **two parallel rows of massive square cream-painted concrete pillars** (`cột vuông`, flush to the floor, smooth plaster — not terracotta split-brick).
-- **Ceiling:** Exposed longitudinal and transverse cream-painted concrete beam grid with suspended linear white LED tube fixtures (`Wqf 15:18`, `qe 01:22`).
-- **Front Portico:** 6 tall smooth white cylindrical columns (`Wqf 01:35`) above the grand approach, with horizontal gold-lettered entablature and arched upper windows behind.
-- **Central Main Lobby (`Wqf 02:05`, `qe 02:08`):** Wide aluminum-and-glass double entry doors with red entry mats, circular recessed gypsum tray ceiling, dark-wood paneled double interior doors, stainless-steel waiting benches, and **glossy beige marble tiles with a large circular compass/starburst medallion inlay**.
-- **Recessed Ground-Floor Venues Behind Pillars:**
-  - `CỬA HÀNG TIỆN LỢI` convenience store + snack counter + bank of grey metal student lockers (`Wqf 15:00`).
-  - `TRUNG TÂM TIN HỌC - ĐẠI HỌC SƯ PHẠM TP.HCM` glazed storefront + concrete ramp with double stainless-steel handrails (`qe 01:22`).
-  - `AGRIBANK` red fascia booth + 3-seat chrome benches + open sunlit ground-floor student study lounge (`Wqf 15:55`, `qe 01:38`).
-  - Mint-green / sage metal-and-glass classroom/office doors with security grilles, blue room plaques, `CÁC NGÀNH ĐÀO TẠO` directory board, and light-grey square ceramic floor tiles with 10–15 cm dark-grey tile skirting.
+## 1. Block A Multi-Floor Architecture (Zone 1 — Primary Focus)
+- **Overall Massing:** Shallow H / triple-pavilion E–W bar (`118.2 m × 24.3 m`) with protruding central pavilion, slightly protruding East/West end wings, two symmetrical protruding vertical glass stairwell towers, and 6 above-ground levels (`Tầng trệt`, `Lầu 1–3`, `Lầu 4` recessed South open balustrade loggia, `Lầu 5` inside the steep dark-grey Mansard roof with white arched dormers).
+- **Grand Central Front Stairs (`tvWKl2nhc9E 00:45–00:48`, `01KTpHu2I0Q 00:39`, `WqfUUnlGxAI 00:45–01:33`):** Wide split/terraced straight flight (lower flight → horizontal mid-landing terrace → upper flight) with maroon/red runner down the center and solid masonry plinth underneath (no vehicle underpass), rising directly to the **Lầu 1 Portico Deck (`+4.15 m`)**.
+- **Lầu 1 (`Sảnh chính` / `Sảnh A`, `Y = 4.15 m`, `qePbhxra820 02:02–02:46`, `WqfUUnlGxAI 01:33–02:34`):**
+  - Front Portico Deck carries **6 tall round white columns** starting on Lầu 1 (`3 left + wide center bay + 3 right`), spanning Lầu 1–3 up to the classical frieze, plus the `CÁC NGÀNH ĐÀO TẠO` board on the West veranda.
+  - Directly behind the wide center glass entrance sits the **double-height Central Main Lobby (`Sảnh A`)** featuring the **Circular 8-Point Compass Marble Floor Medallion**, **4 giant round white interior columns**, white VNPT stone benches, **2 burgundy/red-framed elevators** (North-West of center), and the **central pink-brown granite interior staircase** connecting down to Tầng trệt and up to Lầu 2.
+  - East and West wings house Lầu 1 administrative offices (`Phòng Đào tạo`, `CTCT & HSSV`) along the South side and **open-air North courtyard balcony corridors with white concrete balustrades** (`YUBE0_fpiCM 02:41`, `qePbhxra820 02:49, 03:13`).
+- **Tầng trệt (Ground Floor, `Y = 0.0 m`, `qePbhxra820 01:00–01:54`, `WqfUUnlGxAI 15:05–16:45`, `01KTpHu2I0Q 01:08–01:55`):**
+  - Open covered colonnade along the North courtyard face, South wings (under continuous dark-framed cantilevered glass canopy), West open-through breezeway, and East-end student rehearsal hall, framed by **square terracotta/red-brown outer pillars** and cream square inner columns over light-grey ceramic square tiles.
+  - Central enclosed plinth & elevator/stair vestibule beneath Lầu 1 `Sảnh A`.
+  - Ground-floor venues along the East corridor: `NXB ĐHSP (P.007)`, `TRUNG TÂM TIN HỌC (P.004–005)`, `Trạm Y tế (P.011)`, `AGRIBANK`, 3-seat chrome waiting benches, and East-end open student rehearsal colonnade; West wing houses `VP Đoàn–Hội (P.001)` / `TT Tâm lý`.
+  - *(Correction from earlier pass: Convenience Store + Lockers sit in **Block C Ground Floor (Canteen)**, and the large red-bench self-study lounge sits in **Block B Ground Floor (Sảnh B)**, not Block A.)*
 
 ## 2. Block B Ground Floor (Sảnh B — Open Pilotis)
 - **Structure:** Fully open-sided walkable pilotis hall with **thick square white-painted concrete columns** and no outer blocking walls/doors (`Wqf 11:40`, `12:00`, `12:25`, `qe 04:35`).

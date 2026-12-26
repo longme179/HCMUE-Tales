@@ -33,9 +33,9 @@ var _occ_tests := [
 	{"id": "occ_01_courtyard_corner_clean", "label": "Courtyard Corner + Calm Road (FULL)", "pos": Vector3(17.5, 0.0, -13.5), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 	{"id": "occ_02_block_a_side_100pct", "label": "Sidewalk Outer Edge 2.2m (FULL op=1.00)", "pos": Vector3(14.92, 0.0, -28.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 	{"id": "occ_03_block_a_side_50pct", "label": "Sidewalk Mid 1.1m (FADE op=0.50 + Shadow)", "pos": Vector3(16.02, 0.0, -28.0), "bldg": "bldg_block_a", "expect": "FADE_0", "op_min": 0.45, "op_max": 0.55, "expect_shadow_proxies": true},
-	{"id": "occ_04_block_a_west_colonnade", "label": "Inside Block A West Colonnade (OCC_0 + Store)", "pos": Vector3(28.5, 0.0, -21.5), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
-	{"id": "occ_05_block_a_compass_lobby", "label": "Inside Block A Compass Medallion Lobby (OCC_0)", "pos": Vector3(76.5, 0.0, -29.6), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
-	{"id": "occ_06_block_a_lau1_stairs", "label": "Block A Floor 1 Portico + Pennants (OCC_1)", "pos": Vector3(76.5, 4.18, -18.0), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_04_block_a_east_colonnade", "label": "Block A Ground Terracotta Colonnade + IT Center (OCC_0)", "pos": Vector3(95.0, 0.0, -21.5), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_05_block_a_lau1_compass_lobby", "label": "Block A Lau 1 Compass Lobby + 4 Columns (OCC_1)", "pos": Vector3(76.5, 4.18, -25.2), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_06_block_a_lau1_portico", "label": "Block A Lau 1 Portico + 6 Columns + Pennants (OCC_1)", "pos": Vector3(76.5, 4.18, -17.8), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
 	{"id": "occ_07_block_b_open_sanh_b", "label": "Inside Block B Open Pilotis Sanh B (OCC_0)", "pos": Vector3(62.0, 0.0, -82.0), "bldg": "bldg_block_b", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
 	{"id": "occ_08_z54_card_booth", "label": "Card Booth Z=-51m (FULL op=1.00, Zero Seam)", "pos": Vector3(13.65, 0.0, -51.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 ]
@@ -116,7 +116,7 @@ func _process(delta: float) -> bool:
 				_results["motion_north"].append(_frame_meta(idx, path))
 			if _frame_in_phase >= 17:
 				Input.action_release("move_up")
-				_teleport(Vector3(75.5, 0.0, -9.2))
+				_teleport(Vector3(76.5, 0.0, -7.4))
 				_phase = Phase.STAIR_CLIMB
 				_frame_in_phase = 0
 				_phase_time = 0.0
@@ -127,18 +127,19 @@ func _process(delta: float) -> bool:
 			if _frame_in_phase == 4:
 				Input.action_press("move_up")
 				Input.action_press("cancel")
-			if _phase_time >= 7.5 or _player.global_position.y >= 4.05:
+			if _phase_time >= 8.5 or (_player.global_position.z <= -24.5 and _player.global_position.y >= 4.05):
 				Input.action_release("move_up")
 				Input.action_release("cancel")
+				var stayed_on_lau1 := _player.global_position.y >= 4.05 and _player.global_position.z <= -24.0
 				_results["stair_climb"] = {
 					"frames": _frame_in_phase,
 					"elapsed_s": snappedf(_phase_time, 0.01),
 					"final_pos": [_player.global_position.x, _player.global_position.y, _player.global_position.z],
 					"block_a_state": String(_occlusion.call("get_building_state", "bldg_block_a")),
-					"reached_lau1": _player.global_position.y >= 4.0,
+					"reached_lau1": stayed_on_lau1,
 				}
-				print("STAIR_CLIMB: elapsed=%.2fs frames=%d pos=%s state=%s" % [
-					_phase_time, _frame_in_phase, str(_player.global_position), _results["stair_climb"]["block_a_state"]
+				print("STAIR_CLIMB: elapsed=%.2fs frames=%d pos=%s state=%s stayed_lau1=%s" % [
+					_phase_time, _frame_in_phase, str(_player.global_position), _results["stair_climb"]["block_a_state"], str(stayed_on_lau1)
 				])
 				_phase = Phase.OCCLUSION_SWEEP
 				_occ_idx = 0
@@ -159,12 +160,8 @@ func _process(delta: float) -> bool:
 					_cam_rig.call("snap_immediately", t["cam_override"] as Vector3)
 				else:
 					_cam_rig.set("target_path", _cam_rig.get_path_to(_player))
-				if String(t["id"]) == "occ_08_gate2_walk_blit":
-					Input.action_press("move_right")
 			_frame_in_phase += 1
 			if _frame_in_phase >= 10:
-				if String(t["id"]) == "occ_08_gate2_walk_blit":
-					Input.action_release("move_right")
 				var actual := String(_occlusion.call("get_building_state", String(t["bldg"])))
 				var actual_op := float(_occlusion.call("get_building_opacity", String(t["bldg"])))
 				var active_proxies := int(_occlusion.call("get_active_shadow_proxy_count", String(t["bldg"])))

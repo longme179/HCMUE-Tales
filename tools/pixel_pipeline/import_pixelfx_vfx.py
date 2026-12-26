@@ -91,10 +91,41 @@ def build_clean_sheet(
     }
 
 
+def build_leaf_particle_strip() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    sheet = Image.new("RGBA", (64, 16), (0, 0, 0, 0))
+    palettes = [
+        ((58, 128, 62, 255), (102, 178, 78, 255), (36, 82, 48, 255)),
+        ((92, 160, 66, 255), (154, 212, 92, 255), (52, 102, 46, 255)),
+        ((196, 146, 56, 255), (238, 198, 92, 255), (132, 86, 36, 255)),
+        ((178, 102, 58, 255), (222, 148, 84, 255), (114, 58, 38, 255)),
+    ]
+    shapes = [
+        [(6, 3), (7, 3), (5, 4), (6, 4), (7, 4), (8, 4), (4, 5), (5, 5), (6, 5), (7, 5), (8, 5), (9, 5),
+         (5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (6, 7), (7, 7), (8, 7), (9, 7), (7, 8), (8, 8), (10, 9), (11, 10)],
+        [(9, 3), (10, 3), (8, 4), (9, 4), (10, 4), (11, 4), (7, 5), (8, 5), (9, 5), (10, 5), (11, 5),
+         (6, 6), (7, 6), (8, 6), (9, 6), (10, 6), (5, 7), (6, 7), (7, 7), (8, 7), (4, 8), (5, 8), (3, 9)],
+        [(5, 5), (6, 5), (7, 5), (8, 5), (4, 6), (5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (10, 6),
+         (4, 7), (5, 7), (6, 7), (7, 7), (8, 7), (9, 7), (10, 7), (5, 8), (6, 8), (7, 8), (8, 8), (11, 7), (12, 8)],
+        [(7, 3), (8, 3), (6, 4), (7, 4), (8, 4), (9, 4), (6, 5), (7, 5), (8, 5), (9, 5),
+         (5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (6, 7), (7, 7), (8, 7), (7, 8), (8, 8), (7, 9), (8, 10)],
+    ]
+    px = sheet.load()
+    for idx, (mid, hi, sh) in enumerate(palettes):
+        ox = idx * 16
+        pts = shapes[idx]
+        min_y = min(y for _, y in pts)
+        max_y = max(y for _, y in pts)
+        for x, y in pts:
+            col = hi if y <= min_y + 1 else (sh if y >= max_y - 1 else mid)
+            px[ox + x, y] = col
+    sheet.save(OUT_DIR / "vfx_leaf_particle_albedo.png")
+    Image.new("RGBA", sheet.size, (128, 128, 255, 255)).save(OUT_DIR / "vfx_leaf_particle_normal.png")
+
+
 def main() -> None:
     manifest = {}
     specs = [
-        ("falling_leaves", "weather/falling-leaves", 24, 6, (40, 20, 280, 160), 84, 10.0, True),
         ("butterfly", "critters/butterfly", 24, 6, (16, 12, 112, 76), 84, 12.0, True),
         ("step_dust", "impacts/blunt-hit", 12, 4, (24, 24, 104, 72), 110, 16.0, False),
         ("lamp_motes", "holy/halo", 16, 4, (4, 8, 52, 64), 92, 10.0, True),
@@ -104,8 +135,10 @@ def main() -> None:
         manifest[entry["name"]] = entry
         print(f"EXPORTED vfx_{entry['name']}_albedo.png ({entry['cols']}x{entry['rows']} @ {entry['frame_w']}x{entry['frame_h']})")
 
+    build_leaf_particle_strip()
+    print("EXPORTED vfx_leaf_particle_albedo.png (4x1 @ 16x16)")
     (OUT_DIR / "vfx_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print("SUCCESS: Exported all Sea of Stars 0-mixel pixelfx VFX sheets!")
+    print("SUCCESS: Exported all Sea of Stars 0-mixel VFX sheets and leaf particle strip!")
 
 
 if __name__ == "__main__":

@@ -1855,11 +1855,86 @@ def _build_ac_unit_prop():
     c.save_pack("props_v2/prop_ac_unit_v2", normal_strength=1.5)
 
 
+def _build_block_a_terracotta_pillar():
+    c = PixelCanvas(64, 112, default_rough=0.80)
+    n = fbm_2d(112, 64, base_cell=8, seed=940, seamless=True)
+    tc_ramp = [P["tc3"], P["tc2"], P["tc1"], P["tc0"]]
+    for y in range(112):
+        row_i, py = divmod(y, 8)
+        x_off = (row_i % 2) * 8
+        for x in range(64):
+            if y >= 102:
+                c.px(x, y, P["sl3"] if n[y, x] < 0.55 else P["sl2"], h=0.92, rough=0.62)
+            elif y == 101:
+                c.px(x, y, P["sl1"], h=0.96)
+            elif y < 5:
+                c.px(x, y, P["cr2"], h=0.90)
+            elif py == 0 or ((x + x_off) % 16 == 0):
+                c.px(x, y, P["tc3"], h=0.58, ao=0.78)
+            else:
+                v = np.clip(n[y, x] * 0.65 + (0.28 if x < 8 else (-0.18 if x >= 56 else 0.05)), 0.0, 0.999)
+                c.px(x, y, tc_ramp[min(3, int(v * 4))], h=0.86)
+    c.save_pack("buildings_v2/pillar_block_a_terracotta_v2", normal_strength=1.45, seamless=True)
+
+
+def _build_block_a_elevators_wall():
+    c = PixelCanvas(128, 112, default_rough=0.62)
+    pl = fbm_2d(112, 128, base_cell=12, seed=945, seamless=False)
+    c.fill_ramp_from_field(pl, [P["cr3"], P["cr2"], P["cr1"], P["cr0"]], h_scale=0.12, h_base=0.80)
+    c.rect(0, 104, 128, 8, P["sl3"], h=0.84)
+    for ex0 in (10, 68):
+        c.rect(ex0, 16, 50, 88, P["rd2"], h=1.02)
+        c.rect(ex0 + 2, 18, 46, 2, P["rd0"], h=1.06)
+        c.rect(ex0 + 5, 22, 40, 82, P["sl1"], h=0.62, rough=0.30)
+        c.rect(ex0 + 7, 24, 17, 78, P["sl0"], h=0.66, rough=0.26)
+        c.rect(ex0 + 26, 24, 17, 78, P["sl0"], h=0.66, rough=0.26)
+        c.rect(ex0 + 24, 22, 2, 82, P["sl4"], h=0.45)
+        c.rect(ex0 + 18, 8, 14, 6, P["sl4"], h=0.98)
+        c.rect(ex0 + 21, 10, 8, 2, P["gd0"], h=1.02, emissive=(255, 200, 90))
+    c.save_pack("buildings_v2/wall_block_a_elevators_v2", normal_strength=1.45, seamless=False)
+
+
+def _build_block_a_balustrade_wall():
+    c = PixelCanvas(128, 48, default_rough=0.78)
+    c.rect(0, 0, 128, 6, P["cr0"], h=1.10)
+    c.rect(0, 6, 128, 3, P["cr3"], h=0.88)
+    c.rect(0, 40, 128, 8, P["cr2"], h=0.98)
+    c.rect(0, 40, 128, 2, P["cr0"], h=1.04)
+    for bx in range(4, 124, 12):
+        c.rect(bx, 9, 5, 31, P["cr1"], h=0.94)
+        c.rect(bx, 9, 2, 31, P["cr0"], h=1.00)
+        c.rect(bx + 4, 9, 1, 31, P["cr3"], h=0.80)
+    c.rect(0, 0, 8, 48, P["cr1"], h=1.06)
+    c.rect(120, 0, 8, 48, P["cr1"], h=1.06)
+    c.save_pack("buildings_v2/wall_block_a_balustrade_v2", normal_strength=1.35, seamless=True)
+
+
+def _build_block_a_granite_stairs():
+    c = PixelCanvas(128, 128, default_rough=0.62)
+    n = value_noise_2d(128, 128, 2, 2, seed=950, seamless=True)
+    gr_ramp = [hex_rgba("#7B5A56"), hex_rgba("#94706B"), hex_rgba("#AD8882"), hex_rgba("#C4A19A")]
+    for y in range(128):
+        py = y % 8
+        for x in range(128):
+            if py == 0:
+                c.px(x, y, P["gd1"], h=0.96, rough=0.35)
+            elif py == 7:
+                c.px(x, y, hex_rgba("#5A3F3D"), h=0.45, ao=0.78)
+            else:
+                v = np.clip(n[y, x] * 0.72 + (0.20 if py <= 2 else 0.0), 0.0, 0.999)
+                c.px(x, y, gr_ramp[min(3, int(v * 4))], h=0.76, rough=0.52)
+    c.save_pack("buildings_v2/stairs_block_a_granite_v2", normal_strength=1.35, seamless=True)
+
+
 def build_phase2_open_colonnade_assets():
     _build_sanh_a_grey_tile()
     _build_lobby_compass_tile()
     _build_parking_bay_tile()
     _build_block_a_cream_pillar()
+    _build_block_a_terracotta_pillar()
+    _build_block_a_elevators_wall()
+    _build_block_a_balustrade_wall()
+    _build_block_a_granite_stairs()
     _build_convenience_store_wall()
     _build_it_center_wall()
     _build_agribank_wall()
