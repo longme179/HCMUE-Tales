@@ -387,6 +387,150 @@ static func make_floor_slice_metric(
 	return {"root": root, "walls": walls, "floors": floors, "caps": caps}
 
 
+static func _build_curved_fan_mesh(pts: Array[Vector2], y_pos: float, tex_path: String, tint: Color) -> MeshInstance3D:
+	var tex_sz := get_albedo_size(tex_path)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var center_v := Vector3(0.0, y_pos, 0.0)
+	for i in range(pts.size() - 1):
+		var p0 := pts[i]
+		var p1 := pts[i + 1]
+		st.set_normal(Vector3.UP); st.set_uv(Vector2.ZERO); st.add_vertex(center_v)
+		st.set_normal(Vector3.UP); st.set_uv(Vector2(p0.x * PX_PER_M_X / tex_sz.x, p0.y * PX_PER_M_YZ / tex_sz.y)); st.add_vertex(Vector3(p0.x, y_pos, p0.y))
+		st.set_normal(Vector3.UP); st.set_uv(Vector2(p1.x * PX_PER_M_X / tex_sz.x, p1.y * PX_PER_M_YZ / tex_sz.y)); st.add_vertex(Vector3(p1.x, y_pos, p1.y))
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = make_material(tex_path, Vector2.ONE, 0.0, 1.8, false, 4.25, false, 0.0, tint)
+	return mi
+
+
+static func make_curved_prism_metric(
+	parent: Node3D,
+	center_base_pos: Vector3,
+	radius_x: float,
+	radius_z: float,
+	height_m: float,
+	angle_start_deg: float,
+	angle_end_deg: float,
+	segments: int,
+	wall_tex: String,
+	cap_tex: String = "",
+	add_collider: bool = false,
+	wall_tint: Color = Color.WHITE,
+	cap_tint: Color = Color.WHITE,
+	ground_ao_h: float = 0.0,
+	add_top_coping: bool = false
+) -> Dictionary:
+	var root: Node3D = StaticBody3D.new() if add_collider else Node3D.new()
+	root.position = center_base_pos
+	parent.add_child(root)
+
+	var walls: Array = []
+	var caps: Array = []
+	var segs := maxi(3, segments)
+	var a0 := deg_to_rad(angle_start_deg)
+	var a1 := deg_to_rad(angle_end_deg)
+	var arc_pts: Array[Vector2] = []
+	var arc_s: Array[float] = [0.0]
+	for i in range(segs + 1):
+		var t := float(i) / float(segs)
+		var ang := lerpf(a0, a1, t)
+		var pt := Vector2(cos(ang) * radius_x, sin(ang) * radius_z)
+		arc_pts.append(pt)
+		if i > 0:
+			arc_s.append(arc_s[i - 1] + pt.distance_to(arc_pts[i - 1]))
+
+	if wall_tex != "" and height_m > 0.001:
+		var w_tex_sz := get_albedo_size(wall_tex)
+		var v_top := (height_m * PX_PER_M_YZ) / w_tex_sz.y
+		var st_wall := SurfaceTool.new()
+		st_wall.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in range(segs):
+			var p0 := arc_pts[i]
+			var p1 := arc_pts[i + 1]
+			var u0 := (arc_s[i] * PX_PER_M_X) / w_tex_sz.x
+			var u1 := (arc_s[i + 1] * PX_PER_M_X) / w_tex_sz.x
+			var n0 := Vector3(p0.x / maxf(0.01, radius_x * radius_x), 0.0, p0.y / maxf(0.01, radius_z * radius_z)).normalized()
+			var n1 := Vector3(p1.x / maxf(0.01, radius_x * radius_x), 0.0, p1.y / maxf(0.01, radius_z * radius_z)).normalized()
+			var b0 := Vector3(p0.x, 0.0, p0.y)
+			var b1 := Vector3(p1.x, 0.0, p1.y)
+			var t0 := Vector3(p0.x, height_m, p0.y)
+			var t1 := Vector3(p1.x, height_m, p1.y)
+			st_wall.set_normal(n0); st_wall.set_uv(Vector2(u0, v_top)); st_wall.add_vertex(b0)
+			st_wall.set_normal(n1); st_wall.set_uv(Vector2(u1, v_top)); st_wall.add_vertex(b1)
+			st_wall.set_normal(n1); st_wall.set_uv(Vector2(u1, 0.0)); st_wall.add_vertex(t1)
+			st_wall.set_normal(n0); st_wall.set_uv(Vector2(u0, v_top)); st_wall.add_vertex(b0)
+			st_wall.set_normal(n1); st_wall.set_uv(Vector2(u1, 0.0)); st_wall.add_vertex(t1)
+			st_wall.set_normal(n0); st_wall.set_uv(Vector2(u0, 0.0)); st_wall.add_vertex(t0)
+
+		var wall_mi := MeshInstance3D.new()
+		wall_mi.mesh = st_wall.commit()
+		wall_mi.material_override = make_material(wall_tex, Vector2.ONE, 0.0, 1.8, false, 4.25, false, ground_ao_h, wall_tint)
+		root.add_child(wall_mi)
+		walls.append(wall_mi)
+
+	if add_top_coping and height_m >= MIN_COPING_HEIGHT_M:
+		var coping_tex := COPING_TERRACOTTA_TEX if wall_tex.find("terracotta") != -1 else COPING_CREAM_TEX
+		var c_tex_sz := get_albedo_size(coping_tex)
+		var y_top := height_m - COPING_CLEARANCE_M
+		var rx_scale := maxf(0.1, radius_x - WALL_COPING_WIDTH_M) / maxf(0.01, radius_x)
+		var rz_scale := maxf(0.1, radius_z - WALL_COPING_WIDTH_M) / maxf(0.01, radius_z)
+		var inner_pts: Array[Vector2] = []
+		for p in arc_pts:
+			inner_pts.append(Vector2(p.x * rx_scale, p.y * rz_scale))
+		var st_rim := SurfaceTool.new()
+		st_rim.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in range(segs):
+			var p0 := arc_pts[i]
+			var p1 := arc_pts[i + 1]
+			var q0 := inner_pts[i]
+			var q1 := inner_pts[i + 1]
+			var vo0 := Vector3(p0.x, y_top, p0.y)
+			var vo1 := Vector3(p1.x, y_top, p1.y)
+			var vi0 := Vector3(q0.x, y_top, q0.y)
+			var vi1 := Vector3(q1.x, y_top, q1.y)
+			var uo0 := Vector2(p0.x * PX_PER_M_X / c_tex_sz.x, p0.y * PX_PER_M_YZ / c_tex_sz.y)
+			var uo1 := Vector2(p1.x * PX_PER_M_X / c_tex_sz.x, p1.y * PX_PER_M_YZ / c_tex_sz.y)
+			var ui0 := Vector2(q0.x * PX_PER_M_X / c_tex_sz.x, q0.y * PX_PER_M_YZ / c_tex_sz.y)
+			var ui1 := Vector2(q1.x * PX_PER_M_X / c_tex_sz.x, q1.y * PX_PER_M_YZ / c_tex_sz.y)
+			st_rim.set_normal(Vector3.UP); st_rim.set_uv(uo0); st_rim.add_vertex(vo0)
+			st_rim.set_normal(Vector3.UP); st_rim.set_uv(uo1); st_rim.add_vertex(vo1)
+			st_rim.set_normal(Vector3.UP); st_rim.set_uv(ui1); st_rim.add_vertex(vi1)
+			st_rim.set_normal(Vector3.UP); st_rim.set_uv(uo0); st_rim.add_vertex(vo0)
+			st_rim.set_normal(Vector3.UP); st_rim.set_uv(ui1); st_rim.add_vertex(vi1)
+			st_rim.set_normal(Vector3.UP); st_rim.set_uv(ui0); st_rim.add_vertex(vi0)
+		var rim_mi := MeshInstance3D.new()
+		rim_mi.mesh = st_rim.commit()
+		rim_mi.material_override = make_material(coping_tex, Vector2.ONE, 0.0, 1.8, false, 4.25, false, 0.0, wall_tint)
+		root.add_child(rim_mi)
+		walls.append(rim_mi)
+
+		if cap_tex == "":
+			var cut_mi := _build_curved_fan_mesh(inner_pts, y_top, CUTAWAY_CAP_TEX, Color.WHITE)
+			root.add_child(cut_mi)
+			walls.append(cut_mi)
+
+	if cap_tex != "":
+		var cap_mi := _build_curved_fan_mesh(arc_pts, height_m, cap_tex, cap_tint)
+		root.add_child(cap_mi)
+		caps.append(cap_mi)
+
+	if add_collider and root is StaticBody3D:
+		var pts := PackedVector3Array()
+		pts.append(Vector3(0.0, 0.0, 0.0))
+		pts.append(Vector3(0.0, height_m, 0.0))
+		for p in arc_pts:
+			pts.append(Vector3(p.x, 0.0, p.y))
+			pts.append(Vector3(p.x, height_m, p.y))
+		var shape := ConvexPolygonShape3D.new()
+		shape.points = pts
+		var cs := CollisionShape3D.new()
+		cs.shape = shape
+		root.add_child(cs)
+
+	return {"root": root, "walls": walls, "caps": caps}
+
+
 static func make_open_colonnade_floor_metric(
 	parent: Node3D,
 	center_base_pos: Vector3,

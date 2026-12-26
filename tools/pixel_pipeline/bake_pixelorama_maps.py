@@ -54,6 +54,8 @@ ASSETS = [
     AssetSpec("props_v2/prop_campus_banner_v2", 1.20, False, "none"),
     AssetSpec("tiles_v2/tile_parking_lane_yellow_v2", 0.85, True, "none"),
     AssetSpec("tiles_v2/tile_parking_stall_white_v2", 0.85, True, "none"),
+    AssetSpec("buildings_v2/wall_block_a_glass_stair_v2", 1.40, True, "window"),
+    AssetSpec("tiles_v2/tile_campus_drive_v2", 0.85, True, "none"),
 ]
 
 

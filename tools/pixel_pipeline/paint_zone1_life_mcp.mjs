@@ -430,6 +430,100 @@ function buildAssets() {
     ],
   });
 
+  assets.push({
+    name: "wall_block_a_glass_stair_v2",
+    relOut: "buildings_v2/wall_block_a_glass_stair_v2",
+    w: 128,
+    h: 96,
+    layers: [
+      {
+        name: "CurvedCurtainGlass",
+        draw: (g) => {
+          for (let y = 0; y < 96; y++) {
+            for (let x = 0; x < 128; x++) {
+              const diag = (x + y) % 20;
+              let col = "#2B6A64";
+              if (diag >= 4 && diag <= 6) col = "#74C2B2";
+              else if (diag >= 7 && diag <= 10) col = "#449286";
+              else if (g.hash(x, y, 211) < 0.16) col = "#1E4B49";
+              g.px(x, y, col);
+            }
+          }
+        },
+      },
+      {
+        name: "CreamSpandrelsAndMullions",
+        draw: (g) => {
+          g.rect(0, 0, 128, 12, "#EAD7B8");
+          g.rect(0, 0, 128, 2, "#FFF7E8");
+          g.rect(0, 10, 128, 2, "#3B344B");
+          g.rect(0, 84, 128, 12, "#DAC3A0");
+          g.rect(0, 84, 128, 2, "#3B344B");
+          g.rect(0, 86, 128, 2, "#FFF7E8");
+          g.rect(0, 46, 128, 4, "#3B344B");
+          g.rect(0, 47, 128, 2, "#626C7E");
+          for (let mx = 0; mx < 128; mx += 32) {
+            g.rect(mx, 12, 4, 72, "#3B344B");
+            g.rect(mx + 1, 12, 2, 72, "#EEDCC0");
+          }
+        },
+      },
+    ],
+  });
+
+  assets.push({
+    name: "tile_campus_drive_v2",
+    relOut: "tiles_v2/tile_campus_drive_v2",
+    w: 128,
+    h: 128,
+    layers: [
+      {
+        name: "SunBleachedAsphalt",
+        draw: (g) => {
+          const ramp = ["#686A74", "#767881", "#84858D", "#929196", "#A09EA1"];
+          for (let y = 0; y < 128; y++) {
+            for (let x = 0; x < 128; x++) {
+              const cx = Math.floor((x + (y & 2)) / 2);
+              const cy = Math.floor((y + ((x >> 1) & 1)) / 2);
+              const px = Math.floor((x * 13 + y * 5) / 128);
+              const py = Math.floor((y * 13 - x * 5) / 128);
+              const patch = g.hash(px, py, 301);
+              const cluster = g.hash(cx, cy, 307);
+              const micro = g.hash(x, y, 317);
+              const v = patch * 0.32 + cluster * 0.48 + micro * 0.20;
+              const idx = Math.max(0, Math.min(4, Math.floor(v * 5.0)));
+              g.px(x, y, ramp[idx]);
+            }
+          }
+        },
+      },
+      {
+        name: "WeatheredTarmacClusters",
+        draw: (g) => {
+          for (let i = 0; i < 160; i++) {
+            const x = Math.floor(g.hash(i, 1, 331) * 126);
+            const y = Math.floor(g.hash(i, 2, 331) * 126);
+            const bright = g.hash(i, 3, 331) > 0.48;
+            const c = bright ? "#ABA8A7" : "#5B5D68";
+            g.px(x, y, c);
+            g.px((x + 1) & 127, y, c);
+            g.px(x, (y + 1) & 127, bright ? "#969498" : "#676974");
+          }
+          for (let s = 0; s < 5; s++) {
+            let sx = Math.floor(g.hash(s, 7, 349) * 128);
+            let sy = Math.floor(g.hash(s, 9, 349) * 128);
+            for (let step = 0; step < 26; step++) {
+              g.px(sx & 127, sy & 127, "#585A66");
+              g.px((sx + 1) & 127, sy & 127, "#8F8E93");
+              sx += g.hash(s, step, 353) > 0.35 ? 1 : 0;
+              sy += g.hash(s, step, 359) > 0.45 ? 1 : -1;
+            }
+          }
+        },
+      },
+    ],
+  });
+
   return assets;
 }
 

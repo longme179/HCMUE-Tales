@@ -11,6 +11,10 @@ const SLAB_CLEARANCE_M := 0.03
 const FLOOR_1_CAP_Y := FLOOR_1_Y - 0.05
 const FLOOR_1_SURFACE_Y := FLOOR_1_Y + SLAB_CLEARANCE_M
 const FLOOR_1_PROP_Y := FLOOR_1_Y + 0.05
+const END_APSES := [[21.0, 90.0, 270.0], [132.0, -90.0, 90.0]]
+const STAIR_BAY_XS := [36.15, 116.85]
+const APSE_Z_CENTER := -29.6
+const STAIR_BAY_Z := -18.55
 
 
 static func build(z1: Node3D, occlusion: BuildingOcclusionController) -> void:
@@ -67,14 +71,14 @@ static func _build_ground_floor(block_a: Node3D, z1: Node3D, groups: Dictionary)
 	var f1: Array = groups["f1"]
 
 	var gf_floor := PixelMaterialFactory.make_ground_patch_metric(
-		block_a, Vector3(76.5, 0.08, -29.6), Vector2(118.08, 21.88),
+		block_a, Vector3(76.5, 0.08, -29.6), Vector2(111.0, 21.88),
 		"res://assets/sprites/tiles_v2/tile_sanh_a_grey_v2", Color.WHITE, false
 	)
 	f0.append(gf_floor)
 
 	for cap_spec in [
-		[Vector3(45.85, FLOOR_1_CAP_Y, -29.6), Vector2(56.9, 22.0)],
-		[Vector3(107.15, FLOOR_1_CAP_Y, -29.6), Vector2(56.9, 22.0)],
+		[Vector3(47.65, FLOOR_1_CAP_Y, -29.6), Vector2(53.3, 22.0)],
+		[Vector3(105.35, FLOOR_1_CAP_Y, -29.6), Vector2(53.3, 22.0)],
 		[Vector3(76.5, FLOOR_1_CAP_Y, -26.1), Vector2(4.4, 15.0)],
 		[Vector3(76.5, FLOOR_1_CAP_Y, -40.1), Vector2(4.4, 1.0)],
 		[Vector3(76.5, FLOOR_1_CAP_Y, -17.45), Vector2(27.0, 2.30)],
@@ -88,19 +92,40 @@ static func _build_ground_floor(block_a: Node3D, z1: Node3D, groups: Dictionary)
 	var tc_tex := "res://assets/sprites/buildings_v2/pillar_block_a_terracotta_v2"
 	var cr_tex := "res://assets/sprites/buildings_v2/pillar_block_a_cream_v2"
 
-	for i in range(18):
-		var px := 17.9 + float(i) * ((135.1 - 17.9) / 17.0)
+	for i in range(16):
+		var px := 21.5 + float(i) * ((131.5 - 21.5) / 15.0)
 		_add_square_pillar(block_a, Vector3(px, 0.0, -40.15), 4.08, tc_tex, f0)
 
-	for sx in [17.9, 24.7, 31.5, 38.3, 45.1, 51.9, 58.7, 65.5, 87.5, 94.3, 101.1, 107.9, 114.7, 121.5, 128.3, 135.1]:
+	for sx in [21.5, 28.0, 42.5, 50.0, 58.0, 65.5, 87.5, 95.0, 103.0, 110.5, 125.0, 131.5]:
 		_add_square_pillar(block_a, Vector3(sx, 0.0, -19.05), 4.08, tc_tex, f0)
 
 	for px_port in [64.6, 88.4]:
 		_add_square_pillar(block_a, Vector3(px_port, 0.0, -16.8), 4.08, tc_tex, f0)
 
-	for ex in [17.9, 135.1]:
-		for ez in [-26.0, -33.2]:
-			_add_square_pillar(block_a, Vector3(ex, 0.0, ez), 4.08, tc_tex, f0)
+	for apse_spec in END_APSES:
+		var ax: float = apse_spec[0]
+		var a0: float = apse_spec[1]
+		var a1: float = apse_spec[2]
+		var apse_f0 := PixelMaterialFactory.make_curved_prism_metric(
+			block_a, Vector3(ax, 0.0, APSE_Z_CENTER), 3.6, 10.6, 4.04, a0, a1, 14,
+			"res://assets/sprites/buildings_v2/wall_block_a_terracotta_v2", "", true,
+			Color.WHITE, Color.WHITE, 0.40, true
+		)
+		f0.append_array(apse_f0["walls"])
+		var apse_cap0 := PixelMaterialFactory.make_curved_prism_metric(
+			block_a, Vector3(ax, FLOOR_1_CAP_Y, APSE_Z_CENTER), 3.55, 10.55, 0.0, a0, a1, 14,
+			"", "res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2", false,
+			Color.WHITE, Color(0.90, 0.88, 0.84)
+		)
+		f0_caps.append_array(apse_cap0["caps"])
+
+	for bay_x in STAIR_BAY_XS:
+		var bay_f0 := PixelMaterialFactory.make_curved_prism_metric(
+			block_a, Vector3(bay_x, 0.0, STAIR_BAY_Z), 3.35, 2.45, 4.04, 0.0, 180.0, 12,
+			"res://assets/sprites/buildings_v2/wall_block_a_terracotta_v2", "", true,
+			Color.WHITE, Color.WHITE, 0.40, true
+		)
+		f0.append_array(bay_f0["walls"])
 
 	for ix in [54.0, 61.5, 123.0, 129.5]:
 		for iz in [-25.5, -33.8]:
@@ -187,7 +212,7 @@ static func _build_ground_floor(block_a: Node3D, z1: Node3D, groups: Dictionary)
 		Zone1ArtBuilder.add_night_lamp(z1, Vector3(cl_x, 3.6, -22.0), Color(1.0, 0.92, 0.74), 1.65, 11.0)
 		Zone1ArtBuilder.add_night_lamp(z1, Vector3(cl_x, 3.6, -37.2), Color(1.0, 0.92, 0.74), 1.55, 10.5)
 
-	for c_span in [[17.4, 63.0], [90.0, 135.6]]:
+	for c_span in [[21.0, 32.7], [39.6, 63.0], [90.0, 113.4], [120.3, 132.0]]:
 		var cx0: float = c_span[0]
 		var cx1: float = c_span[1]
 		var canopy := PixelMaterialFactory.make_ground_patch_metric(
@@ -457,7 +482,7 @@ static func _build_lau1_walkable_floor(block_a: Node3D, z1: Node3D, groups: Dict
 			block_a, Vector3(float(pen_spec[0]), 6.55, float(pen_spec[1])), "res://assets/sprites/props_v2/prop_festive_pennants_v2", 0.02, false
 		))
 
-	for w_span in [[17.4, 62.0], [91.0, 135.6]]:
+	for w_span in [[21.0, 62.0], [91.0, 132.0]]:
 		var wx0: float = w_span[0]
 		var wx1: float = w_span[1]
 		var ww := wx1 - wx0
@@ -504,6 +529,28 @@ static func _build_lau1_walkable_floor(block_a: Node3D, z1: Node3D, groups: Dict
 		"res://assets/sprites/tiles_v2/tile_greybox_campus_v2", Color(0.85, 0.84, 0.82), true
 	))
 
+	for apse_f1_spec in END_APSES:
+		var af1 := PixelMaterialFactory.make_curved_prism_metric(
+			block_a, Vector3(float(apse_f1_spec[0]), FLOOR_1_Y, APSE_Z_CENTER), 3.6, 11.0, FLOOR_1_H - SLAB_CLEARANCE_M,
+			float(apse_f1_spec[1]), float(apse_f1_spec[2]), 14,
+			"res://assets/sprites/buildings_v2/wall_block_a_upper_v2",
+			"res://assets/sprites/tiles_v2/tile_greybox_campus_v2", true,
+			Color.WHITE, Color(0.85, 0.84, 0.82), 0.0, true
+		)
+		f1.append_array(af1["walls"])
+		f1_caps.append_array(af1["caps"])
+
+	for bay_f1_x in STAIR_BAY_XS:
+		var bf1 := PixelMaterialFactory.make_curved_prism_metric(
+			block_a, Vector3(bay_f1_x, FLOOR_1_Y, STAIR_BAY_Z), 3.35, 2.45, FLOOR_1_H - SLAB_CLEARANCE_M,
+			0.0, 180.0, 12,
+			"res://assets/sprites/buildings_v2/wall_block_a_glass_stair_v2",
+			"res://assets/sprites/tiles_v2/tile_greybox_campus_v2", true,
+			Color.WHITE, Color(0.85, 0.84, 0.82), 0.0, true
+		)
+		f1.append_array(bf1["walls"])
+		f1_caps.append_array(bf1["caps"])
+
 	for ac_x in [24.5, 31.5, 45.0, 56.0, 98.0, 109.0, 124.0]:
 		f1.append(PixelMaterialFactory.make_upright_sprite_metric(
 			block_a, Vector3(ac_x, 4.4, -18.42), "res://assets/sprites/props_v2/prop_ac_unit_v2", 0.0, false
@@ -527,10 +574,10 @@ static func _build_upper_floors_and_roofs(block_a: Node3D, groups: Dictionary) -
 	var roof: Array = groups["roof"]
 
 	for wing in [
-		{"x0": 17.4, "x1": 34.4, "z_c": -29.3, "d": 22.8, "roof_h": 4.2},
+		{"x0": 21.0, "x1": 34.4, "z_c": -29.6, "d": 22.0, "roof_h": 4.2},
 		{"x0": 37.9, "x1": 62.0, "z_c": -29.6, "d": 22.0, "roof_h": 3.8},
 		{"x0": 91.0, "x1": 115.1, "z_c": -29.6, "d": 22.0, "roof_h": 3.8},
-		{"x0": 118.6, "x1": 135.6, "z_c": -29.3, "d": 22.8, "roof_h": 4.2},
+		{"x0": 118.6, "x1": 132.0, "z_c": -29.6, "d": 22.0, "roof_h": 4.2},
 	]:
 		var wx0: float = wing["x0"]
 		var wx1: float = wing["x1"]
@@ -581,14 +628,56 @@ static func _build_upper_floors_and_roofs(block_a: Node3D, groups: Dictionary) -
 		roof.append_array(r_sl["walls"])
 		roof.append_array(r_sl["caps"])
 
-	for gbx in [36.15, 116.85]:
+	for gbx in STAIR_BAY_XS:
 		var gf2 := PixelMaterialFactory.make_floor_slice_metric(
-			block_a, Vector3(gbx, FLOOR_2_Y, -29.6), Vector3(3.5, 14.00, 22.8),
+			block_a, Vector3(gbx, FLOOR_2_Y, APSE_Z_CENTER), Vector3(3.5, 14.00, 22.0),
 			"res://assets/sprites/buildings_v2/wall_block_a_glass_stair_v2", "",
 			"res://assets/sprites/buildings_v2/roof_mansard_slate_v2", false
 		)
 		f2.append_array(gf2["walls"])
 		roof.append_array(gf2["caps"])
+
+		var bay_hi := PixelMaterialFactory.make_curved_prism_metric(
+			block_a, Vector3(gbx, FLOOR_2_Y, STAIR_BAY_Z), 3.35, 2.45, 14.00,
+			0.0, 180.0, 12,
+			"res://assets/sprites/buildings_v2/wall_block_a_glass_stair_v2",
+			"res://assets/sprites/buildings_v2/roof_mansard_slate_v2", false
+		)
+		f2.append_array(bay_hi["walls"])
+		roof.append_array(bay_hi["caps"])
+
+		var bay_dome := PixelMaterialFactory.make_curved_prism_metric(
+			block_a, Vector3(gbx, 21.70, STAIR_BAY_Z), 3.15, 2.25, 2.70,
+			0.0, 180.0, 12,
+			"res://assets/sprites/buildings_v2/roof_mansard_slate_v2",
+			"res://assets/sprites/buildings_v2/roof_mansard_slate_v2", false,
+			Color.WHITE, Color(0.86, 0.88, 0.94)
+		)
+		roof.append_array(bay_dome["walls"])
+		roof.append_array(bay_dome["caps"])
+
+	for apse_hi_spec in END_APSES:
+		var ax_hi: float = apse_hi_spec[0]
+		var a0_hi: float = apse_hi_spec[1]
+		var a1_hi: float = apse_hi_spec[2]
+		var apse_f2 := PixelMaterialFactory.make_curved_prism_metric(
+			block_a, Vector3(ax_hi, FLOOR_2_Y, APSE_Z_CENTER), 3.6, 11.0, 14.00,
+			a0_hi, a1_hi, 14,
+			"res://assets/sprites/buildings_v2/wall_block_a_upper_v2",
+			"res://assets/sprites/buildings_v2/roof_mansard_slate_v2", false
+		)
+		f2.append_array(apse_f2["walls"])
+		roof.append_array(apse_f2["caps"])
+
+		var apse_roof := PixelMaterialFactory.make_curved_prism_metric(
+			block_a, Vector3(ax_hi, 21.70, APSE_Z_CENTER), 3.3, 10.4, 4.2,
+			a0_hi, a1_hi, 14,
+			"res://assets/sprites/buildings_v2/roof_mansard_slate_v2",
+			"res://assets/sprites/buildings_v2/roof_mansard_slate_v2", false,
+			Color.WHITE, Color(0.86, 0.88, 0.94)
+		)
+		roof.append_array(apse_roof["walls"])
+		roof.append_array(apse_roof["caps"])
 
 	var cp_f2 := PixelMaterialFactory.make_floor_slice_metric(
 		block_a, Vector3(76.5, FLOOR_2_Y, -29.4), Vector3(29.0, 14.00, 21.6),
