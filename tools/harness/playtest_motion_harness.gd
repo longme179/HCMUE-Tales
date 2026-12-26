@@ -43,6 +43,10 @@ var _occ_tests := [
 	{"id": "occ_08_z54_card_booth", "label": "Card Booth Z=-51m (FULL op=1.00, Zero Seam)", "pos": Vector3(13.65, 0.0, -51.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 	{"id": "occ_09_block_a_lau1_west_veranda", "label": "Block A Lau 1 West Veranda + Rail + Urn (OCC_1)", "pos": Vector3(67.8, 4.18, -17.4), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
 	{"id": "occ_10_block_a_ground_west_stairs", "label": "Block A Ground West of Grand Stairs (OCC_0 + Jump)", "pos": Vector3(65.5, 0.0, -17.6), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true, "jump_test": true},
+	{"id": "occ_11_zone2_sanh_b_plinth", "label": "Zone 2 Sanh B +0.45m Plinth + Save Star + Minh (FULL)", "pos": Vector3(79.8, 0.45, -65.2), "bldg": "bldg_block_b", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
+	{"id": "occ_12_zone2_block_c_canteen", "label": "Zone 2 Block C Open Canteen Hall (OCC_0 + Jump)", "pos": Vector3(131.5, 0.0, -50.5), "bldg": "bldg_block_c", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true, "jump_test": true},
+	{"id": "occ_13_zone2_canteen_patio", "label": "Zone 2 San Nha C Red Umbrellas + Kebab + Cat (FULL)", "pos": Vector3(141.2, 0.0, -35.8), "bldg": "bldg_block_c", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
+	{"id": "occ_14_zone2_block_c_tower", "label": "Zone 2 Block C Blue Glass Tower + Curved SW Bay (FULL)", "pos": Vector3(98.5, 0.0, -52.0), "bldg": "bldg_block_c", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 ]
 var _occ_idx: int = 0
 

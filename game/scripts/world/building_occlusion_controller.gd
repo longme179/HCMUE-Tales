@@ -9,12 +9,13 @@ const FADE_SHADER_PATH := "res://shaders/pixel_lit_3d_fade.gdshader"
 const FRONT_FACADE_MARGIN_M := 0.15
 const PLAYER_TORSO_Y_M := 0.85
 const MIN_OCCLUSION_DEPTH_M := 2.5
-const MAX_OCCLUSION_DEPTH_M := 24.0
-const STAIR_CLIMB_MIN_Y_M := 0.35
+const MAX_OCCLUSION_DEPTH_M := 44.0
+const CAMERA_VIEWPORT_DEPTH_MARGIN_M := 4.0
+const STAIR_CLIMB_MIN_Y_M := 0.65
 const STAIR_ZONE_SOUTH_M := 8.5
 const FLOOR_STEP_TOLERANCE_M := 0.45
 const STAIR_FADE_TOP_MARGIN_M := 0.25
-const STAIR_FADE_BASE_OFFSET_M := 0.60
+const STAIR_FADE_BASE_OFFSET_M := 0.70
 
 var _fade_shader: Shader
 var _buildings: Array[Dictionary] = []
@@ -115,7 +116,7 @@ func _evaluate_target(b: Dictionary, player_pos: Vector3) -> Dictionary:
 	if player_pos.z > z_max + FRONT_FACADE_MARGIN_M:
 		return {"opacity": 1.0, "cur_floor": 0}
 
-	var occ_depth := clampf(total_h - (player_pos.y + PLAYER_TORSO_Y_M), MIN_OCCLUSION_DEPTH_M, MAX_OCCLUSION_DEPTH_M)
+	var occ_depth := clampf(total_h - (player_pos.y + PLAYER_TORSO_Y_M) + CAMERA_VIEWPORT_DEPTH_MARGIN_M, MIN_OCCLUSION_DEPTH_M, MAX_OCCLUSION_DEPTH_M)
 	var bz_north := z_min - occ_depth
 
 	var dx := 0.0

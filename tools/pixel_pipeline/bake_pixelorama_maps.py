@@ -56,6 +56,24 @@ ASSETS = [
     AssetSpec("tiles_v2/tile_parking_stall_white_v2", 0.85, True, "none"),
     AssetSpec("buildings_v2/wall_block_a_glass_stair_v2", 1.40, True, "window"),
     AssetSpec("tiles_v2/tile_campus_drive_v2", 0.85, True, "none"),
+    AssetSpec("tiles_v2/tile_sanh_b_marble_v2", 0.75, True, "none"),
+    AssetSpec("tiles_v2/tile_canteen_floor_v2", 0.75, True, "none"),
+    AssetSpec("tiles_v2/tile_canteen_patio_v2", 0.90, True, "none"),
+    AssetSpec("buildings_v2/pillar_sanh_b_white_v2", 1.30, False, "none"),
+    AssetSpec("buildings_v2/wall_block_b_upper_v2", 1.35, True, "window"),
+    AssetSpec("buildings_v2/wall_block_c_tower_v2", 1.40, True, "window"),
+    AssetSpec("buildings_v2/wall_block_c_counter_v2", 1.35, False, "warm_sign"),
+    AssetSpec("buildings_v2/wall_block_c_minimart_v2", 1.35, False, "window"),
+    AssetSpec("buildings_v2/wall_block_c_arches_v2", 1.40, False, "none"),
+    AssetSpec("buildings_v2/wall_link_ac_skybridge_v2", 1.35, True, "window"),
+    AssetSpec("buildings_v2/canopy_bc_ribbed_v2", 1.15, True, "none"),
+    AssetSpec("props_v2/prop_pepsi_vending_v2", 1.35, False, "cyan_glow"),
+    AssetSpec("props_v2/prop_kebab_cart_v2", 1.35, False, "warm_sign"),
+    AssetSpec("props_v2/prop_lockers_12_v2", 1.30, False, "none"),
+    AssetSpec("props_v2/prop_umbrella_red_v2", 1.35, False, "none"),
+    AssetSpec("props_v2/prop_canteen_green_table_v2", 1.25, False, "none"),
+    AssetSpec("props_v2/prop_campus_cat_v2", 1.10, False, "none"),
+    AssetSpec("props_v2/prop_save_star_v2", 0.90, False, "full_bright"),
 ]
 
 
@@ -106,6 +124,14 @@ def bake_asset(spec: AssetSpec) -> None:
         elif spec.emissive_mode == "window":
             is_glass = mask & (rgb[:, :, 2] > rgb[:, :, 0] + WINDOW_BLUE_EXCESS_MIN) & (rgb[:, :, 1] > WINDOW_GREEN_MIN)
             em[is_glass] = (196, 154, 86, 255)
+        elif spec.emissive_mode == "cyan_glow":
+            is_cyan = mask & (rgb[:, :, 2] > 0.72) & (rgb[:, :, 1] > 0.65)
+            em[is_cyan] = (115, 224, 248, 255)
+        elif spec.emissive_mode == "warm_sign":
+            is_warm = mask & (rgb[:, :, 0] > 0.85) & (rgb[:, :, 1] > 0.75) & (rgb[:, :, 2] < 0.86)
+            em[is_warm] = (232, 188, 108, 255)
+        elif spec.emissive_mode == "full_bright":
+            em[mask] = (255, 220, 110, 255)
         Image.fromarray(em, "RGBA").save(SPRITES / f"{spec.rel}_emissive.png")
 
     print(f"BAKED {spec.rel} ({arr.shape[1]}x{arr.shape[0]})")

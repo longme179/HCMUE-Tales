@@ -1,6 +1,16 @@
 extends Node
 
 const DEFAULT_MORNING_HOUR := 8.5
+const SAVE_STAR_FPS := 5.0
+const NPC_BOB_FREQ := 2.4
+const NPC_BOB_AMP_M := 0.018
+const ZONE_BANDS := [
+	[4.5, "280 An Dương Vương (Cổng 1–2)"],
+	[42.0, "Vùng 1 — Sân trước & Nhà A"],
+	[104.0, "Vùng 2 — Bãi xe / Nhà B / Nhà C"],
+	[156.0, "Vùng 3–4 — Nhà G / GĐ D / 221 NVC"],
+	[234.0, "Vùng 5 — Tòa H / Sân M / Dãy K"],
+]
 
 @onready var world_viewport: SubViewport = $WorldViewport
 @onready var world_root: Node3D = $WorldViewport/World3D
@@ -15,6 +25,8 @@ var _player: PlayerController3D
 var _occlusion: BuildingOcclusionController
 var _npc_nodes: Array[Dictionary] = []
 var _npc_time: float = 0.0
+var _save_star_mat: ShaderMaterial = null
+var _save_star_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -27,6 +39,8 @@ func _ready() -> void:
 
 	CampusGreyboxBuilder.build_full_campus_greybox(world_root, _occlusion)
 	Zone1ArtBuilder.build_zone1(world_root, _occlusion)
+	var z2_refs := Zone2CentralBuilder.build_zone2(world_root, _occlusion)
+	_save_star_mat = z2_refs.get("save_star_mat", null) as ShaderMaterial
 	_spawn_player_and_npcs()
 	_occlusion.update_occlusion(_player.get_occlusion_pos(), 0.016, true)
 
@@ -71,12 +85,16 @@ func _resize_integer_layout() -> void:
 
 func _process(delta: float) -> void:
 	_npc_time += delta
+	if _save_star_mat:
+		_save_star_timer += delta * SAVE_STAR_FPS
+		var frame_idx := int(floor(_save_star_timer)) % Zone2CentralBuilder.SAVE_STAR_FRAMES
+		_save_star_mat.set_shader_parameter("uv_offset", Vector2(float(frame_idx) / float(Zone2CentralBuilder.SAVE_STAR_FRAMES), 0.0))
 	for entry in _npc_nodes:
 		var mi: MeshInstance3D = entry["mesh"]
 		if is_instance_valid(mi):
 			var base_y: float = entry["base_y"]
 			var phase: float = entry["phase"]
-			mi.position.y = base_y + sin(_npc_time * 2.4 + phase) * 0.018
+			mi.position.y = base_y + sin(_npc_time * NPC_BOB_FREQ + phase) * NPC_BOB_AMP_M
 	if _player:
 		if _occlusion:
 			_occlusion.update_occlusion(_player.get_occlusion_pos(), delta, false)
@@ -85,18 +103,10 @@ func _process(delta: float) -> void:
 
 func _zone_label_for_pos(p: Vector3) -> String:
 	var north_m := -p.z
-	if north_m < 4.5:
-		return "280 An Dương Vương (Cổng 1–2)"
-	elif north_m < 42.0:
-		return "Vùng 1 — Sân trước & Nhà A"
-	elif north_m < 104.0:
-		return "Vùng 2 — Bãi xe / Nhà B / Nhà C"
-	elif north_m < 156.0:
-		return "Vùng 3–4 — Nhà G / GĐ D / 221 NVC"
-	elif north_m < 234.0:
-		return "Vùng 5 — Tòa H / Sân M / Dãy K"
-	else:
-		return "Vùng 6 — THTH (Dãy Cổ Pháp / J / I)"
+	for band in ZONE_BANDS:
+		if north_m < float(band[0]):
+			return String(band[1])
+	return "Vùng 6 — THTH (Dãy Cổ Pháp / J / I)"
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -131,70 +141,33 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _spawn_player_and_npcs() -> void:
-	# Spawn 1.70m Freshman Student right at Gate 2 sidewalk threshold (X = 13.81m, Z = 2.0m)!
 	_player = PlayerController3D.new()
 	_player.position = Vector3(13.81, 0.0, 2.0)
 	world_root.add_child(_player)
 
-	# NPC 1: Gate 2 Security Guard beside Guard Booth
-	_spawn_npc(
-		Vector3(10.1, 0.02, 1.3), "res://assets/sprites/characters/char_guard_v2", 0, 1.74,
-		"SPEAKER_GUARD", "guard", "res://assets/sprites/portraits/portrait_guard.png",
-		["NPC_GUARD_1", "NPC_GUARD_2"]
-	)
-
-	# NPC 2: Snack Cart Auntie (Nón Lá) at Gate 2
-	_spawn_npc(
-		Vector3(7.9, 0.02, 2.65), "res://assets/sprites/characters/char_vendor_v2", 0, 1.62,
-		"SPEAKER_KEBAB", "kebab", "res://assets/sprites/portraits/portrait_kebab.png",
-		["NPC_KEBAB_1", "NPC_KEBAB_2"]
-	)
-
-	_spawn_npc(
-		Vector3(15.2, 0.02, -3.5), "res://assets/sprites/characters/char_student_a_v2", 2, 1.66,
-		"SPEAKER_PARTNER", "partner", "res://assets/sprites/portraits/portrait_partner.png",
-		["NPC_PARTNER_1", "NPC_PARTNER_2", "NPC_PARTNER_3"]
-	)
-	_spawn_npc(
-		Vector3(26.5, 0.02, -13.2), "res://assets/sprites/characters/char_student_b_v2", 3, 1.72,
-		"SPEAKER_NARRATOR", "narrator", "",
-		["OBJ_STAIRS_A_1", "OBJ_STAIRS_A_2"]
-	)
-	_spawn_npc(
-		Vector3(73.2, 0.02, -8.4), "res://assets/sprites/characters/char_student_a_v2", 0, 1.66,
-		"SPEAKER_NARRATOR", "narrator", "",
-		["OBJ_STAIRS_A_1", "OBJ_STAIRS_A_2"]
-	)
-	_spawn_npc(
-		Vector3(10.8, 0.02, -26.2), "res://assets/sprites/characters/char_student_b_v2", 0, 1.72,
-		"SPEAKER_NARRATOR", "narrator", "",
-		["OBJ_BENCH_VNPT_1", "OBJ_BENCH_VNPT_2"]
-	)
-	_spawn_npc(
-		Vector3(12.2, 0.02, -27.4), "res://assets/sprites/characters/char_student_a_v2", 2, 1.66,
-		"SPEAKER_NARRATOR", "narrator", "",
-		["OBJ_CARD_BOOTH_1", "OBJ_CARD_BOOTH_2"]
-	)
-	_spawn_npc(
-		Vector3(41.5, 0.03, -12.6), "res://assets/sprites/characters/char_student_a_v2", 3, 1.66,
-		"SPEAKER_NARRATOR", "narrator", "",
-		["OBJ_STAIRS_A_1", "OBJ_STAIRS_A_2"]
-	)
-	_spawn_npc(
-		Vector3(82.5, 0.03, -8.2), "res://assets/sprites/characters/char_student_b_v2", 2, 1.72,
-		"SPEAKER_NARRATOR", "narrator", "",
-		["OBJ_LOVE_SIGN_1", "OBJ_LOVE_SIGN_2"]
-	)
-	_spawn_npc(
-		Vector3(98.5, 0.085, -22.5), "res://assets/sprites/characters/char_student_a_v2", 0, 1.66,
-		"SPEAKER_NARRATOR", "narrator", "",
-		["OBJ_BOARD_36_1", "OBJ_BOARD_36_2"]
-	)
-	_spawn_npc(
-		Vector3(74.8, 4.18, -23.4), "res://assets/sprites/characters/char_student_b_v2", 0, 1.72,
-		"SPEAKER_NARRATOR", "narrator", "",
-		["OBJ_STAIRS_A_1", "OBJ_STAIRS_A_2"]
-	)
+	var npc_spawns := [
+		[Vector3(10.1, 0.02, 1.3), "res://assets/sprites/characters/char_guard_v2", 0, 1.74, "SPEAKER_GUARD", "guard", "res://assets/sprites/portraits/portrait_guard.png", ["NPC_GUARD_1", "NPC_GUARD_2"]],
+		[Vector3(7.9, 0.02, 2.65), "res://assets/sprites/characters/char_vendor_v2", 0, 1.62, "SPEAKER_KEBAB", "kebab", "res://assets/sprites/portraits/portrait_kebab.png", ["NPC_KEBAB_1", "NPC_KEBAB_2"]],
+		[Vector3(15.2, 0.02, -3.5), "res://assets/sprites/characters/char_student_a_v2", 2, 1.66, "SPEAKER_PARTNER", "partner", "res://assets/sprites/portraits/portrait_partner.png", ["NPC_PARTNER_1", "NPC_PARTNER_2", "NPC_PARTNER_3"]],
+		[Vector3(26.5, 0.02, -13.2), "res://assets/sprites/characters/char_student_b_v2", 3, 1.72, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_STAIRS_A_1", "OBJ_STAIRS_A_2"]],
+		[Vector3(73.2, 0.02, -8.4), "res://assets/sprites/characters/char_student_a_v2", 0, 1.66, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_STAIRS_A_1", "OBJ_STAIRS_A_2"]],
+		[Vector3(10.8, 0.02, -26.2), "res://assets/sprites/characters/char_student_b_v2", 0, 1.72, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_BENCH_VNPT_1", "OBJ_BENCH_VNPT_2"]],
+		[Vector3(12.2, 0.02, -27.4), "res://assets/sprites/characters/char_student_a_v2", 2, 1.66, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_CARD_BOOTH_1", "OBJ_CARD_BOOTH_2"]],
+		[Vector3(41.5, 0.03, -12.6), "res://assets/sprites/characters/char_student_a_v2", 3, 1.66, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_STAIRS_A_1", "OBJ_STAIRS_A_2"]],
+		[Vector3(82.5, 0.03, -8.2), "res://assets/sprites/characters/char_student_b_v2", 2, 1.72, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_LOVE_SIGN_1", "OBJ_LOVE_SIGN_2"]],
+		[Vector3(98.5, 0.085, -22.5), "res://assets/sprites/characters/char_student_a_v2", 0, 1.66, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_BOARD_36_1", "OBJ_BOARD_36_2"]],
+		[Vector3(74.8, 4.18, -23.4), "res://assets/sprites/characters/char_student_b_v2", 0, 1.72, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_STAIRS_A_1", "OBJ_STAIRS_A_2"]],
+		[Vector3(84.2, 0.48, -65.3), "res://assets/sprites/characters/char_student_a_v2", 0, 1.68, "SPEAKER_PARTNER", "partner", "res://assets/sprites/portraits/portrait_partner.png", ["NPC_PARTNER_1", "NPC_PARTNER_2", "NPC_PARTNER_3"]],
+		[Vector3(144.4, 0.035, -39.2), "res://assets/sprites/characters/char_vendor_v2", 0, 1.62, "SPEAKER_KEBAB", "kebab", "res://assets/sprites/portraits/portrait_kebab.png", ["NPC_KEBAB_1", "NPC_KEBAB_2"]],
+		[Vector3(68.5, 0.085, -75.0), "res://assets/sprites/characters/char_student_b_v2", 3, 1.70, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_SANHB_TABLES_1", "OBJ_SANHB_TABLES_2"]],
+		[Vector3(96.0, 0.085, -80.5), "res://assets/sprites/characters/char_student_a_v2", 2, 1.66, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_SANHB_TABLES_1", "OBJ_SANHB_TABLES_2"]],
+		[Vector3(147.8, 0.035, -30.5), "res://assets/sprites/characters/char_student_b_v2", 0, 1.72, "SPEAKER_NARRATOR", "narrator", "", ["OBJ_LOCKERS_1", "OBJ_LOCKERS_2"]],
+	]
+	for spec in npc_spawns:
+		var keys: Array[String] = []
+		for k in spec[7]:
+			keys.append(String(k))
+		_spawn_npc(spec[0] as Vector3, String(spec[1]), int(spec[2]), float(spec[3]), String(spec[4]), String(spec[5]), String(spec[6]), keys)
 
 
 func _spawn_npc(pos: Vector3, char_base: String, facing: int, height_m: float, spk: String, voice: String, portrait: String, keys: Array[String]) -> void:

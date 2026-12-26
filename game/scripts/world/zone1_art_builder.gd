@@ -13,6 +13,21 @@ static func add_static_box_collider(parent: Node3D, center_base: Vector3, size_x
 	_add_static_box_collider(parent, center_base, size_xyz)
 
 
+static func add_interactable(
+	parent: Node3D,
+	pos: Vector3,
+	spk: String,
+	voice: String,
+	portrait: String,
+	keys: Array[String],
+	radius: float = 1.6,
+	emp: int = 0,
+	flag: String = "",
+	is_save: bool = false
+) -> void:
+	_add_interactable(parent, pos, spk, voice, portrait, keys, radius, emp, flag, is_save)
+
+
 static func _add_night_lamp(parent: Node3D, pos: Vector3, col: Color, energy: float, rng: float) -> OmniLight3D:
 	var l := OmniLight3D.new()
 	l.position = pos
