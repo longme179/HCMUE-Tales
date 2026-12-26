@@ -1,6 +1,8 @@
 extends RefCounted
 class_name Zone1ArtBuilder
 
+const FENCE_PILLAR_Z_OFFSET_M := 0.04
+
 
 static func add_night_lamp(parent: Node3D, pos: Vector3, col: Color, energy: float, rng: float) -> OmniLight3D:
 	return _add_night_lamp(parent, pos, col, energy, rng)
@@ -176,10 +178,10 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 
 	for px in [10.81, 16.81]:
 		PixelMaterialFactory.make_upright_sprite_metric(
-			z1, Vector3(px, 0.0, 0.0), "res://assets/sprites/props_v2/prop_gate_pillar_v2", 0.0, true, false, 2.6
+			z1, Vector3(px, 0.0, FENCE_PILLAR_Z_OFFSET_M), "res://assets/sprites/props_v2/prop_gate_pillar_v2", 0.0, true, false, 1.05
 		)
 		_add_static_box_collider(z1, Vector3(px, 0.0, 0.0), Vector3(0.65, 3.6, 0.65))
-		_add_night_lamp(z1, Vector3(px, 3.55, 0.4), Color(1.0, 0.82, 0.44), 2.2, 11.0)
+		_add_night_lamp(z1, Vector3(px, 3.55, 0.4), Color(1.0, 0.82, 0.44), 1.65, 11.0)
 
 	PixelMaterialFactory.make_upright_sprite_metric(
 		z1, Vector3(18.6, 0.8, 0.18), "res://assets/sprites/props_v2/prop_vine_canopy_v2", 0.03, true
@@ -210,7 +212,7 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 		true, Color.WHITE, Color(0.92, 0.90, 0.86), Color(0.82, 0.80, 0.76), 0.35,
 		"res://assets/sprites/buildings_v2/wall_greybox_v2"
 	)
-	_add_night_lamp(z1, Vector3(8.5, 2.6, 0.6), Color(1.0, 0.86, 0.56), 2.0, 8.5)
+	_add_night_lamp(z1, Vector3(8.5, 2.6, 0.6), Color(1.0, 0.86, 0.56), 1.35, 8.5)
 
 	var bk_slice := PixelMaterialFactory.make_floor_slice_metric(
 		bookshop_root, Vector3(3.4, 0.0, -6.25), Vector3(6.0, 4.12, 12.3),
@@ -220,7 +222,7 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 		true, Color.WHITE, Color(0.92, 0.90, 0.86), Color(0.75, 0.78, 0.82), 0.35,
 		"res://assets/sprites/buildings_v2/wall_greybox_v2"
 	)
-	_add_night_lamp(z1, Vector3(3.4, 2.8, 0.8), Color(0.92, 0.94, 1.0), 1.9, 8.5)
+	_add_night_lamp(z1, Vector3(3.4, 2.8, 0.8), Color(0.92, 0.94, 1.0), 1.30, 8.5)
 
 	if occlusion:
 		occlusion.register_building(
@@ -291,9 +293,9 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 
 	for g1x in [71.12, 79.12]:
 		PixelMaterialFactory.make_upright_sprite_metric(
-			z1, Vector3(g1x, 0.0, 0.0), "res://assets/sprites/props_v2/prop_gate1_pillar_v2", 0.0, true, false, 2.8
+			z1, Vector3(g1x, 0.0, 0.0), "res://assets/sprites/props_v2/prop_gate1_pillar_v2", 0.0, true, false, 1.25
 		)
-		_add_night_lamp(z1, Vector3(g1x, 3.85, 0.5), Color(1.0, 0.84, 0.46), 2.2, 12.0)
+		_add_night_lamp(z1, Vector3(g1x, 3.85, 0.5), Color(1.0, 0.84, 0.46), 1.8, 12.0)
 
 	for span_arr in [[17.2, 70.7], [79.6, 136.5]]:
 		var fx: float = span_arr[0]
@@ -310,9 +312,9 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 			)
 			if bay_idx % 2 == 1 and fx + 3.75 < fx_end - 1.0:
 				PixelMaterialFactory.make_upright_sprite_metric(
-					z1, Vector3(fx + 3.75, 0.0, 0.05), "res://assets/sprites/props_v2/prop_gate_pillar_v2", 0.0, true, false, 2.4
+					z1, Vector3(fx + 3.75, 0.0, 0.05), "res://assets/sprites/props_v2/prop_gate_pillar_v2", 0.0, true, false, 1.0
 				)
-				_add_night_lamp(z1, Vector3(fx + 3.75, 3.45, 0.5), Color(1.0, 0.82, 0.48), 2.0, 9.5)
+				_add_night_lamp(z1, Vector3(fx + 3.75, 3.45, 0.5), Color(1.0, 0.82, 0.48), 1.65, 9.5)
 			fx += 3.75
 			bay_idx += 1
 
@@ -432,7 +434,7 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 	PixelVfxSprite3D.spawn(z1, "butterfly", Vector3(92.0, 0.35, -4.8), 0.75, false, 2.1)
 
 	for mote_pos in [
-		Vector3(10.81, 2.5, 0.2), Vector3(16.81, 2.5, 0.2),
-		Vector3(21.5, 2.6, -8.6), Vector3(7.4, 2.6, -25.8), Vector3(71.12, 2.8, 0.2),
+		Vector3(10.81, 2.65, 0.08), Vector3(16.81, 2.65, 0.08),
+		Vector3(21.5, 2.6, -8.6), Vector3(7.4, 2.6, -25.8), Vector3(71.12, 2.8, 0.08),
 	]:
-		PixelVfxSprite3D.spawn(z1, "lamp_motes", mote_pos, 0.85, true, mote_pos.x * 0.13)
+		PixelVfxSprite3D.spawn(z1, "lamp_motes", mote_pos, 0.60, true, mote_pos.x * 0.13)

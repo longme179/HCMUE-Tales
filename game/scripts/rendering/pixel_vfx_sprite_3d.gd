@@ -56,7 +56,9 @@ static func spawn(
 
 	var base_path := "res://assets/sprites/vfx/vfx_" + vfx_name
 	var uv_s := Vector2(1.0 / float(node._cols), 1.0 / float(node._rows))
-	node._mat = PixelMaterialFactory.make_material(base_path, uv_s, 0.0, 2.2, false, 4.25, true, 0.0, Color.WHITE)
+	var vfx_emissive := 0.95 if night_only else 1.25
+	var vfx_tint := Color(1.0, 0.90, 0.68) if night_only else Color.WHITE
+	node._mat = PixelMaterialFactory.make_material(base_path, uv_s, 0.0, vfx_emissive, false, 4.25, true, 0.0, vfx_tint)
 	node.material_override = node._mat
 	parent.add_child(node)
 	node._apply_frame(0)
@@ -81,5 +83,5 @@ func _apply_frame(idx: int) -> void:
 	if _mat == null:
 		return
 	var c := idx % _cols
-	var r := idx / _cols
+	var r := int(floor(float(idx) / float(_cols)))
 	_mat.set_shader_parameter("uv_offset", Vector2(float(c) / float(_cols), float(r) / float(_rows)))

@@ -7,6 +7,7 @@ const FLOOR_2_Y := 7.70
 const UPPER_STORIES_H := 14.00
 const PORTICO_TOTAL_H := FLOOR_1_H + UPPER_STORIES_H
 const GRAND_STAIR_TEX_SPAN_M := 8.75
+const SLAB_CLEARANCE_M := 0.03
 
 
 static func build(z1: Node3D, occlusion: BuildingOcclusionController) -> void:
@@ -383,13 +384,13 @@ static func _build_lau1_walkable_floor(block_a: Node3D, z1: Node3D, groups: Dict
 	))
 
 	var l1_elev_shaft := PixelMaterialFactory.make_floor_slice_metric(
-		block_a, Vector3(69.2, FLOOR_1_Y, -35.6), Vector3(4.0, FLOOR_1_H - 0.03, 3.6),
+		block_a, Vector3(69.2, FLOOR_1_Y, -35.6), Vector3(4.0, FLOOR_1_H - SLAB_CLEARANCE_M, 3.6),
 		"res://assets/sprites/buildings_v2/pillar_block_a_cream_v2", "", "", true
 	)
 	f1.append_array(l1_elev_shaft["walls"])
 
 	var l1_elev := PixelMaterialFactory.make_wall_quad_metric(
-		block_a, Vector3(69.2, FLOOR_1_Y, -33.74), 3.33, FLOOR_1_H - 0.03,
+		block_a, Vector3(69.2, FLOOR_1_Y, -33.74), 3.33, FLOOR_1_H - SLAB_CLEARANCE_M,
 		"res://assets/sprites/buildings_v2/wall_block_a_elevators_v2",
 		false, 4.25, 0.25, Color.WHITE, false, false
 	)
@@ -397,7 +398,7 @@ static func _build_lau1_walkable_floor(block_a: Node3D, z1: Node3D, groups: Dict
 
 	for lx_door in [67.6, 85.4]:
 		var entry_wall := PixelMaterialFactory.make_floor_slice_metric(
-			block_a, Vector3(lx_door, FLOOR_1_Y, -18.65), Vector3(9.2, FLOOR_1_H, 0.36),
+			block_a, Vector3(lx_door, FLOOR_1_Y, -18.65), Vector3(9.2, FLOOR_1_H - SLAB_CLEARANCE_M, 0.36),
 			"res://assets/sprites/buildings_v2/wall_block_a_lobby_glass_v2", "", "", true
 		)
 		f1.append_array(entry_wall["walls"])
@@ -424,7 +425,7 @@ static func _build_lau1_walkable_floor(block_a: Node3D, z1: Node3D, groups: Dict
 		var wcx := (wx0 + wx1) * 0.5
 
 		var office_blk := PixelMaterialFactory.make_floor_slice_metric(
-			block_a, Vector3(wcx, FLOOR_1_Y, -26.6), Vector3(ww, FLOOR_1_H - 0.03, 16.0),
+			block_a, Vector3(wcx, FLOOR_1_Y, -26.6), Vector3(ww, FLOOR_1_H - SLAB_CLEARANCE_M, 16.0),
 			"res://assets/sprites/buildings_v2/wall_block_a_upper_v2",
 			"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2",
 			"res://assets/sprites/tiles_v2/tile_greybox_campus_v2",

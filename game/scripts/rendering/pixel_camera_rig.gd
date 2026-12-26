@@ -100,12 +100,11 @@ func _update_snapped_camera() -> void:
 	var cam_offset := Vector3(0.0, 56.0, 56.0)
 	var desired_world := _smooth_focus + cam_offset
 
-	var basis := camera.global_transform.basis
-	# Exact 1-texel size in meters (identical for both 360px active and 362px padded viewport!)
+	var cam_basis := camera.global_transform.basis
 	var texel_size := (BASE_ORTHO_SIZE * zoom_multiplier) / BASE_PIXEL_HEIGHT
-	var proj_x := desired_world.dot(basis.x)
-	var proj_y := desired_world.dot(basis.y)
-	var proj_z := desired_world.dot(basis.z)
+	var proj_x := desired_world.dot(cam_basis.x)
+	var proj_y := desired_world.dot(cam_basis.y)
+	var proj_z := desired_world.dot(cam_basis.z)
 
 	var snapped_x: float = floorf(proj_x / texel_size) * texel_size
 	var snapped_y: float = floorf(proj_y / texel_size) * texel_size
@@ -126,7 +125,7 @@ func _update_snapped_camera() -> void:
 			-floorf(fy * s) / s
 		)
 
-	camera.global_position = basis.x * snapped_x + basis.y * snapped_y + basis.z * snapped_z
+	camera.global_position = cam_basis.x * snapped_x + cam_basis.y * snapped_y + cam_basis.z * snapped_z
 
 	if _blit_mat:
 		_blit_mat.set_shader_parameter("subpixel_offset", sub_px)

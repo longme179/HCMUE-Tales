@@ -267,6 +267,57 @@ static func make_column_metric(
 	return mi
 
 
+const MIN_COPING_HEIGHT_M := 1.5
+const WALKABLE_FLOOR_MAX_Y_M := 5.0
+const COPING_CLEARANCE_M := 0.03
+const NARROW_WALL_MAX_M := 1.25
+const WALL_COPING_WIDTH_M := 0.42
+const MIN_CUTAWAY_INNER_M := 0.2
+const COPING_CREAM_TEX := "res://assets/sprites/buildings_v2/wall_coping_cream_v2"
+const COPING_TERRACOTTA_TEX := "res://assets/sprites/buildings_v2/wall_coping_terracotta_v2"
+const CUTAWAY_CAP_TEX := "res://assets/sprites/buildings_v2/wall_cutaway_cap_v2"
+
+
+static func _add_wall_coping_and_cutaway(
+	root: Node3D,
+	center_base_pos: Vector3,
+	size_xyz: Vector3,
+	wall_tex: String,
+	cap_tex: String,
+	wall_tint: Color,
+	walls: Array,
+	coping_tex_override: String = ""
+) -> void:
+	if size_xyz.y < MIN_COPING_HEIGHT_M or (cap_tex != "" and center_base_pos.y >= WALKABLE_FLOOR_MAX_Y_M):
+		return
+	var coping_tex := coping_tex_override
+	if coping_tex == "":
+		coping_tex = COPING_TERRACOTTA_TEX if wall_tex.find("terracotta") != -1 else COPING_CREAM_TEX
+	var y_top := size_xyz.y - COPING_CLEARANCE_M
+	if size_xyz.x <= NARROW_WALL_MAX_M or size_xyz.z <= NARROW_WALL_MAX_M:
+		walls.append(make_ground_patch_metric(
+			root, Vector3(0.0, y_top, 0.0), Vector2(size_xyz.x, size_xyz.z),
+			coping_tex, wall_tint, true
+		))
+		return
+	var inner_w := size_xyz.x - WALL_COPING_WIDTH_M * 2.0
+	var inner_d := size_xyz.z - WALL_COPING_WIDTH_M * 2.0
+	for sdir in [-1.0, 1.0]:
+		walls.append(make_ground_patch_metric(
+			root, Vector3(sdir * (size_xyz.x * 0.5 - WALL_COPING_WIDTH_M * 0.5), y_top, 0.0),
+			Vector2(WALL_COPING_WIDTH_M, size_xyz.z), coping_tex, wall_tint, true
+		))
+		walls.append(make_ground_patch_metric(
+			root, Vector3(0.0, y_top, sdir * (size_xyz.z * 0.5 - WALL_COPING_WIDTH_M * 0.5)),
+			Vector2(inner_w, WALL_COPING_WIDTH_M), coping_tex, wall_tint, true
+		))
+	if cap_tex == "" and inner_w > MIN_CUTAWAY_INNER_M and inner_d > MIN_CUTAWAY_INNER_M:
+		walls.append(make_ground_patch_metric(
+			root, Vector3(0.0, y_top, 0.0), Vector2(inner_w, inner_d),
+			CUTAWAY_CAP_TEX, Color.WHITE, true
+		))
+
+
 ## Exact 0-Mixel 3D Floor Slice returning separated { "walls": [...], "floor": [...], "cap": [...] }
 ## so BuildingOcclusionController can cleanly hide upper floors & ceiling caps while keeping
 ## ONLY the player's current floor slab + perimeter walls 100% visible!
@@ -318,6 +369,8 @@ static func make_floor_slice_metric(
 	if floor_tex != "":
 		var fl_y := 0.08 if center_base_pos.y < 0.1 else 0.03
 		floors.append(make_ground_patch_metric(root, Vector3(0.0, fl_y, 0.0), Vector2(size_xyz.x - 0.1, size_xyz.z - 0.1), floor_tex, floor_tint, false))
+
+	_add_wall_coping_and_cutaway(root, center_base_pos, size_xyz, wall_tex, cap_tex, wall_tint, walls)
 
 	# Top ceiling/roof cap of this floor
 	if cap_tex != "":

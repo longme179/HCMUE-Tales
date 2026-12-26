@@ -77,7 +77,7 @@ void fragment() {
 	vec3 em = sky_bounce * (0.42 + 0.58 * col.rgb);
 
 	if (use_emissive_map) {
-		float em_mult = mix(0.25, 1.25, night_factor);
+		float em_mult = mix(0.02, 0.72, night_factor);
 		em += texture(emissive_tex, v_uv).rgb * emissive_energy * em_mult;
 	}
 
