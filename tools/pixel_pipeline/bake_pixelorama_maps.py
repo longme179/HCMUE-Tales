@@ -41,6 +41,19 @@ ASSETS = [
     AssetSpec("props_v2/prop_directory_board_v2", 1.35, False, "none"),
     AssetSpec("props_v2/prop_festive_pennants_v2", 1.15, False, "none"),
     AssetSpec("props_v2/prop_potted_urn_v2", 1.35, False, "none"),
+    AssetSpec("props_v2/prop_planter_rail_v2", 1.25, False, "none"),
+    AssetSpec("props_v2/prop_shrub_hedge_v2", 1.35, False, "none"),
+    AssetSpec("props_v2/prop_patio_umbrella_maroon_v2", 1.40, False, "none"),
+    AssetSpec("props_v2/prop_car_sedan_v2", 1.45, False, "none"),
+    AssetSpec("props_v2/prop_car_dark_v2", 1.45, False, "none"),
+    AssetSpec("props_v2/prop_traffic_cone_v2", 1.30, False, "none"),
+    AssetSpec("props_v2/prop_bollard_red_v2", 1.30, False, "none"),
+    AssetSpec("props_v2/prop_bonsai_pot_v2", 1.40, False, "none"),
+    AssetSpec("props_v2/prop_flower_cluster_v2", 1.25, False, "none"),
+    AssetSpec("props_v2/prop_leaf_scatter_v2", 0.90, False, "none"),
+    AssetSpec("props_v2/prop_campus_banner_v2", 1.20, False, "none"),
+    AssetSpec("tiles_v2/tile_parking_lane_yellow_v2", 0.85, True, "none"),
+    AssetSpec("tiles_v2/tile_parking_stall_white_v2", 0.85, True, "none"),
 ]
 
 

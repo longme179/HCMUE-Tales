@@ -22,6 +22,8 @@ var distance_walked_m: float = 0.0
 var stopwatch_elapsed_s: float = 0.0
 var stopwatch_running: bool = false
 
+var _grounded_y: float = 0.0
+
 var _facing: int = 0 # 0=Down, 1=Up, 2=Left, 3=Right
 var _anim_timer: float = 0.0
 var _anim_frame: int = 0
@@ -94,8 +96,17 @@ func _ready() -> void:
 	add_child(_interact_area)
 
 	_prev_xz = Vector2(global_position.x, global_position.z)
+	_grounded_y = global_position.y
 	_update_sprite_uv()
 	RenderingServer.global_shader_parameter_set("player_world_pos", global_position)
+
+
+func sync_grounded_y() -> void:
+	_grounded_y = global_position.y
+
+
+func get_occlusion_pos() -> Vector3:
+	return Vector3(global_position.x, _grounded_y, global_position.z)
 
 
 func reset_stopwatch() -> void:
@@ -173,6 +184,10 @@ func _physics_process(delta: float) -> void:
 	if global_position.y < 0.0:
 		global_position.y = 0.0
 		velocity.y = 0.0
+		_grounded_y = 0.0
+
+	if is_on_floor():
+		_grounded_y = global_position.y
 
 	var cur_xz := Vector2(global_position.x, global_position.z)
 	var step_d := cur_xz.distance_to(_prev_xz)

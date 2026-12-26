@@ -396,6 +396,11 @@ static func _build_lau1_walkable_floor(block_a: Node3D, z1: Node3D, groups: Dict
 		))
 		Zone1ArtBuilder.add_static_box_collider(block_a, Vector3(urn_x, FLOOR_1_Y, -17.85), Vector3(0.76, 1.2, 0.76))
 
+	for lobby_bonsai_x in [73.2, 79.8]:
+		f1.append(PixelMaterialFactory.make_upright_sprite_metric(
+			block_a, Vector3(lobby_bonsai_x, FLOOR_1_SURFACE_Y, -28.6), "res://assets/sprites/props_v2/prop_bonsai_pot_v2", 0.012, false
+		))
+
 	for rail_seg in [[63.66, 0.76], [66.28, 2.24], [86.72, 2.24], [89.34, 0.76]]:
 		f1.append(PixelMaterialFactory.make_wall_quad_metric(
 			block_a, Vector3(float(rail_seg[0]), FLOOR_1_Y, -16.80), float(rail_seg[1]), 1.12,

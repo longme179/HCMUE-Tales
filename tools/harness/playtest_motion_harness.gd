@@ -12,6 +12,9 @@ enum Phase {
 
 const OUT_DIR := "/home/kimhoanglong/agent-collab/hcmue-tale/tools/harness/out/playtest"
 const SCENE_PATH := "res://scenes/world/CampusWorld.tscn"
+const JUMP_TEST_HOP_VELOCITY := 4.45
+const DEFAULT_SETTLE_FRAMES := 10
+const JUMP_APEX_SETTLE_FRAMES := 14
 
 var _scene: Node = null
 var _player: CharacterBody3D = null
@@ -33,13 +36,13 @@ var _occ_tests := [
 	{"id": "occ_01_courtyard_corner_clean", "label": "Courtyard Corner + Calm Road (FULL)", "pos": Vector3(17.5, 0.0, -13.5), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 	{"id": "occ_02_block_a_side_100pct", "label": "Sidewalk Outer Edge 2.2m (FULL op=1.00)", "pos": Vector3(14.92, 0.0, -28.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 	{"id": "occ_03_block_a_side_50pct", "label": "Sidewalk Mid 1.1m (FADE op=0.50 + Shadow)", "pos": Vector3(16.02, 0.0, -28.0), "bldg": "bldg_block_a", "expect": "FADE_0", "op_min": 0.45, "op_max": 0.55, "expect_shadow_proxies": true},
-	{"id": "occ_04_block_a_east_colonnade", "label": "Block A Ground Terracotta Colonnade + IT Center (OCC_0)", "pos": Vector3(95.0, 0.0, -21.5), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
-	{"id": "occ_05_block_a_lau1_compass_lobby", "label": "Block A Lau 1 Compass Lobby + 4 Columns (OCC_1)", "pos": Vector3(76.5, 4.18, -25.2), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_04_block_a_east_colonnade", "label": "Block A Ground Terracotta Colonnade + IT Center (OCC_0)", "pos": Vector3(95.0, 0.0, -21.5), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true, "jump_test": true},
+	{"id": "occ_05_block_a_lau1_compass_lobby", "label": "Block A Lau 1 Compass Lobby + 4 Columns (OCC_1)", "pos": Vector3(76.5, 4.18, -25.2), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true, "jump_test": true},
 	{"id": "occ_06_block_a_lau1_portico", "label": "Block A Lau 1 Portico + 6 Columns + Pennants (OCC_1)", "pos": Vector3(76.5, 4.18, -17.8), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
 	{"id": "occ_07_block_b_open_sanh_b", "label": "Inside Block B Open Pilotis Sanh B (OCC_0)", "pos": Vector3(62.0, 0.0, -82.0), "bldg": "bldg_block_b", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
 	{"id": "occ_08_z54_card_booth", "label": "Card Booth Z=-51m (FULL op=1.00, Zero Seam)", "pos": Vector3(13.65, 0.0, -51.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
 	{"id": "occ_09_block_a_lau1_west_veranda", "label": "Block A Lau 1 West Veranda + Rail + Urn (OCC_1)", "pos": Vector3(67.8, 4.18, -17.4), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
-	{"id": "occ_10_block_a_ground_west_stairs", "label": "Block A Ground West of Grand Stairs (OCC_0)", "pos": Vector3(65.5, 0.0, -17.6), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_10_block_a_ground_west_stairs", "label": "Block A Ground West of Grand Stairs (OCC_0 + Jump)", "pos": Vector3(65.5, 0.0, -17.6), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true, "jump_test": true},
 ]
 var _occ_idx: int = 0
 
@@ -157,13 +160,12 @@ func _process(delta: float) -> bool:
 			var t: Dictionary = _occ_tests[_occ_idx]
 			if _frame_in_phase == 0:
 				_teleport(t["pos"] as Vector3)
-				if t.has("cam_override"):
-					_cam_rig.set("target_path", NodePath())
-					_cam_rig.call("snap_immediately", t["cam_override"] as Vector3)
-				else:
-					_cam_rig.set("target_path", _cam_rig.get_path_to(_player))
+				_cam_rig.set("target_path", _cam_rig.get_path_to(_player))
+				if bool(t.get("jump_test", false)):
+					_player.velocity.y = JUMP_TEST_HOP_VELOCITY
 			_frame_in_phase += 1
-			if _frame_in_phase >= 10:
+			var settle_frames := JUMP_APEX_SETTLE_FRAMES if bool(t.get("jump_test", false)) else DEFAULT_SETTLE_FRAMES
+			if _frame_in_phase >= settle_frames:
 				var actual := String(_occlusion.call("get_building_state", String(t["bldg"])))
 				var actual_op := float(_occlusion.call("get_building_opacity", String(t["bldg"])))
 				var active_proxies := int(_occlusion.call("get_active_shadow_proxy_count", String(t["bldg"])))
@@ -200,6 +202,8 @@ func _process(delta: float) -> bool:
 func _teleport(pos: Vector3) -> void:
 	_player.velocity = Vector3.ZERO
 	_player.global_position = pos
+	if _player.has_method("sync_grounded_y"):
+		_player.call("sync_grounded_y")
 	_occlusion.call("update_occlusion", pos, 0.016, true)
 	_cam_rig.call("snap_immediately", pos)
 

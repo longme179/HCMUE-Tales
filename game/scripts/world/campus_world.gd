@@ -28,7 +28,7 @@ func _ready() -> void:
 	CampusGreyboxBuilder.build_full_campus_greybox(world_root, _occlusion)
 	Zone1ArtBuilder.build_zone1(world_root, _occlusion)
 	_spawn_player_and_npcs()
-	_occlusion.update_occlusion(_player.global_position, 0.016, true)
+	_occlusion.update_occlusion(_player.get_occlusion_pos(), 0.016, true)
 
 	GameState.set_time_hour(DEFAULT_MORNING_HOUR)
 	atmosphere.apply_hour(DEFAULT_MORNING_HOUR)
@@ -79,7 +79,7 @@ func _process(delta: float) -> void:
 			mi.position.y = base_y + sin(_npc_time * 2.4 + phase) * 0.018
 	if _player:
 		if _occlusion:
-			_occlusion.update_occlusion(_player.global_position, delta, false)
+			_occlusion.update_occlusion(_player.get_occlusion_pos(), delta, false)
 		hud.update_metric_overlay(_player, _zone_label_for_pos(_player.global_position))
 
 
@@ -150,7 +150,6 @@ func _spawn_player_and_npcs() -> void:
 		["NPC_KEBAB_1", "NPC_KEBAB_2"]
 	)
 
-	# NPC 3 & 4 & 5 & 6: Living HCMUE Students across Gate 2, West Wing, Grand Stairs & West Spine!
 	_spawn_npc(
 		Vector3(15.2, 0.02, -3.5), "res://assets/sprites/characters/char_student_a_v2", 2, 1.66,
 		"SPEAKER_PARTNER", "partner", "res://assets/sprites/portraits/portrait_partner.png",
@@ -175,6 +174,26 @@ func _spawn_player_and_npcs() -> void:
 		Vector3(12.2, 0.02, -27.4), "res://assets/sprites/characters/char_student_a_v2", 2, 1.66,
 		"SPEAKER_NARRATOR", "narrator", "",
 		["OBJ_CARD_BOOTH_1", "OBJ_CARD_BOOTH_2"]
+	)
+	_spawn_npc(
+		Vector3(41.5, 0.03, -12.6), "res://assets/sprites/characters/char_student_a_v2", 3, 1.66,
+		"SPEAKER_NARRATOR", "narrator", "",
+		["OBJ_STAIRS_A_1", "OBJ_STAIRS_A_2"]
+	)
+	_spawn_npc(
+		Vector3(82.5, 0.03, -8.2), "res://assets/sprites/characters/char_student_b_v2", 2, 1.72,
+		"SPEAKER_NARRATOR", "narrator", "",
+		["OBJ_LOVE_SIGN_1", "OBJ_LOVE_SIGN_2"]
+	)
+	_spawn_npc(
+		Vector3(98.5, 0.085, -22.5), "res://assets/sprites/characters/char_student_a_v2", 0, 1.66,
+		"SPEAKER_NARRATOR", "narrator", "",
+		["OBJ_BOARD_36_1", "OBJ_BOARD_36_2"]
+	)
+	_spawn_npc(
+		Vector3(74.8, 4.18, -23.4), "res://assets/sprites/characters/char_student_b_v2", 0, 1.72,
+		"SPEAKER_NARRATOR", "narrator", "",
+		["OBJ_STAIRS_A_1", "OBJ_STAIRS_A_2"]
 	)
 
 

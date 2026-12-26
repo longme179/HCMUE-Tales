@@ -12,7 +12,9 @@ const MIN_OCCLUSION_DEPTH_M := 2.5
 const MAX_OCCLUSION_DEPTH_M := 24.0
 const STAIR_CLIMB_MIN_Y_M := 0.35
 const STAIR_ZONE_SOUTH_M := 8.5
-const STAIR_ZONE_NORTH_M := 20.0
+const FLOOR_STEP_TOLERANCE_M := 0.45
+const STAIR_FADE_TOP_MARGIN_M := 0.25
+const STAIR_FADE_BASE_OFFSET_M := 0.60
 
 var _fade_shader: Shader
 var _buildings: Array[Dictionary] = []
@@ -103,10 +105,10 @@ func _evaluate_target(b: Dictionary, player_pos: Vector3) -> Dictionary:
 
 	var cur_floor := 0
 	for i in range(elevs.size()):
-		if player_pos.y + 0.45 >= elevs[i]:
+		if player_pos.y + FLOOR_STEP_TOLERANCE_M >= elevs[i]:
 			cur_floor = i
 
-	var stair_eval := _evaluate_stair_climb_target(x_min, x_max, z_min, z_max, elevs, cur_floor, player_pos)
+	var stair_eval := _evaluate_stair_climb_target(x_min, x_max, z_max, elevs, cur_floor, player_pos)
 	if not stair_eval.is_empty():
 		return stair_eval
 
@@ -141,7 +143,6 @@ func _evaluate_target(b: Dictionary, player_pos: Vector3) -> Dictionary:
 func _evaluate_stair_climb_target(
 	x_min: float,
 	x_max: float,
-	z_min: float,
 	z_max: float,
 	elevs: Array[float],
 	cur_floor: int,
@@ -151,10 +152,10 @@ func _evaluate_stair_climb_target(
 		return {}
 	if player_pos.x < x_min or player_pos.x > x_max:
 		return {}
-	if player_pos.z > z_max + STAIR_ZONE_SOUTH_M or player_pos.z < z_min - STAIR_ZONE_NORTH_M:
+	if player_pos.z <= z_max + FRONT_FACADE_MARGIN_M or player_pos.z > z_max + STAIR_ZONE_SOUTH_M:
 		return {}
 	var f1_h := elevs[1]
-	var climb_t := clampf((f1_h - 0.25 - player_pos.y) / maxf(0.5, f1_h - 0.60), 0.0, 1.0)
+	var climb_t := clampf((f1_h - STAIR_FADE_TOP_MARGIN_M - player_pos.y) / maxf(0.5, f1_h - STAIR_FADE_BASE_OFFSET_M), 0.0, 1.0)
 	return {"opacity": climb_t, "cur_floor": maxi(1, cur_floor)}
 
 

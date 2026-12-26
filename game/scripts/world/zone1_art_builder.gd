@@ -2,6 +2,9 @@ extends RefCounted
 class_name Zone1ArtBuilder
 
 const FENCE_PILLAR_Z_OFFSET_M := 0.04
+const PLANTER_RAIL_Z_WEST := -12.84
+const PLANTER_RAIL_Z_EAST := -12.90
+const CAR_COLLIDER_SIZE := Vector3(3.6, 1.8, 1.5)
 
 
 static func add_night_lamp(parent: Node3D, pos: Vector3, col: Color, energy: float, rng: float) -> OmniLight3D:
@@ -86,16 +89,30 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 		z1, Vector3(75.12, 0.03, 2.175), Vector2(8.4, 4.35),
 		"res://assets/sprites/tiles_v2/tile_campus_drive_v2"
 	)
-	# Warm Sunlit Patterned Courtyard Flagstones — Front Promenade (Z = -8.4..-18.8m) & Gate 1 Axis (Z = 0.0..-8.4m, ZERO overlap!)
 	PixelMaterialFactory.make_ground_patch_metric(
-		z1, Vector3(76.5, 0.03, -13.6), Vector2(124.0, 10.4),
-		"res://assets/sprites/tiles_v2/tile_courtyard_plaza_v2"
+		z1, Vector3(39.7, 0.03, -17.95), Vector2(44.6, 1.50),
+		"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2"
 	)
 	PixelMaterialFactory.make_ground_patch_metric(
-		z1, Vector3(75.12, 0.03, -4.2), Vector2(12.0, 8.4),
-		"res://assets/sprites/tiles_v2/tile_courtyard_plaza_v2"
+		z1, Vector3(113.3, 0.03, -17.95), Vector2(44.6, 1.50),
+		"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2"
 	)
-	# West Spine Road Terrazzo Pedestrian Sidewalks on BOTH flanks (East flank starts cleanly at Z = -18.8m -> ZERO overlap with Courtyard Plaza!)
+	PixelMaterialFactory.make_ground_patch_metric(
+		z1, Vector3(41.0, 0.03, -9.60), Vector2(42.0, 0.85),
+		"res://assets/sprites/tiles_v2/tile_parking_lane_yellow_v2"
+	)
+	PixelMaterialFactory.make_ground_patch_metric(
+		z1, Vector3(111.5, 0.03, -9.60), Vector2(41.0, 0.85),
+		"res://assets/sprites/tiles_v2/tile_parking_lane_yellow_v2"
+	)
+	PixelMaterialFactory.make_ground_patch_metric(
+		z1, Vector3(40.0, 0.03, -15.30), Vector2(36.0, 2.40),
+		"res://assets/sprites/tiles_v2/tile_parking_stall_white_v2"
+	)
+	PixelMaterialFactory.make_ground_patch_metric(
+		z1, Vector3(112.0, 0.03, -15.30), Vector2(36.0, 2.40),
+		"res://assets/sprites/tiles_v2/tile_parking_stall_white_v2"
+	)
 	PixelMaterialFactory.make_ground_patch_metric(
 		z1, Vector3(7.15, 0.03, -31.0), Vector2(1.9, 38.0),
 		"res://assets/sprites/tiles_v2/tile_adv_sidewalk_v2"
@@ -126,6 +143,18 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 	PixelMaterialFactory.make_puddle(z1, Vector3(23.2, 0.06, -12.6), Vector2(2.8, 1.7), true)
 	PixelMaterialFactory.make_puddle(z1, Vector3(11.8, 0.06, -24.5), Vector2(2.6, 1.6), true)
 	PixelMaterialFactory.make_puddle(z1, Vector3(95.0, 0.06, -12.0), Vector2(3.2, 1.9), true)
+
+	var leaf_patch_sz := Vector2(64.0 / PixelMaterialFactory.PX_PER_M_X, 48.0 / PixelMaterialFactory.PX_PER_M_YZ)
+	for lf_pos in [
+		Vector3(19.5, 0.06, -11.4), Vector3(36.5, 0.06, -12.4), Vector3(53.0, 0.06, -12.2),
+		Vector3(61.5, 0.06, -11.0), Vector3(91.5, 0.06, -11.0), Vector3(109.5, 0.06, -12.5),
+		Vector3(24.0, 0.06, 2.4), Vector3(48.0, 0.06, 2.4), Vector3(88.0, 0.06, 2.4),
+		Vector3(9.5, 0.06, -18.5), Vector3(13.5, 0.06, -38.5),
+	]:
+		PixelMaterialFactory.make_ground_patch_metric(
+			z1, lf_pos, leaf_patch_sz,
+			"res://assets/sprites/props_v2/prop_leaf_scatter_v2"
+		)
 
 	# =========================================================================
 	# 2. SYMMETRICAL FRONT LAWNS WITH ORGANIC TUFTED GRASS EDGES (TIER 2 & 3!)
@@ -264,13 +293,52 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 	_add_static_box_collider(z1, Vector3(6.4, 0.0, 2.75), Vector3(2.4, 2.0, 1.1))
 	_add_night_lamp(z1, Vector3(6.4, 2.1, 3.0), Color(1.0, 0.76, 0.38), 1.9, 7.5)
 
-	for mpos in [Vector3(1.2, 0.01, 3.1), Vector3(9.4, 0.01, 2.9), Vector3(19.6, 0.01, 2.9), Vector3(15.6, 0.035, -19.5), Vector3(15.6, 0.035, -23.0), Vector3(15.6, 0.035, -31.5), Vector3(15.6, 0.035, -35.0)]:
+	for mpos in [
+		Vector3(1.2, 0.01, 3.1), Vector3(9.4, 0.01, 2.9), Vector3(19.6, 0.01, 2.9),
+		Vector3(15.6, 0.035, -19.5), Vector3(15.6, 0.035, -23.0), Vector3(15.6, 0.035, -31.5), Vector3(15.6, 0.035, -35.0),
+		Vector3(61.8, 0.035, -13.10), Vector3(59.8, 0.035, -13.20), Vector3(91.4, 0.035, -13.10),
+	]:
 		PixelMaterialFactory.make_upright_sprite_metric(
 			z1, mpos, "res://assets/sprites/props_v2/prop_motorbike_v2", 0.0, true
 		)
-	for urn_pos in [Vector3(10.6, 0.01, 1.5), Vector3(16.9, 0.01, 1.5), Vector3(24.0, 0.035, -17.6), Vector3(31.5, 0.035, -17.6), Vector3(66.5, 0.035, -9.8), Vector3(84.5, 0.035, -9.8), Vector3(16.4, 0.035, -26.5)]:
+	for urn_pos in [Vector3(10.6, 0.01, 1.5), Vector3(16.9, 0.01, 1.5), Vector3(66.5, 0.035, -9.8), Vector3(84.5, 0.035, -9.8), Vector3(16.4, 0.035, -26.5)]:
 		PixelMaterialFactory.make_upright_sprite_metric(
 			z1, urn_pos, "res://assets/sprites/props_v2/prop_potted_urn_v2", 0.015, true
+		)
+	for bonsai_pos in [
+		Vector3(21.0, 0.035, -17.85), Vector3(35.5, 0.035, -17.85), Vector3(50.0, 0.035, -17.85),
+		Vector3(100.5, 0.035, -17.85), Vector3(114.5, 0.035, -17.85), Vector3(128.5, 0.035, -17.85),
+	]:
+		PixelMaterialFactory.make_upright_sprite_metric(
+			z1, bonsai_pos, "res://assets/sprites/props_v2/prop_bonsai_pot_v2", 0.012, true
+		)
+	for car_spec in [
+		[Vector3(31.0, 0.035, -10.35), "res://assets/sprites/props_v2/prop_car_sedan_v2"],
+		[Vector3(45.5, 0.035, -10.35), "res://assets/sprites/props_v2/prop_car_dark_v2"],
+		[Vector3(104.5, 0.035, -10.35), "res://assets/sprites/props_v2/prop_car_sedan_v2"],
+		[Vector3(119.5, 0.035, -10.35), "res://assets/sprites/props_v2/prop_car_dark_v2"],
+		[Vector3(29.0, 0.035, -15.35), "res://assets/sprites/props_v2/prop_car_dark_v2"],
+		[Vector3(118.0, 0.035, -15.35), "res://assets/sprites/props_v2/prop_car_sedan_v2"],
+	]:
+		var cpos: Vector3 = car_spec[0]
+		PixelMaterialFactory.make_upright_sprite_metric(z1, cpos, String(car_spec[1]), 0.0, true)
+		_add_static_box_collider(z1, cpos, CAR_COLLIDER_SIZE)
+
+	for umb_pos in [Vector3(18.8, 0.035, -9.8), Vector3(57.5, 0.035, -9.8), Vector3(95.5, 0.035, -9.8)]:
+		PixelMaterialFactory.make_upright_sprite_metric(
+			z1, umb_pos, "res://assets/sprites/props_v2/prop_patio_umbrella_maroon_v2", 0.012, true
+		)
+		_add_static_box_collider(z1, umb_pos, Vector3(0.65, 2.2, 0.65))
+	for cone_pos in [
+		Vector3(20.6, 0.035, -16.2), Vector3(21.5, 0.035, -16.2),
+		Vector3(62.2, 0.035, -11.4), Vector3(90.8, 0.035, -11.4),
+	]:
+		PixelMaterialFactory.make_upright_sprite_metric(
+			z1, cone_pos, "res://assets/sprites/props_v2/prop_traffic_cone_v2", 0.0, true
+		)
+	for bol_pos in [Vector3(56.2, 0.035, -9.1), Vector3(96.8, 0.035, -9.1), Vector3(17.8, 0.035, -9.1), Vector3(134.0, 0.035, -9.1)]:
+		PixelMaterialFactory.make_upright_sprite_metric(
+			z1, bol_pos, "res://assets/sprites/props_v2/prop_bollard_red_v2", 0.0, true
 		)
 
 	# =========================================================================
@@ -348,15 +416,52 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 			z1, Vector3(px_north, 0.01, -42.5), "res://assets/sprites/props_v2/prop_palm_royal_v2", 0.055, true
 		)
 
-	for lp_pos in [Vector3(21.5, 0.035, -8.8), Vector3(34.0, 0.035, -8.8), Vector3(50.0, 0.035, -8.8), Vector3(69.2, 0.035, -4.5), Vector3(81.2, 0.035, -4.5), Vector3(95.0, 0.035, -8.8), Vector3(114.0, 0.035, -8.8)]:
+	for lp_pos in [Vector3(21.5, 0.065, -8.0), Vector3(34.0, 0.065, -8.0), Vector3(50.0, 0.065, -8.0), Vector3(69.2, 0.035, -4.5), Vector3(81.2, 0.035, -4.5), Vector3(95.0, 0.065, -8.0), Vector3(114.0, 0.065, -8.0)]:
 		PixelMaterialFactory.make_upright_sprite_metric(
 			z1, lp_pos, "res://assets/sprites/props_v2/prop_lamp_post_v2", 0.0, true, false, 2.2
 		)
 		_add_night_lamp(z1, lp_pos + Vector3(0.0, 3.6, 0.5), Color(1.0, 0.80, 0.44), 2.0, 11.0)
 
-	for tx in [64.2, 86.8]:
+	for bed_x in [64.9, 88.1]:
+		PixelMaterialFactory.make_box_metric(
+			z1, Vector3(bed_x, 0.0, -14.4), Vector3(4.6, 0.32, 2.8),
+			"res://assets/sprites/buildings_v2/wall_coping_cream_v2",
+			"res://assets/sprites/tiles_v2/tile_lawn_grass_v2",
+			true, false, 4.25
+		)
 		PixelMaterialFactory.make_upright_sprite_metric(
-			z1, Vector3(tx, 0.035, -10.8), "res://assets/sprites/props_v2/prop_tree_courtyard_v2", 0.04, true
+			z1, Vector3(bed_x, 0.32, -14.5), "res://assets/sprites/props_v2/prop_tree_courtyard_v2", 0.04, true
+		)
+		for sh_off in [Vector3(-1.35, 0.32, -14.1), Vector3(1.35, 0.32, -14.1), Vector3(0.0, 0.32, -13.55)]:
+			PixelMaterialFactory.make_upright_sprite_metric(
+				z1, Vector3(bed_x + sh_off.x, sh_off.y, sh_off.z), "res://assets/sprites/props_v2/prop_shrub_hedge_v2", 0.015, true
+			)
+		PixelMaterialFactory.make_upright_sprite_metric(
+			z1, Vector3(bed_x - 1.15, 0.0, PLANTER_RAIL_Z_WEST), "res://assets/sprites/props_v2/prop_planter_rail_v2", 0.0, true
+		)
+		PixelMaterialFactory.make_upright_sprite_metric(
+			z1, Vector3(bed_x + 1.15, 0.0, PLANTER_RAIL_Z_EAST), "res://assets/sprites/props_v2/prop_planter_rail_v2", 0.0, true
+		)
+
+	for fl_pos in [
+		Vector3(22.0, 0.065, -2.8), Vector3(31.5, 0.065, -6.2), Vector3(44.5, 0.065, -3.0),
+		Vector3(56.5, 0.065, -6.2), Vector3(63.2, 0.065, -3.4), Vector3(88.8, 0.065, -3.4),
+		Vector3(96.5, 0.065, -6.2), Vector3(106.0, 0.065, -3.0), Vector3(119.0, 0.065, -6.2),
+		Vector3(130.0, 0.065, -3.0), Vector3(3.2, 0.065, -21.0), Vector3(3.4, 0.065, -30.5),
+		Vector3(3.2, 0.065, -39.5),
+	]:
+		PixelMaterialFactory.make_upright_sprite_metric(
+			z1, fl_pos, "res://assets/sprites/props_v2/prop_flower_cluster_v2", 0.015, false
+		)
+	for sh_lawn in [
+		Vector3(28.5, 0.065, -2.0), Vector3(48.5, 0.065, -2.0), Vector3(103.5, 0.065, -2.0), Vector3(121.5, 0.065, -2.0),
+	]:
+		PixelMaterialFactory.make_upright_sprite_metric(
+			z1, sh_lawn, "res://assets/sprites/props_v2/prop_shrub_hedge_v2", 0.018, true
+		)
+	for ban_x in [59.8, 92.5]:
+		PixelMaterialFactory.make_upright_sprite_metric(
+			z1, Vector3(ban_x, 0.065, -7.2), "res://assets/sprites/props_v2/prop_campus_banner_v2", 0.012, true
 		)
 
 	PixelMaterialFactory.make_upright_sprite_metric(
