@@ -38,6 +38,8 @@ var _occ_tests := [
 	{"id": "occ_06_block_a_lau1_portico", "label": "Block A Lau 1 Portico + 6 Columns + Pennants (OCC_1)", "pos": Vector3(76.5, 4.18, -17.8), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
 	{"id": "occ_07_block_b_open_sanh_b", "label": "Inside Block B Open Pilotis Sanh B (OCC_0)", "pos": Vector3(62.0, 0.0, -82.0), "bldg": "bldg_block_b", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
 	{"id": "occ_08_z54_card_booth", "label": "Card Booth Z=-51m (FULL op=1.00, Zero Seam)", "pos": Vector3(13.65, 0.0, -51.0), "bldg": "bldg_block_a", "expect": "FULL", "op_min": 0.99, "op_max": 1.01, "expect_shadow_proxies": false},
+	{"id": "occ_09_block_a_lau1_west_veranda", "label": "Block A Lau 1 West Veranda + Rail + Urn (OCC_1)", "pos": Vector3(67.8, 4.18, -17.4), "bldg": "bldg_block_a", "expect": "OCC_1", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
+	{"id": "occ_10_block_a_ground_west_stairs", "label": "Block A Ground West of Grand Stairs (OCC_0)", "pos": Vector3(65.5, 0.0, -17.6), "bldg": "bldg_block_a", "expect": "OCC_0", "op_min": 0.0, "op_max": 0.01, "expect_shadow_proxies": true},
 ]
 var _occ_idx: int = 0
 

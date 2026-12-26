@@ -30,6 +30,17 @@ ASSETS = [
     AssetSpec("buildings_v2/wall_block_a_portico_v2", 1.50, False, "window"),
     AssetSpec("buildings_v2/roof_mansard_slate_v2", 1.55, True, "none"),
     AssetSpec("props_v2/prop_gate_pillar_v2", 1.45, False, "pillar_lamp"),
+    AssetSpec("buildings_v2/wall_block_a_column_v2", 1.35, True, "none"),
+    AssetSpec("buildings_v2/stairs_block_a_grand_v2", 1.50, False, "none"),
+    AssetSpec("buildings_v2/wall_block_a_lobby_glass_v2", 1.45, False, "window"),
+    AssetSpec("buildings_v2/wall_block_a_balustrade_v2", 1.40, True, "none"),
+    AssetSpec("buildings_v2/wall_block_a_mint_classroom_v2", 1.35, True, "window"),
+    AssetSpec("buildings_v2/wall_block_a_it_center_v2", 1.40, False, "window"),
+    AssetSpec("buildings_v2/wall_block_a_agribank_v2", 1.40, False, "window"),
+    AssetSpec("buildings_v2/wall_block_a_elevators_v2", 1.45, False, "none"),
+    AssetSpec("props_v2/prop_directory_board_v2", 1.35, False, "none"),
+    AssetSpec("props_v2/prop_festive_pennants_v2", 1.15, False, "none"),
+    AssetSpec("props_v2/prop_potted_urn_v2", 1.35, False, "none"),
 ]
 
 

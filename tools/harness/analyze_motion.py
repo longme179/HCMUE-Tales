@@ -198,14 +198,15 @@ def analyze_scanlines(img_path: str, blit_rect: list) -> dict:
 
 def make_contact_sheet(occ_checks: list, blit_rect: list, out_path: Path) -> None:
     tw, th = 640, 360
-    cols, rows = 2, 4
+    cols = 2
+    rows = max(1, (len(occ_checks) + cols - 1) // cols)
     pad = 16
     hdr = 34
     sheet = Image.new("RGB", (cols * tw + (cols + 1) * pad, rows * (th + hdr) + (rows + 1) * pad), (18, 22, 34))
     draw = ImageDraw.Draw(sheet)
 
     bx, by, bw, bh = blit_rect
-    for idx, item in enumerate(occ_checks[:8]):
+    for idx, item in enumerate(occ_checks):
         r, c = divmod(idx, cols)
         x = pad + c * (tw + pad)
         y = pad + r * (th + hdr + pad)
@@ -249,11 +250,14 @@ def main() -> int:
         d.text((656, 16), f"Walk North Worst Residual (6x) [{north['active_size']}] | avgMAD={north['avg_mad_255']} Flicker={north['avg_flicker_pct']}%", fill=(255, 220, 120))
         vis.save(OUT_DIR / "playtest_shimmer_diff.png")
 
+    occ_by_id = {c["id"]: c["path"] for c in rep["occlusion_checks"]}
+    side_occ_path = occ_by_id.get("occ_02_block_a_side_100pct", rep["occlusion_checks"][1]["path"])
+    flat_occ_path = occ_by_id.get("occ_08_z54_card_booth", rep["occlusion_checks"][-1]["path"])
     scan_checks = [
         analyze_scanlines(rep["motion_east"][len(rep["motion_east"]) // 2]["path"], blit_rect),
         analyze_scanlines(rep["motion_north"][len(rep["motion_north"]) // 2]["path"], blit_rect),
-        analyze_scanlines(rep["occlusion_checks"][1]["path"], blit_rect),
-        analyze_scanlines(rep["occlusion_checks"][-1]["path"], blit_rect),
+        analyze_scanlines(side_occ_path, blit_rect),
+        analyze_scanlines(flat_occ_path, blit_rect),
     ]
 
     make_contact_sheet(rep["occlusion_checks"], blit_rect, OUT_DIR / "playtest_motion_sheet.png")

@@ -8,6 +8,9 @@ const UPPER_STORIES_H := 14.00
 const PORTICO_TOTAL_H := FLOOR_1_H + UPPER_STORIES_H
 const GRAND_STAIR_TEX_SPAN_M := 8.75
 const SLAB_CLEARANCE_M := 0.03
+const FLOOR_1_CAP_Y := FLOOR_1_Y - 0.05
+const FLOOR_1_SURFACE_Y := FLOOR_1_Y + SLAB_CLEARANCE_M
+const FLOOR_1_PROP_Y := FLOOR_1_Y + 0.05
 
 
 static func build(z1: Node3D, occlusion: BuildingOcclusionController) -> void:
@@ -70,10 +73,11 @@ static func _build_ground_floor(block_a: Node3D, z1: Node3D, groups: Dictionary)
 	f0.append(gf_floor)
 
 	for cap_spec in [
-		[Vector3(45.85, 4.10, -29.6), Vector2(56.9, 22.0)],
-		[Vector3(107.15, 4.10, -29.6), Vector2(56.9, 22.0)],
-		[Vector3(76.5, 4.10, -26.1), Vector2(4.4, 15.0)],
-		[Vector3(76.5, 4.10, -40.1), Vector2(4.4, 1.0)],
+		[Vector3(45.85, FLOOR_1_CAP_Y, -29.6), Vector2(56.9, 22.0)],
+		[Vector3(107.15, FLOOR_1_CAP_Y, -29.6), Vector2(56.9, 22.0)],
+		[Vector3(76.5, FLOOR_1_CAP_Y, -26.1), Vector2(4.4, 15.0)],
+		[Vector3(76.5, FLOOR_1_CAP_Y, -40.1), Vector2(4.4, 1.0)],
+		[Vector3(76.5, FLOOR_1_CAP_Y, -17.45), Vector2(27.0, 2.30)],
 	]:
 		var cap := PixelMaterialFactory.make_ground_patch_metric(
 			block_a, cap_spec[0] as Vector3, cap_spec[1] as Vector2,
@@ -90,6 +94,9 @@ static func _build_ground_floor(block_a: Node3D, z1: Node3D, groups: Dictionary)
 
 	for sx in [17.9, 24.7, 31.5, 38.3, 45.1, 51.9, 58.7, 65.5, 87.5, 94.3, 101.1, 107.9, 114.7, 121.5, 128.3, 135.1]:
 		_add_square_pillar(block_a, Vector3(sx, 0.0, -19.05), 4.08, tc_tex, f0)
+
+	for px_port in [64.6, 88.4]:
+		_add_square_pillar(block_a, Vector3(px_port, 0.0, -16.8), 4.08, tc_tex, f0)
 
 	for ex in [17.9, 135.1]:
 		for ez in [-26.0, -33.2]:
@@ -114,7 +121,7 @@ static func _build_ground_floor(block_a: Node3D, z1: Node3D, groups: Dictionary)
 	f0.append_array(east_core["walls"])
 
 	var center_plinth := PixelMaterialFactory.make_floor_slice_metric(
-		block_a, Vector3(76.5, 0.0, -22.8), Vector3(20.0, 4.04, 8.0),
+		block_a, Vector3(76.5, 0.0, -21.59), Vector3(20.0, 4.04, 10.42),
 		"res://assets/sprites/buildings_v2/wall_block_a_terracotta_v2",
 		"", "", true, Color.WHITE, Color.WHITE, Color.WHITE, 0.40
 	)
@@ -180,7 +187,7 @@ static func _build_ground_floor(block_a: Node3D, z1: Node3D, groups: Dictionary)
 		Zone1ArtBuilder.add_night_lamp(z1, Vector3(cl_x, 3.6, -22.0), Color(1.0, 0.92, 0.74), 1.65, 11.0)
 		Zone1ArtBuilder.add_night_lamp(z1, Vector3(cl_x, 3.6, -37.2), Color(1.0, 0.92, 0.74), 1.55, 10.5)
 
-	for c_span in [[17.4, 65.5], [87.5, 135.6]]:
+	for c_span in [[17.4, 63.0], [90.0, 135.6]]:
 		var cx0: float = c_span[0]
 		var cx1: float = c_span[1]
 		var canopy := PixelMaterialFactory.make_ground_patch_metric(
@@ -265,14 +272,14 @@ static func _build_grand_front_stairs(block_a: Node3D, z1: Node3D) -> void:
 	for sx_side in [-8.8, 8.8]:
 		PixelMaterialFactory.make_box_metric(
 			stairs_root, Vector3(sx_side, 0.0, -10.275), Vector3(0.6, 2.2, 4.95),
-			"res://assets/sprites/buildings_v2/wall_block_a_column_v2",
-			"res://assets/sprites/buildings_v2/wall_block_a_column_v2",
+			"res://assets/sprites/buildings_v2/wall_block_a_terracotta_v2",
+			"res://assets/sprites/buildings_v2/wall_coping_cream_v2",
 			true, false, 4.25
 		)
 		PixelMaterialFactory.make_box_metric(
 			stairs_root, Vector3(sx_side, 0.0, -14.55), Vector3(0.6, 4.4, 3.40),
-			"res://assets/sprites/buildings_v2/wall_block_a_column_v2",
-			"res://assets/sprites/buildings_v2/wall_block_a_column_v2",
+			"res://assets/sprites/buildings_v2/wall_block_a_terracotta_v2",
+			"res://assets/sprites/buildings_v2/wall_coping_cream_v2",
 			true, false, 4.25
 		)
 
@@ -380,8 +387,29 @@ static func _build_lau1_walkable_floor(block_a: Node3D, z1: Node3D, groups: Dict
 			))
 
 	f1.append(PixelMaterialFactory.make_upright_sprite_metric(
-		block_a, Vector3(65.2, 4.20, -17.6), "res://assets/sprites/props_v2/prop_directory_board_v2", 0.0, false
+		block_a, Vector3(66.5, FLOOR_1_PROP_Y, -18.15), "res://assets/sprites/props_v2/prop_directory_board_v2", 0.0, false
 	))
+
+	for urn_x in [73.1, 79.9]:
+		f1.append(PixelMaterialFactory.make_upright_sprite_metric(
+			block_a, Vector3(urn_x, FLOOR_1_SURFACE_Y, -17.85), "res://assets/sprites/props_v2/prop_potted_urn_v2", 0.012, true
+		))
+		Zone1ArtBuilder.add_static_box_collider(block_a, Vector3(urn_x, FLOOR_1_Y, -17.85), Vector3(0.76, 1.2, 0.76))
+
+	for rail_seg in [[63.66, 0.76], [66.28, 2.24], [86.72, 2.24], [89.34, 0.76]]:
+		f1.append(PixelMaterialFactory.make_wall_quad_metric(
+			block_a, Vector3(float(rail_seg[0]), FLOOR_1_Y, -16.80), float(rail_seg[1]), 1.12,
+			"res://assets/sprites/buildings_v2/wall_block_a_balustrade_v2",
+			false, 4.25, 0.0, Color.WHITE, false, false
+		))
+	for side_x in [63.14, 89.86]:
+		var side_rail := PixelMaterialFactory.make_floor_slice_metric(
+			block_a, Vector3(side_x, FLOOR_1_Y, -17.61), Vector3(0.28, 1.12, 1.62),
+			"res://assets/sprites/buildings_v2/wall_block_a_balustrade_v2", "",
+			"res://assets/sprites/buildings_v2/wall_coping_cream_v2", false
+		)
+		f1.append_array(side_rail["walls"])
+		f1.append_array(side_rail["caps"])
 
 	var l1_elev_shaft := PixelMaterialFactory.make_floor_slice_metric(
 		block_a, Vector3(69.2, FLOOR_1_Y, -35.6), Vector3(4.0, FLOOR_1_H - SLAB_CLEARANCE_M, 3.6),
@@ -396,12 +424,18 @@ static func _build_lau1_walkable_floor(block_a: Node3D, z1: Node3D, groups: Dict
 	)
 	f1.append(l1_elev)
 
-	for lx_door in [67.6, 85.4]:
+	for lx_door in [68.4, 84.6]:
 		var entry_wall := PixelMaterialFactory.make_floor_slice_metric(
-			block_a, Vector3(lx_door, FLOOR_1_Y, -18.65), Vector3(9.2, FLOOR_1_H - SLAB_CLEARANCE_M, 0.36),
+			block_a, Vector3(lx_door, FLOOR_1_Y, -18.65), Vector3(6.66, FLOOR_1_H - SLAB_CLEARANCE_M, 0.36),
 			"res://assets/sprites/buildings_v2/wall_block_a_lobby_glass_v2", "", "", true
 		)
 		f1.append_array(entry_wall["walls"])
+	for corner_x in [64.035, 88.965]:
+		var corner_pier := PixelMaterialFactory.make_floor_slice_metric(
+			block_a, Vector3(corner_x, FLOOR_1_Y, -18.65), Vector3(2.07, FLOOR_1_H - SLAB_CLEARANCE_M, 0.36),
+			"res://assets/sprites/buildings_v2/pillar_block_a_cream_v2", "", "", true
+		)
+		f1.append_array(corner_pier["walls"])
 
 	for col_x in [64.6, 68.4, 72.2, 80.8, 84.6, 88.4]:
 		f1.append(PixelMaterialFactory.make_column_metric(
@@ -413,9 +447,9 @@ static func _build_lau1_walkable_floor(block_a: Node3D, z1: Node3D, groups: Dict
 			"res://assets/sprites/buildings_v2/wall_block_a_column_v2", false
 		))
 
-	for pen_spec in [[66.5, -16.72], [70.3, -16.80], [76.5, -16.72], [82.7, -16.80], [86.5, -16.72]]:
+	for pen_spec in [[66.5, -16.72], [70.3, -16.80], [74.63, -16.72], [78.37, -16.80], [82.7, -16.72], [86.5, -16.80]]:
 		f1.append(PixelMaterialFactory.make_upright_sprite_metric(
-			block_a, Vector3(float(pen_spec[0]), 6.75, float(pen_spec[1])), "res://assets/sprites/props_v2/prop_festive_pennants_v2", 0.025, false
+			block_a, Vector3(float(pen_spec[0]), 6.55, float(pen_spec[1])), "res://assets/sprites/props_v2/prop_festive_pennants_v2", 0.02, false
 		))
 
 	for w_span in [[17.4, 62.0], [91.0, 135.6]]:

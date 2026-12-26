@@ -268,7 +268,7 @@ static func build_zone1(parent: Node3D, occlusion: BuildingOcclusionController) 
 		PixelMaterialFactory.make_upright_sprite_metric(
 			z1, mpos, "res://assets/sprites/props_v2/prop_motorbike_v2", 0.0, true
 		)
-	for urn_pos in [Vector3(10.6, 0.01, 1.5), Vector3(16.9, 0.01, 1.5), Vector3(24.0, 0.035, -17.6), Vector3(31.5, 0.035, -17.6), Vector3(66.5, 0.035, -9.8), Vector3(84.5, 0.035, -9.8), Vector3(67.2, 4.15, -16.8), Vector3(83.8, 4.15, -16.8), Vector3(16.4, 0.035, -26.5)]:
+	for urn_pos in [Vector3(10.6, 0.01, 1.5), Vector3(16.9, 0.01, 1.5), Vector3(24.0, 0.035, -17.6), Vector3(31.5, 0.035, -17.6), Vector3(66.5, 0.035, -9.8), Vector3(84.5, 0.035, -9.8), Vector3(16.4, 0.035, -26.5)]:
 		PixelMaterialFactory.make_upright_sprite_metric(
 			z1, urn_pos, "res://assets/sprites/props_v2/prop_potted_urn_v2", 0.015, true
 		)
